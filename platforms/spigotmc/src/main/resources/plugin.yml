@@ -21,6 +21,33 @@ libraries:
   - org.mongodb:mongodb-driver-sync:5.7.0
 
 permissions:
-  mcidentitycosmetic.admin:
-    description: Allows administrative cosmetic commands
+  mcoriax.mcidentity.cosmetic.*:
+    description: Grants every cosmetic command, player and administrative alike
+    default: op
+    children:
+      mcoriax.mcidentity.cosmetic.command.use: true
+      mcoriax.mcidentity.cosmetic.command.info: true
+      mcoriax.mcidentity.cosmetic.admin: true
+
+  mcoriax.mcidentity.cosmetic.admin:
+    description: Grants every administrative cosmetic command
+    default: op
+    children:
+      mcoriax.mcidentity.cosmetic.command.skin: true
+      mcoriax.mcidentity.cosmetic.command.aura: true
+
+  mcoriax.mcidentity.cosmetic.command.use:
+    description: Open the cosmetic menu with /cosmetic
+    default: true
+
+  mcoriax.mcidentity.cosmetic.command.info:
+    description: Show what the active identity wears with /cosmetic info
+    default: true
+
+  mcoriax.mcidentity.cosmetic.command.skin:
+    description: Set or clear the skin with /cosmetic skin
+    default: op
+
+  mcoriax.mcidentity.cosmetic.command.aura:
+    description: Set or clear the aura with /cosmetic aura
     default: op
