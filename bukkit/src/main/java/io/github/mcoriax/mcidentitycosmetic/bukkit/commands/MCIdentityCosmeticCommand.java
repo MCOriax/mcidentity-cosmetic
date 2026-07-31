@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
+import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
+
 import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveIdentity;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.gui.OpenCosmeticGui;
@@ -27,7 +29,7 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
     /**
      * Permission required by the administrative subcommands.
      */
-    public static final String ADMIN_PERMISSION = "mcidentitycosmetic.admin";
+    public static final String ADMIN_PERMISSION = Permissions.ADMIN;
 
     /**
      * The argument that clears a field instead of setting it.
@@ -49,13 +51,13 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            return handleOpen(sender);
+            return require(sender, Permissions.USE) && handleOpen(sender);
         }
 
         return switch (args[0].toLowerCase()) {
-            case "skin" -> handleSkin(sender, args);
-            case "aura" -> handleAura(sender, args);
-            case "info" -> handleInfo(sender);
+            case "skin" -> require(sender, Permissions.SKIN) && handleSkin(sender, args);
+            case "aura" -> require(sender, Permissions.AURA) && handleAura(sender, args);
+            case "info" -> require(sender, Permissions.INFO) && handleInfo(sender);
             default -> {
                 sendHelp(sender);
                 yield true;
@@ -187,5 +189,23 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
                 + ChatColor.DARK_GRAY + " — set or clear the skin");
         sender.sendMessage(ChatColor.GRAY + "  /cosmetic aura <code|clear>"
                 + ChatColor.DARK_GRAY + " — set or clear the aura");
+    }
+
+    /**
+     * Checks a permission, telling the sender when they lack it.
+     *
+     * <p>Returns true on success so a dispatch arm can read
+     * {@code require(...) && handle(...)} and short-circuit cleanly.</p>
+     *
+     * @param sender The command sender.
+     * @param node   The permission node required.
+     * @return True when the sender holds the node.
+     */
+    private boolean require(CommandSender sender, String node) {
+        if (sender.hasPermission(node)) {
+            return true;
+        }
+        Messages.error(sender, "You do not have permission to do that.");
+        return true;
     }
 }

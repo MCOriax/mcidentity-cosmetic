@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcoriax.mcidentitycosmetic.api.db.IMCIdentityCosmeticDB;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.tabcompleter.MCIdentityCosmeticTabCompleter;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.commands.MCIdentityCosmeticCommand;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.identity.MCIdentityBridge;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.listeners.CosmeticGuiListener;
@@ -139,6 +140,7 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
         service = new MCIdentityCosmeticService(this, MCIdentityCosmeticProvider.instance, identitySource.get());
 
         getCommand("cosmetic").setExecutor(new MCIdentityCosmeticCommand(this, service));
+        getCommand("cosmetic").setTabCompleter(new MCIdentityCosmeticTabCompleter());
         getServer().getPluginManager().registerEvents(new CosmeticGuiListener(service), this);
 
         getLogger().info("MCIdentityCosmeticPlugin has been enabled!");
