@@ -1,0 +1,27 @@
+name: ${name}
+version: ${version}
+main: io.github.mcoriax.mcidentitycosmetic.foliamc.MCIdentityCosmeticPlugin
+commands:
+  cosmetic:
+    description: Manage identity skins and auras for your active identity
+    usage: /cosmetic
+api-version: '1.20'
+folia-supported: true
+author: MCOriax
+description: A cosmetic add-on plugin for Folia
+
+# MCIdentity is a hard dependency: it owns the identity a cosmetic is attached to.
+# MCIdentity 4.0.0 or newer is expected — that is the release where its own
+# cosmetic system was removed and cosmetics became this add-on's job.
+depend:
+  - MCIdentity
+
+libraries:
+  - com.google.code.gson:gson:2.13.2
+  - org.postgresql:postgresql:42.7.11
+  - org.mongodb:mongodb-driver-sync:5.7.0
+
+permissions:
+  mcidentitycosmetic.admin:
+    description: Allows administrative cosmetic commands
+    default: op

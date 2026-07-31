@@ -1,0 +1,37 @@
+# Master switch. The plugin generates no data files and registers nothing
+# until this is turned on.
+enable: false
+
+# Storage backend for cosmetics.
+# type: sqlite (default, zero configuration local file), mysql, postgresql,
+# mongodb, or central (the MCIdentity central REST server configured below).
+database:
+  type: sqlite
+  sqlite:
+    # File name inside the plugin data folder
+    file: "mcidentitycosmetic.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "mcidentitycosmetic"
+    username: "root"
+    password: "password"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "mcidentitycosmetic"
+    username: "postgres"
+    password: "password"
+  mongodb:
+    uri: "mongodb://localhost:27017"
+    database: "mcidentitycosmetic"
+
+# Central server owning all cosmetic data, used when database.type is
+# "central". Every game server on the network points at the same deployment.
+central_server:
+  # Base URL of the central server (no trailing slash)
+  url: "https://server.com"
+  # Bearer token matching the central server SERVER_API_TOKEN value
+  token: ""
+  # HTTP request timeout in seconds
+  timeout_seconds: 10
