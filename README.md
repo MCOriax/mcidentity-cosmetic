@@ -1,65 +1,45 @@
 # MCOriax Identity Cosmetic Plugin
 
-## Project Overview
-
-* **Platform:** [github.com](https://github.com)
-* **Organization:** [MCOriax](https://github.com/MCOriax)
-* **Repository:** [mcidentity-cosmetic](https://github.com/MCOriax/mcidentity-cosmetic)
-* **Documentation:** [mcoriax.github.io](https://mcoriax.github.io/)
-
 Skins and auras for MCIdentity identities. A standalone add-on to the core
 [MCIdentity](https://github.com/MCOriax/mcidentity) plugin, supporting
-**SpigotMC, PaperMC, and Folia** from a single universal jar.
+**SpigotMC**, **PaperMC**, and **Folia** from a single universal jar.
 
-## 🌟 Overview
+A cosmetic is equipped appearance on an identity — a skin (a Base64 head texture)
+and an aura (a system code). Swap identity and your appearance changes with it.
 
-**MCIdentityCosmetic** owns everything about **cosmetics**: the skin and the aura equipped on an identity, and the GUI players use to change them.
+## Key features
 
-A cosmetic is **equipped appearance on an identity**: a skin (a Base64 head texture) and an aura (a system code). Swap identity and your appearance changes with it.
+- Per-identity skins and auras that survive a relog.
+- Its own `/cosmetic` command and GUI.
+- Owns `identity_equipped_cosmetics` and never touches a core-plugin table.
+- Selectable storage: SQLite (default), MySQL, PostgreSQL, MongoDB, or the
+  MCIdentity central REST server.
+- Fully asynchronous persistence, cached per identity and dropped on swap.
 
-The core `MCIdentity` plugin keeps identity, stats, and session management. This
-add-on owns cosmetics and nothing else — it reads which identity a player is
-currently wearing, and stores its own data against that identity's UUID.
+## Quick start
 
-## 💾 Data Storage
+```bash
+./gradlew build                            # compile every module and run tests
+./gradlew :platforms:engine:shadowJar      # build the universal shaded jar
+```
 
-Unlike the [skill add-on](https://github.com/MCOriax/mcidentity-skill), which
-stores everything on the item, cosmetics are **equipped state on an identity** and
-must survive a relog. This plugin therefore owns its own storage, selected with
-`database.type` in `config.yml`:
+Drop the resulting jar into `plugins/` alongside MCIdentity 4.0.0 or newer and
+restart. The default SQLite backend needs no configuration.
 
-- **SQLite** (default) — a zero-configuration local file; works out of the box.
-- **MySQL** / MariaDB, **PostgreSQL**, **MongoDB** — for networks with an
-  existing deployment.
-- **Central server** — the MCIdentity central REST server, sharing one
-  authenticated API across a whole network.
+## Documentation
 
-It creates and owns `identity_equipped_cosmetics` (the skin and aura per identity). It never reads or writes a table belonging to the
-core plugin.
+Full documentation lives in [`wiki/INDEX.md`](wiki/INDEX.md).
 
-## 🔗 Requirements
+Start here:
 
-- **Java 25** or newer (the Gradle build provisions its own JDK 25 toolchain).
-- A **SpigotMC**, **PaperMC**, or **Folia** server (build `26.2.x` API line).
-- **[MCIdentity](https://github.com/MCOriax/mcidentity) 4.0.0 or newer** — a hard
-  dependency. It owns the identity every cosmetic is attached to. `4.0.0` is the
-  release that removed the core plugin's own cosmetic system, so it is the first
-  version where cosmetics belong here and nowhere else.
-- No external database is required by default (SQLite).
-- This repository is a plugin extension for those servers — it is not a
-  standalone application.
+- [Project Overview](wiki/information/overview.md) — what the add-on owns and
+  what it deliberately leaves to the core plugin.
+- [How cosmetics work](wiki/information/cosmetics.md) — skins, auras, and the
+  equip model.
+- [Installation](wiki/environments/installation.md) — installing and building.
 
-## 📚 Documentation
+The project website is <https://mcoriax.github.io/>.
 
-Detailed documentation lives in the [`wiki/`](wiki/) directory and on the
-project website: **<https://mcoriax.github.io/>**
+## License
 
-- [`wiki/requirements.md`](wiki/requirements.md) — What the plugin must do.
-- [`wiki/system.md`](wiki/system.md) — Module layout and architecture.
-- [`wiki/cosmetics.md`](wiki/cosmetics.md) — How cosmetics work.
-- [`wiki/database.md`](wiki/database.md) — Storage backends and schema.
-- [`wiki/commands.md`](wiki/commands.md) — Commands and permissions.
-- [`wiki/api.md`](wiki/api.md) — Developer API for integrating plugins.
-- [`wiki/installation.md`](wiki/installation.md) — Installing and building.
-- [`wiki/environment.md`](wiki/environment.md) — Configuration and environment variables.
-- [`wiki/testing.md`](wiki/testing.md) — Running the unit test suite.
+See [`LICENSE`](LICENSE).
