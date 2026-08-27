@@ -46,6 +46,16 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     /**
+     * Path prefix of the identity resource on the central server.
+     */
+    private static final String IDENTITY_PATH = "/v1/identities/";
+
+    /**
+     * Path segment of an identity's cosmetics sub-resource.
+     */
+    private static final String COSMETICS_PATH = "/cosmetics";
+
+    /**
      * Shared HTTP client holding the connection pool for all requests.
      */
     private final HttpClient client;
@@ -103,7 +113,7 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid) {
-        return read("/v1/identities/" + identityUuid + "/cosmetics", Cosmetics.NONE, json -> {
+        return read(cosmeticsPath(identityUuid), Cosmetics.NONE, json -> {
             JsonObject o = json.getAsJsonObject();
             return new Cosmetics(asStringOrNull(o.get("skin")), asStringOrNull(o.get("aura")));
         });
@@ -114,7 +124,7 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     public CompletableFuture<Void> saveSkin(UUID identityUuid, String skin) {
         JsonObject body = new JsonObject();
         body.addProperty("skin", skin);
-        return write("PUT", "/v1/identities/" + identityUuid + "/cosmetics", body);
+        return write("PUT", cosmeticsPath(identityUuid), body);
     }
 
     /** {@inheritDoc} */
@@ -122,7 +132,7 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     public CompletableFuture<Void> saveAura(UUID identityUuid, String aura) {
         JsonObject body = new JsonObject();
         body.addProperty("aura", aura);
-        return write("PUT", "/v1/identities/" + identityUuid + "/cosmetics", body);
+        return write("PUT", cosmeticsPath(identityUuid), body);
     }
 
     /** {@inheritDoc} */
@@ -132,6 +142,15 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     }
 
     // --- Internal helpers ---
+
+    /**
+     * Builds the path of an identity's cosmetics resource.
+     * @param identityUuid The identity the path addresses.
+     * @return The request path, relative to the base URI.
+     */
+    private static String cosmeticsPath(UUID identityUuid) {
+        return IDENTITY_PATH + identityUuid + COSMETICS_PATH;
+    }
 
     /**
      * Extracts a string from a JSON member, mapping JSON null to Java null.
