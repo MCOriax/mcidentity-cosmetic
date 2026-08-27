@@ -12,44 +12,35 @@ This index is the sole authority that indexes and manages `.agents/`. Nothing
 outside `.agents/` may dictate or write files inside this tree. Any file added to
 or removed from `.agents/` is reflected here in the same commit.
 
+It lists this repository's own instructions only. The branching, commit, pull
+request, task workflow, placement, versioning, and creator conventions are not
+stored here: they are served by the `lxagents-agents-base` connector and routed
+from `agents://index/root-index.md`. See the bootstrap block in
+[`../AGENTS.md`](../AGENTS.md).
+
 ## Rules
 
 | File | Purpose |
 |---|---|
 | [`rules/repository.md`](rules/repository.md) | Rules specific to this repository (own your tables, key by identity). |
-| [`rules/directories.md`](rules/directories.md) | Placement authority for `.agents/` and `wiki/`, including creating a new folder. |
-| [`rules/versioning.md`](rules/versioning.md) | Never change the project version without explicit user approval. |
 
-## Git
+## Memory
 
 | File | Purpose |
 |---|---|
-| [`git/commit-conventions.md`](git/commit-conventions.md) | Conventional commit formatting rules. |
-| [`git/branching-strategy.md`](git/branching-strategy.md) | Branch naming, stacking order, schema and cross-platform change tags. |
-| [`git/pull-request-template.md`](git/pull-request-template.md) | Human-readable PR titles and the required body sections. |
+| [`memory/tasks/duplicate-instruction-audit.md`](memory/tasks/duplicate-instruction-audit.md) | Record of the audit that removed the instructions duplicated from the shared set. |
 
 ## Planning
 
 | File | Purpose |
 |---|---|
-| [`planning/task-workflow.md`](planning/task-workflow.md) | Intake, task decomposition, stacked branches, in-order merging. |
 | [`planning/feature-implementation-steps.md`](planning/feature-implementation-steps.md) | Bottom-up implementation planning template. |
 
 ## Prompts
 
 | File | Purpose |
 |---|---|
-| [`prompts/branch-and-commit.md`](prompts/branch-and-commit.md) | Standing prompt applying the branch and commit convention to every task. |
 | [`prompts/folia-compatibility-check.md`](prompts/folia-compatibility-check.md) | Region-threading violation review template. |
-
-## Creators
-
-| File | Purpose |
-|---|---|
-| [`creators/instruction-creator.md`](creators/instruction-creator.md) | Creates and maintains instruction files under `.agents/`. |
-| [`creators/information-creator.md`](creators/information-creator.md) | Creates and maintains documentation pages under `wiki/`. |
-| [`creators/changelog-creator.md`](creators/changelog-creator.md) | Creates and maintains versioned logs under `wiki/logs/`. |
-| [`creators/index-creator.md`](creators/index-creator.md) | Owns the template, split threshold, and audit for every `INDEX.md`. |
 
 ## Architecture
 

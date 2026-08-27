@@ -11,10 +11,39 @@ SpigotMC, PaperMC, and Folia. It is an **add-on** to the core
 [MCIdentity](https://github.com/MCOriax/mcidentity) plugin, not a fork of it — it
 owns `identity_equipped_cosmetics` and nothing else.
 
+## Shared Instruction Set
+
+The conventions this repository follows — branching, commits, pull requests, task
+workflow, the creators — live in the shared instruction set served by the
+**`lxagents-agents-base`** MCP server. This repository carries only what is its
+own. **Resolve the shared set before doing any work:**
+
+1. If the `lxagents-agents-base` connector is available in this session, that is
+   the shared set. Refer to it as `{shared}`; its files are addressed as
+   `agents://{folder}/{file}.md`.
+2. Read `agents://manifest.json` once. It lists every shared file with its `name`,
+   path and description — one read instead of twenty, and it is what the routing
+   tables below are checked against.
+3. Read `agents://index/root-index.md` and route from there. Do not bulk-read the
+   set.
+4. If the connector is not available, say so plainly and continue with this
+   repository's local instruction set only. **Do not reconstruct the missing rules
+   from memory, and do not clone or copy them into this repository.**
+
+Never commit shared content into this repository. A file that can be read from
+`agents://` must not exist here as a copy — see
+`{shared}/rules/duplicate-instruction-audit.md`.
+
+**Local overrides shared.** A file in `.agents/` whose `name` matches a shared
+file's `name` replaces that shared file entirely for this repository. This
+repository declares no overrides; if one is added, list it in
+[`.agents/INDEX.md`](.agents/INDEX.md).
+
 ## Reading order (mandatory)
 
-1. Read `AGENTS.md`.
-2. Read the root [`INDEX.md`](INDEX.md) — and nothing else at this stage.
+1. Read `AGENTS.md`, including the shared instruction set block above.
+2. Resolve the shared set, then read the root [`INDEX.md`](INDEX.md) — and nothing
+   else at this stage.
 3. From its routing table, pick the ONE index whose scope matches the task, and
    read that index.
 4. If that index delegates to a child index, follow the one branch that matches.
@@ -46,10 +75,9 @@ reading ahead.
 ## Placement
 
 * New instructions go to `.agents/{folder}/{file}.md` per
-  [`.agents/rules/directories.md`](.agents/rules/directories.md).
+  `agents://rules/directories.md`.
 * New documentation goes to `wiki/{folder}/{file}.md`.
-* New or updated indexes follow
-  [`.agents/creators/index-creator.md`](.agents/creators/index-creator.md).
+* New or updated indexes follow `agents://creators/index-creator.md`.
 
 ## Discovery Protocol
 
@@ -71,15 +99,15 @@ Always active. The user never has to restate them.
 
 | Convention | Authority |
 |---|---|
-| Task intake, decomposition, branch order, merge order | [`.agents/planning/task-workflow.md`](.agents/planning/task-workflow.md) |
-| Branch naming | [`.agents/git/branching-strategy.md`](.agents/git/branching-strategy.md) |
-| Commit messages | [`.agents/git/commit-conventions.md`](.agents/git/commit-conventions.md) |
-| Pull request title and body | [`.agents/git/pull-request-template.md`](.agents/git/pull-request-template.md) |
-| The standing prompt tying them together | [`.agents/prompts/branch-and-commit.md`](.agents/prompts/branch-and-commit.md) |
+| Task intake, decomposition, branch order, merge order | `agents://planning/task-workflow.md` |
+| Branch naming | `agents://git/branching-strategy.md` |
+| Commit messages | `agents://git/commit-conventions.md` |
+| Pull request title and body | `agents://git/pull-request-template.md` |
+| The standing prompt tying them together | `agents://prompts/branch-and-commit.md` |
 
 ## Version rule
 
 Never change the project version without explicit user approval — see
-[`.agents/rules/versioning.md`](.agents/rules/versioning.md). This includes
+`agents://rules/versioning.md`. This includes
 creating a new `wiki/logs/{Major}/{Minor}/{Patch}/` directory, which is itself a
 version claim.

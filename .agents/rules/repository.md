@@ -41,6 +41,6 @@ The Gradle wrapper is committed; never invoke a system-installed `gradle`.
   [`../planning/feature-implementation-steps.md`](../planning/feature-implementation-steps.md).
 * **Docs and index.** Keep the `wiki/` pages current with any structural or
   user-facing change, and update the index that owns the changed scope in the
-  same commit. See [`../creators/index-creator.md`](../creators/index-creator.md).
+  same commit. See `agents://creators/index-creator.md`.
 * **Versions.** Never edit `project-version` in `gradle.properties` on your own
-  initiative. See [`versioning.md`](versioning.md).
+  initiative. See `agents://rules/versioning.md`.

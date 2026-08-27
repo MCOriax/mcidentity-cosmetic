@@ -9,8 +9,9 @@ description: Index of wiki/logs/ — every released version of the MCIdentityCos
 **Parent:** [wiki-index](../INDEX.md)
 
 Versions are listed **newest first**, one row per version directory. Creating a
-new version directory requires user approval — see
-[`../../.agents/rules/versioning.md`](../../.agents/rules/versioning.md).
+new version directory requires user approval — see the versioning rule in the
+shared instruction set, `agents://rules/versioning.md`, resolved through the
+`lxagents-agents-base` connector.
 
 ## Versions
 
