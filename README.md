@@ -41,6 +41,14 @@ Start here:
 
 The project website is <https://mcoriax.github.io/>.
 
+## Working with agents
+
+Agents start at [`AGENTS.md`](AGENTS.md), which routes to this repository's own
+instructions and to the shared instruction set served by the `lxagents-agents-base`
+MCP connector.
+
 ## License
 
+Proprietary and commercial — copyright (c) 2026 MCOriax, all rights reserved. Use
+is limited to MCOriax, to parties holding its written permission, and to buyers.
 See [`LICENSE`](LICENSE).
