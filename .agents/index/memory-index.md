@@ -13,6 +13,12 @@ file added to or removed from `.agents/memory/` is reflected here in the same
 commit. Memory is written freely and needs no approval — see
 `agents://rules/memory-policy.md`.
 
+## State
+
+| File | Purpose |
+|---|---|
+| [`../memory/state/repository-state.md`](../memory/state/repository-state.md) | Current known state — instruction system, version and release status, what is not built, next step. |
+
 ## Tasks
 
 | File | Purpose |
