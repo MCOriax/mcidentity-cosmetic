@@ -29,6 +29,7 @@ from `agents://index/root-index.md`. See the bootstrap block in
 | File | Purpose |
 |---|---|
 | [`memory/tasks/duplicate-instruction-audit.md`](memory/tasks/duplicate-instruction-audit.md) | Record of the audit that removed the instructions duplicated from the shared set. |
+| [`memory/tasks/agents-setup.md`](memory/tasks/agents-setup.md) | Record of the AGENTS-SETUP adoption: plan, audit result, and decisions. |
 
 ## Planning
 
