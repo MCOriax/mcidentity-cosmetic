@@ -38,6 +38,9 @@ the repository. No plugin behavior changed in this release.
 - `LICENSE` commercial terms replacing the placeholder: proprietary, MCOriax,
   2026, granting use to the organization, to parties holding its written
   permission, and to buyers.
+- `.claude/CLAUDE.md` — a single `@../AGENTS.md` import, so Claude Code loads
+  the same entry point every other agent reads instead of a second copy that
+  would drift from it.
 
 ## Changed
 
