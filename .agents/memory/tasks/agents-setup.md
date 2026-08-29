@@ -1,0 +1,97 @@
+---
+name: memory-tasks-agents-setup
+description: Record of the AGENTS-SETUP task that adopted the centralized index layout, the agent wiki tree, and the auto-activation contract.
+---
+
+# Task: Agents Setup
+
+**Date:** 2026-08-29
+**Mode:** B — consuming repository, shared set resolved through the
+`lxagents-agents-base` connector.
+**Base branch:** `master`
+**Requested by:** the user — "set up the agent instruction system, check for
+duplicated agent instructions".
+
+## Goal
+
+Bring this repository onto the current shared architecture. It was scaffolded
+before indexes moved to `.agents/index/`, so it still routed through `INDEX.md`
+files, carried no agent wiki tree, and had an `AGENTS.md` without the
+auto-activation contract or the trigger table.
+
+## Objective
+
+Done when: no `INDEX.md` exists anywhere; every index is
+`.agents/index/{scope}-index.md`; `.agents/wiki/context/repository-map.md`
+exists and is filled from real discovery; `AGENTS.md` carries the connector
+bootstrap verbatim, the auto-activation contract, the row-for-row trigger table
+and the canonical discovery block; the two seed memory files exist and are
+indexed; and no folder forbidden to a consumer remains under `.agents/`.
+
+## Detail and boundaries
+
+* **No plugin behavior changes.** No file under `api/`, `common/`, `bukkit/`,
+  or `platforms/` is touched.
+* **No version bump.** `project-version=0.0.0` stays, and no new
+  `wiki/logs/{M}/{m}/{p}/` directory is created — the release task appends to
+  the existing `0/0/0` changelog.
+* **No shared content vendored.** Nothing readable from `agents://` is copied
+  in.
+* The `wiki/` page bodies are already accurate and are left alone; only their
+  routing moves.
+
+## Duplicate-instruction audit
+
+Run first, at the user's explicit request, per
+[`../../../.agents`](../..) → `agents://rules/duplicate-instruction-audit.md`.
+
+29 candidates under `.agents/` after the audit's exclusions, matched against the
+27-file shared manifest by frontmatter `name`, then normalized body `sha256`,
+then path.
+
+**Result: no file shadows the shared set.** The eleven that did were removed
+earlier — see [`duplicate-instruction-audit.md`](duplicate-instruction-audit.md).
+
+Three findings fell outside that strict test and were approved for repair:
+
+| Finding | Why it is not a `name` match | Approved action |
+|---|---|---|
+| `docs/index-maintenance.md` | Own `name`, but mandates maintaining `INDEX.md` — the thing `agents://rules/directories.md` declares a hard failure. Subject owned by `agents://creators/index-creator.md`. | Delete. |
+| `docs/wiki-sync-rules.md` | Own `name`, but all 8 paths in its table are dead, and its subject restates `agents://rules/change-propagation.md`. | Rewrite down to the two genuinely local rules and relocate. |
+| `planning/` and `prompts/` folders | Contents are local, but both folders are shared-only — a consumer may not carry them. | Relocate contents, remove the folders. |
+
+## Decisions
+
+| Decision | Choice |
+|---|---|
+| Branch naming | Shared convention wins over the harness-assigned `claude/…` branch — tool-preset prefixes and generated suffixes are forbidden by `agents://git/branching-strategy.md`. |
+| License | Proprietary/commercial, MCOriax, 2026. Grants use to the organization, to parties written permission is given to, and to buyers. |
+| Version | Unchanged at `0.0.0`. |
+| `docs/` folder | Retired. Both files were stale; neither subject is local. |
+
+## Tasks
+
+| # | Title | Scope | Branch | Files / areas | PR |
+|---|---|---|---|---|---|
+| 1 | Task record | This file — the confirmed plan, written before the work | `chore/agents-setup-plan` | `.agents/memory/tasks/` | |
+| 2 | Instruction placement | Retire the folders a consumer may not carry; relocate the local content that survives | `chore/instruction-placement` | `.agents/planning/`, `.agents/prompts/`, `.agents/docs/`, `.agents/skills/`, `.agents/wiki/sop/` | |
+| 3 | Agent wiki tree | The mandatory orientation page for agents | `docs/agent-wiki` | `.agents/wiki/context/` | |
+| 4 | Index system | Replace all four `INDEX.md` with the centralized layout | `refactor/agent-index` | `.agents/index/`, `INDEX.md`, `.agents/INDEX.md`, `wiki/INDEX.md`, `wiki/logs/INDEX.md` | |
+| 5 | Root files | Entry point, overview, license | `docs/agents-entry-point` | `AGENTS.md`, `README.md`, `LICENSE` | |
+| 6 | Release | State seed, changelog, index rows, close this record | `chore/agents-setup-release` | `.agents/memory/state/`, `wiki/logs/0/0/0/` | |
+
+Task 1 branches from `master`; task `k` branches from task `k-1`. Every task
+appends its own entry below in the same commit as its work.
+
+## Progress
+
+### Task 1 — `chore/agents-setup-plan`
+
+Created this record with the confirmed plan, the audit result, and the four
+decisions above. Nothing else was written: the plan exists before the work so a
+reviewer can check the work against it rather than inferring it from a diff.
+
+Task 2 now depends on the placement decisions recorded here — specifically that
+`skills/` receives the implementation-steps template and `.agents/wiki/sop/`
+receives the Folia review template, so that `planning/` and `prompts/` can be
+removed rather than emptied.
