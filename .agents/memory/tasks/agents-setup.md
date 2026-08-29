@@ -182,3 +182,33 @@ them would falsify the record rather than fix a link.
 `memory-index.md` deliberately carries no `State` section yet — task 6 creates
 `repository-state.md` and adds its row in the same commit, so no index row here
 points at a file that does not exist.
+
+### Task 5 — `docs/agents-entry-point`
+
+`AGENTS.md` rewritten from an overview into an activation contract. It now
+carries, in the order the setup procedure names them: the connector bootstrap
+reproduced verbatim from `agents://rules/mcp-connector.md`, the auto-activation
+contract, the trigger table, the reading order, the routing protocol, the iron
+rule, the placement summary, the canonical discovery block, the version rule,
+and the no-session-links rule. No rule body is stated in it — every row points
+somewhere.
+
+The trigger table mirrors `agents://rules/auto-activation.md` row-for-row, in
+order and unedited, then appends 24 local rows so this repository's own
+instructions actually fire. Every local instruction file has a row; without them
+the local set would sit unread behind an index nothing routes to. The four
+mandatory standard files are deliberately **not** rows — they load
+unconditionally, and the always-on paragraph above the table is what carries
+them. The discovery protocol is the one that would go missing otherwise, since
+it has no trigger row by design.
+
+`README.md` gained the "Working with agents" line naming the connector, and its
+license line now states the terms rather than only linking the file. Its
+documentation link had already been repointed in task 4.
+
+`LICENSE` replaced the `# License` placeholder with the commercial license the
+user specified: proprietary, MCOriax, 2026, granting use to the organization
+itself, to a party holding its written permission, and to a buyer — with the
+definitions, restrictions, ownership, third-party-component, termination,
+warranty, liability, and severability sections a commercial grant needs to be
+readable as one.
