@@ -73,12 +73,12 @@ Three findings fell outside that strict test and were approved for repair:
 
 | # | Title | Scope | Branch | Files / areas | PR |
 |---|---|---|---|---|---|
-| 1 | Task record | This file — the confirmed plan, written before the work | `chore/agents-setup-plan` | `.agents/memory/tasks/` | |
-| 2 | Instruction placement | Retire the folders a consumer may not carry; relocate the local content that survives | `chore/instruction-placement` | `.agents/planning/`, `.agents/prompts/`, `.agents/docs/`, `.agents/skills/`, `.agents/wiki/sop/` | |
-| 3 | Agent wiki tree | The mandatory orientation page for agents | `docs/agent-wiki` | `.agents/wiki/context/` | |
-| 4 | Index system | Replace all four `INDEX.md` with the centralized layout | `refactor/agent-index` | `.agents/index/`, `INDEX.md`, `.agents/INDEX.md`, `wiki/INDEX.md`, `wiki/logs/INDEX.md` | |
-| 5 | Root files | Entry point, overview, license | `docs/agents-entry-point` | `AGENTS.md`, `README.md`, `LICENSE` | |
-| 6 | Release | State seed, changelog, index rows, close this record | `chore/agents-setup-release` | `.agents/memory/state/`, `wiki/logs/0/0/0/` | |
+| 1 | Task record | This file — the confirmed plan, written before the work | `chore/agents-setup-plan` | `.agents/memory/tasks/` | #11 |
+| 2 | Instruction placement | Retire the folders a consumer may not carry; relocate the local content that survives | `chore/instruction-placement` | `.agents/planning/`, `.agents/prompts/`, `.agents/docs/`, `.agents/skills/`, `.agents/wiki/sop/` | #12 |
+| 3 | Agent wiki tree | The mandatory orientation page for agents | `docs/agent-wiki` | `.agents/wiki/context/` | #13 |
+| 4 | Index system | Replace all four `INDEX.md` with the centralized layout | `refactor/agent-index` | `.agents/index/`, `INDEX.md`, `.agents/INDEX.md`, `wiki/INDEX.md`, `wiki/logs/INDEX.md` | #14 |
+| 5 | Root files | Entry point, overview, license | `docs/agents-entry-point` | `AGENTS.md`, `README.md`, `LICENSE` | #15 |
+| 6 | Release | State seed, changelog, index rows, close this record | `chore/agents-setup-release` | `.agents/memory/state/`, `wiki/logs/0/0/0/` | #16 |
 
 Task 1 branches from `master`; task `k` branches from task `k-1`. Every task
 appends its own entry below in the same commit as its work.
@@ -212,3 +212,40 @@ itself, to a party holding its written permission, and to a buyer — with the
 definitions, restrictions, ownership, third-party-component, termination,
 warranty, liability, and severability sections a commercial grant needs to be
 readable as one.
+
+### Task 6 — `chore/agents-setup-release`
+
+Closing task. Added `.agents/memory/state/repository-state.md` with its row in
+`memory-index.md` in this same commit, completing the two-file memory seed the
+setup procedure requires.
+
+Logged the adoption in `wiki/logs/0/0/0/CHANGELOG.md` under `Added`, `Changed`,
+and a new `Removed` section. **No version directory was created and no version
+was bumped**: `0.0.0` has never been cut — no tag exists locally or on the
+remote and nothing has been published — so its log is still accumulating rather
+than closed, and appending to it is not rewriting a release.
+
+Left alone deliberately: that changelog's `Released: 2026-08-08` header. No tag
+or artifact supports it, so it is inaccurate, but a release date is a version
+claim and correcting one unilaterally is exactly what the versioning rule
+forbids. Recorded in `repository-state.md` and raised as a finding instead.
+
+The `PR` column above is filled in this commit rather than in task 1. Task 1's
+branch sits at the bottom of the stack, so pushing to it at this point would
+invalidate every branch above it; the release task already contains all of them,
+so writing the numbers here rebases nothing.
+
+The chain opened as #11 through #16 after the user gave the explicit yes both
+gates require — one to open pull requests, one to merge. Each pull request
+targets the branch below it and states its own position in the merge order.
+
+## Status
+
+**Done.** All six tasks landed. The objective in full: no `INDEX.md` remains
+anywhere; every index is `.agents/index/{scope}-index.md`;
+`.agents/wiki/context/repository-map.md` exists and is filled from real
+discovery; `AGENTS.md` carries the bootstrap verbatim, the auto-activation
+contract, the row-for-row trigger table and the canonical discovery block; both
+seed memory files exist and are indexed; and no folder forbidden to a consumer
+remains under `.agents/`. No file under `api/`, `common/`, `bukkit/`, or
+`platforms/` was touched, and the version is unchanged.
