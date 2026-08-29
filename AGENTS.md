@@ -37,12 +37,13 @@ Never commit shared content into this repository. A file that can be read from
 **Local overrides shared.** A file in `.agents/` whose `name` matches a shared
 file's `name` replaces that shared file entirely for this repository. This
 repository declares no overrides; if one is added, list it in
-[`.agents/INDEX.md`](.agents/INDEX.md).
+[`.agents/index/root-index.md`](.agents/index/root-index.md).
 
 ## Reading order (mandatory)
 
 1. Read `AGENTS.md`, including the shared instruction set block above.
-2. Resolve the shared set, then read the root [`INDEX.md`](INDEX.md) — and nothing
+2. Resolve the shared set, then read
+   [`.agents/index/root-index.md`](.agents/index/root-index.md) — and nothing
    else at this stage.
 3. From its routing table, pick the ONE index whose scope matches the task, and
    read that index.
@@ -53,7 +54,7 @@ repository declares no overrides; if one is added, list it in
 
 Route by reading index tables, not by reading files.
 
-* Do NOT load every `INDEX.md`.
+* Do NOT load every index.
 * Do NOT bulk-scan `.agents/**` to build a registry.
 * Do NOT read an instruction body until that instruction has been selected.
 
@@ -65,12 +66,11 @@ reading ahead.
 
 * `AGENTS.md` and `README.md` are overviews and must never carry detailed rules
   or documentation.
-* The root `INDEX.md` is a **router only**. It lists other indexes. It must never
-  contain rules, documentation, prose, or direct links to leaf content, and it
-  must never be used to dictate or write files inside any subtree.
-* `.agents/INDEX.md` is the *sole* authority that indexes and manages `.agents/`;
-  nothing outside `.agents/` may dictate or write files inside it.
-* `wiki/INDEX.md` indexes `wiki/` and must never write into `.agents/`.
+* `.agents/index/root-index.md` is a **router only**. It lists other indexes. It
+  must never contain rules, documentation, prose, or direct links to leaf
+  content.
+* Every index is a file in `.agents/index/`, named `{scope}-index.md`. `INDEX.md`
+  is forbidden anywhere in this repository.
 
 ## Placement
 

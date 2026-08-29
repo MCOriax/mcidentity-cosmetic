@@ -28,7 +28,8 @@ restart. The default SQLite backend needs no configuration.
 
 ## Documentation
 
-Full documentation lives in [`wiki/INDEX.md`](wiki/INDEX.md).
+Full documentation lives in
+[`.agents/index/project-wiki-index.md`](.agents/index/project-wiki-index.md).
 
 Start here:
 
