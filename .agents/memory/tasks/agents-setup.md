@@ -143,3 +143,42 @@ for the underlying facts rather than restating them, per the two-wiki rule.
 Noted while writing, not acted on: `.agents/workflows/ci-pipeline.md` describes
 gates that no `.github/workflows/` enforces, because the directory does not
 exist. Recorded in the map as a gotcha and raised as a discovery finding.
+
+### Task 4 — `refactor/agent-index`
+
+Routing moved to the centralized layout. All four `INDEX.md` files are gone —
+`INDEX.md`, `.agents/INDEX.md`, `wiki/INDEX.md`, `wiki/logs/INDEX.md` — and six
+indexes now live in `.agents/index/`:
+
+| Index | Owns |
+|---|---|
+| `root-index.md` | Every local index, the shared router, the override table |
+| `agents-index.md` | The 15 local instruction folders, one section each |
+| `agent-wiki-index.md` | `.agents/wiki/` — `context/` and `sop/` |
+| `project-wiki-index.md` | `wiki/`, excluding `logs/` |
+| `memory-index.md` | `.agents/memory/` |
+| `logs-index.md` | `wiki/logs/`, newest version first |
+
+No scope crosses the split threshold: no local folder holds more than ten files
+and none has subfolders, so every scope is listed inline rather than earning a
+child index. `logs-index.md` is a child of `project-wiki-index.md`, which is the
+one nesting the shape calls for.
+
+The override table is present and empty, which is a statement rather than a
+placeholder: the audit found no local file whose `name` collides with a shared
+one, so this repository consumes the shared set unchanged.
+
+Live references to the deleted files were repaired in this commit rather than
+left dangling: `README.md` now points at `project-wiki-index.md`, and
+`.agents/workflows/ci-pipeline.md` no longer tells an agent to update a file the
+placement rule forbids. `AGENTS.md` had its routing paths repointed so nothing
+dangles; task 5 rewrites it in full.
+
+Left unchanged on purpose: the `INDEX.md` mentions inside
+`wiki/logs/0/0/0/CHANGELOG.md` and `memory/tasks/duplicate-instruction-audit.md`.
+Both are historical records of what the repository was at the time, and editing
+them would falsify the record rather than fix a link.
+
+`memory-index.md` deliberately carries no `State` section yet — task 6 creates
+`repository-state.md` and adds its row in the same commit, so no index row here
+points at a file that does not exist.

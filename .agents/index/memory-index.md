@@ -1,0 +1,21 @@
+---
+name: memory-index
+description: Index of .agents/memory/ — task records and repository state, read every session so work continues instead of restarting.
+---
+
+# Memory Index
+
+**Scope:** `.agents/memory/`
+**Parent:** [root-index](root-index.md)
+
+Read every session, and load only the rows whose scope matches the request. Any
+file added to or removed from `.agents/memory/` is reflected here in the same
+commit. Memory is written freely and needs no approval — see
+`agents://rules/memory-policy.md`.
+
+## Tasks
+
+| File | Purpose |
+|---|---|
+| [`../memory/tasks/agents-setup.md`](../memory/tasks/agents-setup.md) | Record of the AGENTS-SETUP adoption: plan, audit result, decisions, per-task entries. |
+| [`../memory/tasks/duplicate-instruction-audit.md`](../memory/tasks/duplicate-instruction-audit.md) | Record of the audit that removed the instructions duplicated from the shared set. |

@@ -17,7 +17,8 @@ Every pull request must pass these gates.
    not just the default SQLite one.
 4. **Shading validation.** The engine jar carries a single `plugin.yml` and none
    of the compile-only dependencies.
-5. **Docs.** `INDEX.md` and the affected `wiki/` pages were updated, and the
+5. **Docs.** The affected `wiki/` pages and the index that owns any added or
+   removed file were updated, and the
    version in `gradle.properties` was bumped.
 
 ## Notes
