@@ -29,6 +29,12 @@ pull requests, the task workflow, placement, versioning, and the creators all
 live there. Never copy one of those files in — see
 `agents://rules/duplicate-instruction-audit.md`.
 
+`.claude/CLAUDE.md` exists because Claude Code reads `CLAUDE.md` and not
+`AGENTS.md`. It is a single `@../AGENTS.md` import and carries no instruction
+text of its own. Never paste `AGENTS.md` into it — a second copy overrides the
+first by name and then goes stale, which is the failure the whole federation
+exists to prevent.
+
 ## Module layout
 
 Seven Gradle modules, declared in `settings.gradle`. Dependencies point downward
