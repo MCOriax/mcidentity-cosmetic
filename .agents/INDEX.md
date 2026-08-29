@@ -23,6 +23,13 @@ from `agents://index/root-index.md`. See the bootstrap block in
 | File | Purpose |
 |---|---|
 | [`rules/repository.md`](rules/repository.md) | Rules specific to this repository (own your tables, key by identity). |
+| [`rules/documentation-placement.md`](rules/documentation-placement.md) | Which wiki page covers which surface, where config keys live, what mirrors to the website. |
+
+## Agent Wiki
+
+| File | Purpose |
+|---|---|
+| [`wiki/sop/folia-compatibility-check.md`](wiki/sop/folia-compatibility-check.md) | Reviewing a change for Folia region-threading violations. |
 
 ## Memory
 
@@ -31,17 +38,7 @@ from `agents://index/root-index.md`. See the bootstrap block in
 | [`memory/tasks/duplicate-instruction-audit.md`](memory/tasks/duplicate-instruction-audit.md) | Record of the audit that removed the instructions duplicated from the shared set. |
 | [`memory/tasks/agents-setup.md`](memory/tasks/agents-setup.md) | Record of the AGENTS-SETUP adoption: plan, audit result, and decisions. |
 
-## Planning
 
-| File | Purpose |
-|---|---|
-| [`planning/feature-implementation-steps.md`](planning/feature-implementation-steps.md) | Bottom-up implementation planning template. |
-
-## Prompts
-
-| File | Purpose |
-|---|---|
-| [`prompts/folia-compatibility-check.md`](prompts/folia-compatibility-check.md) | Region-threading violation review template. |
 
 ## Architecture
 
@@ -65,6 +62,7 @@ from `agents://index/root-index.md`. See the bootstrap block in
 |---|---|
 | [`skills/add-storage-backend.md`](skills/add-storage-backend.md) | Implement a new storage backend. |
 | [`skills/add-cosmetic-field.md`](skills/add-cosmetic-field.md) | Add a field to the cosmetic schema compatibly. |
+| [`skills/feature-implementation-steps.md`](skills/feature-implementation-steps.md) | Bottom-up order for implementing a feature across the modules. |
 
 ## API
 
@@ -114,12 +112,6 @@ from `agents://index/root-index.md`. See the bootstrap block in
 |---|---|
 | [`workflows/ci-pipeline.md`](workflows/ci-pipeline.md) | Build, test, dialect parity, shading, and documentation gates. |
 
-## Docs
-
-| File | Purpose |
-|---|---|
-| [`docs/wiki-sync-rules.md`](docs/wiki-sync-rules.md) | Keep `wiki/` in sync with user-facing changes. |
-| [`docs/index-maintenance.md`](docs/index-maintenance.md) | Keep every index current with structural changes. |
 
 ## Personas
 

@@ -95,3 +95,31 @@ Task 2 now depends on the placement decisions recorded here — specifically tha
 `skills/` receives the implementation-steps template and `.agents/wiki/sop/`
 receives the Folia review template, so that `planning/` and `prompts/` can be
 removed rather than emptied.
+
+### Task 2 — `chore/instruction-placement`
+
+`.agents/` no longer carries a folder a consuming repository may not have.
+
+* `planning/feature-implementation-steps.md` → `skills/feature-implementation-steps.md`.
+  Its step 6 told an agent to bump the version; that contradicted
+  `agents://rules/versioning.md` and is now an explicit prohibition instead.
+  Its docs step pointed at `INDEX.md` and now points at the placement rule below.
+* `prompts/folia-compatibility-check.md` → `wiki/sop/folia-compatibility-check.md`,
+  reclassified from a prompt to an agent SOP and renamed to
+  `agent-wiki-sop-folia-compatibility-check` to match the agent-wiki pattern.
+* `docs/index-maintenance.md` deleted. Nothing local survived it: its whole
+  subject was maintaining `INDEX.md`.
+* `docs/wiki-sync-rules.md` replaced by `rules/documentation-placement.md`. All
+  eight paths in its table were dead and are corrected; the part that restated
+  `agents://rules/change-propagation.md` is gone; the two local rules — config
+  keys only in `wiki/environments/env.md` with no `.env.example`, and website
+  mirroring only from the website repository's own branch — are kept.
+
+`rules/repository.md` was repointed at the moved skill and the new rule.
+
+Correction carried from task 1: that commit added this record without its row in
+`.agents/INDEX.md`. The row was folded into task 1 rather than added here, so
+each commit stands consistent on its own.
+
+Task 3 now creates `.agents/wiki/context/`, joining the `wiki/sop/` folder this
+task introduced.
