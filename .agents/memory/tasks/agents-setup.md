@@ -123,3 +123,23 @@ each commit stands consistent on its own.
 
 Task 3 now creates `.agents/wiki/context/`, joining the `wiki/sop/` folder this
 task introduced.
+
+### Task 3 — `docs/agent-wiki`
+
+Added `.agents/wiki/context/repository-map.md`, the orientation page the setup
+procedure makes mandatory and this repository never had.
+
+Filled from real discovery, not assumption: seven modules with their Java file
+counts and import boundaries, the five storage backends, the four Gradle
+commands and the two environment variables `publish` needs, the runtime and
+per-platform entry points, the git-ignored generated paths, and five gotchas
+that are only visible in the build files — the `plugin.yml` filtering in the
+shaded jar, the explicit `shadowJar` ordering, the qualified `artifactId`, the
+MCIdentity hard dependency floor, and Folia scheduling.
+
+The page links to `wiki/information/architecture.md` and `wiki/guides/testing.md`
+for the underlying facts rather than restating them, per the two-wiki rule.
+
+Noted while writing, not acted on: `.agents/workflows/ci-pipeline.md` describes
+gates that no `.github/workflows/` enforces, because the directory does not
+exist. Recorded in the map as a gotcha and raised as a discovery finding.

@@ -29,6 +29,7 @@ from `agents://index/root-index.md`. See the bootstrap block in
 
 | File | Purpose |
 |---|---|
+| [`wiki/context/repository-map.md`](wiki/context/repository-map.md) | Orientation: modules, commands, entry points, generated paths, gotchas. |
 | [`wiki/sop/folia-compatibility-check.md`](wiki/sop/folia-compatibility-check.md) | Reviewing a change for Folia region-threading violations. |
 
 ## Memory
