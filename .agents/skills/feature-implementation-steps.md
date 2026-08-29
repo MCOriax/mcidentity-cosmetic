@@ -1,9 +1,9 @@
 ---
 name: feature-implementation-steps
-description: Bottom-up planning template for implementing a feature in this repository.
+description: Bottom-up procedure for implementing a feature in this repository — contract, persistence, schema, platform wiring, entry points, docs.
 ---
 
-# Planning: Feature Implementation Steps
+# Skill: Feature Implementation Steps
 
 Work bottom-up so each layer is testable before the next depends on it.
 
@@ -19,8 +19,13 @@ Work bottom-up so each layer is testable before the next depends on it.
    onto the owning thread before touching a player.
 5. **Entry points (`platforms:*`).** Only if the feature needs new registration
    or a new `plugin.yml` entry.
-6. **Docs.** Update the matching `wiki/` page and `INDEX.md` in the same pull
-   request, and bump the version.
+6. **Docs.** Update the page that covers the changed surface, per
+   [`../rules/documentation-placement.md`](../rules/documentation-placement.md),
+   and the index that owns any file you added or removed — both in the same
+   commit as the change.
+
+**Do not bump the version.** A release is its own task, and the version changes
+only with explicit user approval — `agents://rules/versioning.md`.
 
 ## Before starting
 

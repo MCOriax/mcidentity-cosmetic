@@ -1,9 +1,9 @@
 ---
-name: folia-compatibility-check
-description: Review template for finding region-threading violations in a change.
+name: agent-wiki-sop-folia-compatibility-check
+description: SOP for reviewing a change for Folia region-threading violations — the five questions to answer per changed file.
 ---
 
-# Prompt: Folia Compatibility Check
+# SOP: Folia Compatibility Check
 
 Use this template when reviewing a change that touches storage, GUIs, or
 scheduling.

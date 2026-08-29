@@ -38,9 +38,11 @@ The Gradle wrapper is committed; never invoke a system-installed `gradle`.
   [`../performance/async-first-policy.md`](../performance/async-first-policy.md).
 * **Bottom-up changes.** Define contracts in `api` before implementing in
   `common`/`bukkit`. See
-  [`../planning/feature-implementation-steps.md`](../planning/feature-implementation-steps.md).
+  [`../skills/feature-implementation-steps.md`](../skills/feature-implementation-steps.md).
 * **Docs and index.** Keep the `wiki/` pages current with any structural or
   user-facing change, and update the index that owns the changed scope in the
-  same commit. See `agents://creators/index-creator.md`.
+  same commit. Which page covers which surface is in
+  [`documentation-placement.md`](documentation-placement.md); the index shape is
+  `agents://creators/index-creator.md`.
 * **Versions.** Never edit `project-version` in `gradle.properties` on your own
   initiative. See `agents://rules/versioning.md`.
