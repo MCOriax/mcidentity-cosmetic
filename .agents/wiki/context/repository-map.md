@@ -43,12 +43,12 @@ only; nothing below imports from something above it.
 | Module | Java files | Holds | May import a platform type? |
 |---|---|---|---|
 | `api` | 9 | `CosmeticProvider`, `IdentitySource`, `IMCIdentityCosmeticDB`, and the `Cosmetics` / `ActiveIdentity` models | **No** — pure Java |
-| `common` | 11 | `MCIdentityCosmeticManager`, the five backends under `db/`, and the central-server client | **No** — pure Java |
-| `bukkit` | 17 | Command, tab completer, GUI, listeners, permissions, the `PlatformScheduler` abstraction, `MCIdentityBridge` | Yes |
+| `common` | 12 | `MCIdentityCosmeticManager`, the five backends under `db/`, and the central-server client | **No** — pure Java |
+| `bukkit` | 15 | Command, tab completer, GUI, listeners, permissions, the `Schedulers` registry, `MCIdentityBridge` | Yes |
 | `platforms:spigotmc` | 2 | `MCIdentityCosmeticPlugin` entry point | Yes |
 | `platforms:papermc` | 2 | `MCIdentityCosmeticPlugin` entry point | Yes |
 | `platforms:foliamc` | 3 | Entry point plus `FoliaPlatformScheduler` | Yes |
-| `platforms:engine` | 1 | `MCIdentityCosmeticEnginePlugin` — the universal jar that bundles the three above | Yes |
+| `platforms:engine` | 3 | `MCIdentityCosmeticEnginePlugin` and `EngineSchedulers` — the universal jar that bundles the three above | Yes |
 
 Package root is `io.github.mcoriax.mcidentitycosmetic` in every module.
 
@@ -101,8 +101,8 @@ toolchain and the configuration cache are pinned through it.
   `${rootProject.name}-${project.name}`, so `api` publishes as
   `mcidentity-cosmetic-api`. Without the prefix every plugin in the group would
   collide on a bare `io.github.mcoriax:api`.
-* **MCIdentity is a hard dependency**, 4.0.0 or newer — the release where its own
-  cosmetic system was removed. The plugin does not degrade to running without it.
+* **MCIdentity is a hard dependency**, 4.2.0 or newer — the first release that exports
+  the scheduler types this add-on shares. The plugin does not degrade to running without it.
 * **Folia threading.** Never touch a `Player`, an `Inventory`, or the world from a
   database callback without going through `Schedulers` / `PlatformScheduler`.
   Review any such change against
