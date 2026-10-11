@@ -1,8 +1,8 @@
 package io.github.mcoriax.mcidentitycosmetic.papermc;
 
+import io.github.mcoriax.mcidentity.bukkit.scheduler.BukkitPlatformScheduler;
+import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.AbstractMCIdentityCosmeticPlugin;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.BukkitPlatformScheduler;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.PlatformScheduler;
 
 /**
  * PaperMC entry point.

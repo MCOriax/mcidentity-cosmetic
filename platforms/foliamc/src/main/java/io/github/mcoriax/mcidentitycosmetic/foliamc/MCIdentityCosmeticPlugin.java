@@ -1,7 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.foliamc;
 
+import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.AbstractMCIdentityCosmeticPlugin;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentitycosmetic.foliamc.scheduler.FoliaPlatformScheduler;
 
 /**
