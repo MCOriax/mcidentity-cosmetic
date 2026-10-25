@@ -7,6 +7,8 @@ import io.github.mcoriax.mcidentitycosmetic.bukkit.tabcompleter.MCIdentityCosmet
 import io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents.BukkitCosmeticToolPort;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents.MCAgentsToolRegistrar;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.commands.MCIdentityCosmeticCommand;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.config.AgentsSettings;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.config.MCAgentsGlobal;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.identity.MCIdentityBridge;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.listeners.CosmeticGuiListener;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
@@ -90,6 +92,39 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
     private MCIdentityCosmeticService service;
 
     /**
+     * The {@code agents} block of {@code config.yml}, read on enable; both
+     * values {@value AgentsSettings#GLOBAL} until then.
+     */
+    private volatile AgentsSettings agentsSettings = new AgentsSettings(null, null);
+
+    /**
+     * Gets the {@code agents} block as configured, with {@code global} values
+     * left unresolved.
+     * @return The agents settings read on enable.
+     */
+    public AgentsSettings getAgentsSettings() {
+        return agentsSettings;
+    }
+
+    /**
+     * Gets the AI model this plugin's agent work runs on: {@code agents.model},
+     * or MCAgents' own when it is {@code global}.
+     * @return The model id, blank when it is global and MCAgents has none.
+     */
+    public String getAgentsModel() {
+        return agentsSettings.resolveModel(new MCAgentsGlobal());
+    }
+
+    /**
+     * Gets the OpenRouter API key this plugin's agent work runs on:
+     * {@code agents.token}, or MCAgents' own when it is {@code global}.
+     * @return The key, blank when it is global and MCAgents has none.
+     */
+    public String getAgentsToken() {
+        return agentsSettings.resolveToken(new MCAgentsGlobal());
+    }
+
+    /**
      * Supplies the platform specific scheduler installed during {@link #onEnable()}.
      * @return the scheduler implementation for this platform.
      */
@@ -133,6 +168,10 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+
+        agentsSettings = AgentsSettings.read(getConfig());
+        getLogger().info("AI agent model: " + (agentsSettings.globalModel()
+                ? "global (MCAgents)" : agentsSettings.model()));
 
         Plugin corePlugin = getServer().getPluginManager().getPlugin(CORE_PLUGIN_NAME);
         if (corePlugin == null) {
