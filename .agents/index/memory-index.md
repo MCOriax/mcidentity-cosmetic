@@ -27,6 +27,7 @@ commit. Memory is written freely and needs no approval — see
 | [`../memory/tasks/claude-md-import.md`](../memory/tasks/claude-md-import.md) | Record of adding .claude/CLAUDE.md as an import of the root AGENTS.md. |
 | [`../memory/tasks/duplicate-instruction-audit.md`](../memory/tasks/duplicate-instruction-audit.md) | Record of the audit that removed the instructions duplicated from the shared set. |
 | [`../memory/tasks/plugin-unification.md`](../memory/tasks/plugin-unification.md) | Record of the shared release workflows, Minecraft 26.3 support, the MCAgents tools sub-project, the release-branch gate, and the 0.1.0 release — closed. |
+| [`../memory/tasks/agents-config.md`](../memory/tasks/agents-config.md) | Record of the `agents` block (model and token, `global` by default) resolved against MCAgents' own settings. |
 
 ## Decisions
 
