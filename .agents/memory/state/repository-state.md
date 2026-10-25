@@ -11,7 +11,7 @@ description: Current known state of the MCIdentityCosmetic repository — what e
 
 The MCIdentityCosmetic plugin — a Gradle multi-project build shipping skins and
 auras for MCIdentity identities across SpigotMC, PaperMC, and Folia from one
-universal shaded jar. Group `io.github.mcoriax`, version `0.1.0`, Java toolchain
+universal shaded jar. Group `io.github.mcoriax`, version `0.2.0`, Java toolchain
 25.
 
 Layout, commands, entry points and build gotchas are in
@@ -41,12 +41,13 @@ eleven files that shadowed the shared set; the second found none remaining.
 
 ## Version and release
 
-`project-version=0.1.0` in `gradle.properties`, cut on 2026-10-25 by the
-`release/0.1.0` branch with the owner's approval; `wiki/logs/0/1/0/CHANGELOG.md`
-logs it. Before it, `0.0.0` was never tagged or published.
+`project-version=0.2.0` in `gradle.properties`, cut on 2026-10-25 by the
+`release/0.2.0` branch with the owner's approval; `wiki/logs/0/2/0/CHANGELOG.md`
+logs it. Before 0.1.0, `0.0.0` was never tagged or published.
 
-* 2026-10-25: release 0.1.0 prepared — its merge is the first that runs Publish
-  (tag `v0.1.0`, GitHub Packages) and Release (the engine jar).
+* 2026-10-25: release 0.1.0 merged and tagged `v0.1.0`.
+* 2026-10-25: release 0.2.0 prepared (the `agents` block) — its merge runs Publish
+  (tag `v0.2.0`) and Release.
 
 Its header says `Released: 2026-08-08`, which no tag or artifact supports. That
 line is a version claim, so it was left alone rather than corrected unilaterally.
@@ -61,6 +62,6 @@ line is a version claim, so it was left alone rather than corrected unilaterally
 
 ## Next obvious step
 
-Merge `release/0.1.0` and confirm Publish tagged `v0.1.0` and Release attached
+Merge `release/0.2.0` and confirm Publish tagged `v0.2.0` and Release attached
 the engine jar. After that, a pull-request build workflow so the CI gates are
 enforced rather than described is the largest gap.
