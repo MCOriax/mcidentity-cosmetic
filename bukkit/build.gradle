@@ -18,9 +18,9 @@ repositories {
 dependencies {
     api project(':api')
     api project(':common')
-    // The MCAgents AI tools. Not part of the published API, so implementation:
-    // the engine jar still bundles it through its runtime classpath.
-    implementation project(':tools')
+    // The MCAgents AI tools. compileOnly keeps the unpublished tools module out of
+    // this module's published POM; the engine jar bundles it instead.
+    compileOnly project(':tools')
 
     compileOnly 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
 
@@ -29,6 +29,7 @@ dependencies {
     compileOnly 'org.jetbrains:annotations:26.1.0'
     compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
 
+    testImplementation project(':tools')
     testImplementation 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
     testImplementation("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
     testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
