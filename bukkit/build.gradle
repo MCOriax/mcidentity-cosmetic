@@ -18,6 +18,9 @@ repositories {
 dependencies {
     api project(':api')
     api project(':common')
+    // The MCAgents AI tools. Not part of the published API, so implementation:
+    // the engine jar still bundles it through its runtime classpath.
+    implementation project(':tools')
 
     compileOnly 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
 

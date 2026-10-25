@@ -4,18 +4,22 @@ import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformTask;
 import io.github.mcoriax.mcidentitycosmetic.api.db.IMCIdentityCosmeticDB;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.tabcompleter.MCIdentityCosmeticTabCompleter;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents.BukkitCosmeticToolPort;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents.MCAgentsToolRegistrar;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.commands.MCIdentityCosmeticCommand;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.identity.MCIdentityBridge;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.listeners.CosmeticGuiListener;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticManager;
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
+import io.github.mcoriax.mcidentitycosmetic.tools.GetMyCosmeticsTool;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -153,6 +157,11 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
         getCommand("cosmetic").setExecutor(new MCIdentityCosmeticCommand(this, service));
         getCommand("cosmetic").setTabCompleter(new MCIdentityCosmeticTabCompleter());
         getServer().getPluginManager().registerEvents(new CosmeticGuiListener(service), this);
+
+        // MCAgents is optional: offer it the read-only player tools when it is
+        // installed, and carry on silently without them when it is not.
+        MCAgentsToolRegistrar.register(this, List.of(
+                new GetMyCosmeticsTool(new BukkitCosmeticToolPort(this, service))));
 
         getLogger().info("MCIdentityCosmeticPlugin has been enabled!");
     }

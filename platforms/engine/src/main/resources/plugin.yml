@@ -16,6 +16,11 @@ description: A universal cosmetic add-on plugin for SpigotMC, PaperMC, and Folia
 depend:
   - MCIdentity
 
+# MCAgents is optional: when it is installed it enables first, and this plugin
+# offers it read-only AI tools about the player's own cosmetics.
+softdepend:
+  - MCAgents
+
 libraries:
   - com.google.code.gson:gson:2.13.2
   - org.postgresql:postgresql:42.7.11
