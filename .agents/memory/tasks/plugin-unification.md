@@ -68,3 +68,23 @@ yet). The engine layout already matched MCIdentity, so nothing structural change
 `./gradlew build` passes locally.
 
 * `org.jetbrains:annotations` is now declared `compileOnly` in `bukkit`, because spigot-api 26.3 no longer puts it on the compile classpath.
+
+### Task 4 — feat/agent-tools
+
+Added the pure Java `tools` module (`mcidentity-cosmetic-tools`, depends on `api` only)
+with one read-only player tool, `get_my_cosmetics`: the profession of the caller's
+active identity, whether a skin is equipped, and the aura code. It rejects any caller
+that is not an online player and never returns the skin blob.
+
+* MCAgents is bound by reflection, not by `io.github.mcpaimon:mcagents-tools`: the
+  local `PluginTool` mirrors `AITool`, and `MCAgentsToolAdapter` exposes it as a
+  `java.lang.reflect.Proxy` of the `AITool` loaded from MCAgents' class loader.
+* `bukkit/bridge/mcagents` holds the port implementation and `MCAgentsToolRegistrar`,
+  called at the end of `onEnable`; it also registers the `cosmetics` category.
+* `bukkit` takes `tools` as `implementation` (not `api`), so the published bukkit
+  module's API is unchanged; the engine jar bundles it. `tools` is not published.
+* Every `plugin.yml` softdepends on `MCAgents`. Documented in `wiki/reference/ai-tools.md`.
+* Left: MCAgents has no unregister, so after a plugin reload the first registration
+  (bound to the old, disabled plugin instance) stays and answers every call with an
+  error until MCAgents restarts too.
+

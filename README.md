@@ -15,6 +15,7 @@ and an aura (a system code). Swap identity and your appearance changes with it.
 - Selectable storage: SQLite (default), MySQL, PostgreSQL, MongoDB, or the
   MCIdentity central REST server.
 - Fully asynchronous persistence, cached per identity and dropped on swap.
+- Optional read-only AI tools for MCAgents — see [AI Tools](wiki/reference/ai-tools.md).
 
 ## Quick start
 
