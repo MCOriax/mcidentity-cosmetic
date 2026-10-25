@@ -26,6 +26,7 @@ commit. Memory is written freely and needs no approval — see
 | [`../memory/tasks/agents-setup.md`](../memory/tasks/agents-setup.md) | Record of the AGENTS-SETUP adoption: plan, audit result, decisions, per-task entries. |
 | [`../memory/tasks/claude-md-import.md`](../memory/tasks/claude-md-import.md) | Record of adding .claude/CLAUDE.md as an import of the root AGENTS.md. |
 | [`../memory/tasks/duplicate-instruction-audit.md`](../memory/tasks/duplicate-instruction-audit.md) | Record of the audit that removed the instructions duplicated from the shared set. |
+| [`../memory/tasks/plugin-unification.md`](../memory/tasks/plugin-unification.md) | Record of the shared release workflows, Minecraft 26.3 support and the MCAgents tools sub-project. |
 
 ## Decisions
 
