@@ -23,7 +23,7 @@ The full build, including the shaded universal jar, runs with:
 | Module | Coverage |
 |---|---|
 | `common` | The provider facade, the backend factory, the SQLite backend against a real database file, and the MySQL, PostgreSQL, and MongoDB dialects over mocked drivers. |
-| `bukkit` | Logic that does not need a live server, with Bukkit value types mocked. |
+| `bukkit` | Logic that does not need a live server, with Bukkit value types mocked, and the `agents` block — `global` and blank values deferring to MCAgents, explicit values used as written (`AgentsSettingsTest`). |
 | `tools` | The AI tools against a fake port, and the MCAgents adapter against a stand-in `AITool` interface. |
 | `platforms:*` | Structural contract of each entry point: a concrete public `JavaPlugin` with lifecycle hooks. |
 
