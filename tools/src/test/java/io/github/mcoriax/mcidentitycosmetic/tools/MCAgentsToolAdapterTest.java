@@ -61,8 +61,11 @@ class MCAgentsToolAdapterTest {
         assertEquals(List.of("test"), tool.getCategories());
         assertTrue(tool.getParametersJsonSchema().startsWith("{"));
         assertEquals("MCAgentsTool[echo_tool]", tool.toString());
-        assertEquals(tool, tool);
-        assertNotEquals(tool, MCAgentsToolAdapter.create(FakeAITool.class, new EchoTool()));
+        // Proxy identity: equal to itself, never to another proxy of the same tool.
+        Object self = tool;
+        Object other = MCAgentsToolAdapter.create(FakeAITool.class, new EchoTool());
+        assertTrue(tool.equals(self));
+        assertFalse(tool.equals(other));
         assertEquals(System.identityHashCode(tool), tool.hashCode());
     }
 
