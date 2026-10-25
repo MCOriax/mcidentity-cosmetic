@@ -5,13 +5,13 @@ description: Current known state of the MCIdentityCosmetic repository — what e
 
 # Repository State
 
-**As of:** 2026-08-29
+**As of:** 2026-10-25
 
 ## What this repository is
 
 The MCIdentityCosmetic plugin — a Gradle multi-project build shipping skins and
 auras for MCIdentity identities across SpigotMC, PaperMC, and Folia from one
-universal shaded jar. Group `io.github.mcoriax`, version `0.0.0`, Java toolchain
+universal shaded jar. Group `io.github.mcoriax`, version `0.1.0`, Java toolchain
 25.
 
 Layout, commands, entry points and build gotchas are in
@@ -41,26 +41,26 @@ eleven files that shadowed the shared set; the second found none remaining.
 
 ## Version and release
 
-`project-version=0.0.0` in `gradle.properties`. **No release has ever been cut**
-— there is no git tag locally or on the remote, and nothing has been published.
-`wiki/logs/0/0/0/CHANGELOG.md` is therefore still accumulating rather than
-closed.
+`project-version=0.1.0` in `gradle.properties`, cut on 2026-10-25 by the
+`release/0.1.0` branch with the owner's approval; `wiki/logs/0/1/0/CHANGELOG.md`
+logs it. Before it, `0.0.0` was never tagged or published.
+
+* 2026-10-25: release 0.1.0 prepared — its merge is the first that runs Publish
+  (tag `v0.1.0`, GitHub Packages) and Release (the engine jar).
 
 Its header says `Released: 2026-08-08`, which no tag or artifact supports. That
 line is a version claim, so it was left alone rather than corrected unilaterally.
 
 ## What is not built
 
-* **No CI.** `.github/workflows/` does not exist. The gates described in
-  `.agents/workflows/ci-pipeline.md` are conventions run locally, enforced by
-  nothing.
-* **No release automation**, and no published artifact on GitHub Packages.
+* **No CI build gate.** `.github/workflows/` holds only `publish.yml` and
+  `release.yml`, which run after a `release/{version}` pull request merges; the
+  gates in `.agents/workflows/ci-pipeline.md` are still run locally.
 * `LICENSE` now carries commercial terms; no source file carries a license
   header yet, though `.agents/compliance/license-headers.md` calls for them.
 
 ## Next obvious step
 
-Decide whether `0.0.0` is cut as-is or the work so far rolls into a first real
-version. Either is a version claim and needs explicit user approval. Adding
-`.github/workflows/` so the CI gates are enforced rather than described is the
-next largest gap after that.
+Merge `release/0.1.0` and confirm Publish tagged `v0.1.0` and Release attached
+the engine jar. After that, a pull-request build workflow so the CI gates are
+enforced rather than described is the largest gap.
