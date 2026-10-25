@@ -36,6 +36,7 @@ updated for a given change is decided by
 | [`../../wiki/reference/commands.md`](../../wiki/reference/commands.md) | `/cosmetic` subcommands and their permission nodes. |
 | [`../../wiki/reference/database.md`](../../wiki/reference/database.md) | Storage backends and the `identity_equipped_cosmetics` schema. |
 | [`../../wiki/reference/api.md`](../../wiki/reference/api.md) | Developer API for integrating plugins. |
+| [`../../wiki/reference/ai-tools.md`](../../wiki/reference/ai-tools.md) | The MCAgents AI tools, what they return, and who can use them. |
 
 ## Guides
 

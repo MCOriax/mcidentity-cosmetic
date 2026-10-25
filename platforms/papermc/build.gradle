@@ -31,6 +31,7 @@ dependencies {
     // compileOnly is not inherited by the test classpath; bukkit (which
     // re-exposes api and common) is added back for tests explicitly.
     testImplementation project(':bukkit')
+    testImplementation project(':tools')
     testImplementation("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
     testImplementation 'io.papermc.paper:paper-api:26.3.build.222-stable'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'

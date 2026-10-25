@@ -1,0 +1,23 @@
+plugins {
+    id 'java-library'
+}
+
+// MCAgents AI tools. Pure Java: no Bukkit, Paper, Spigot, or Folia type may be
+// imported here. MCAgents' own AITool interface is not a compile dependency —
+// the bukkit module binds these tools to it at runtime through a reflective
+// proxy, so this module builds without the MCAgents package registry.
+dependencies {
+    api project(':api')
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+base {
+    archivesName = "${rootProject.name}-tools"
+}
