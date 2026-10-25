@@ -17,4 +17,5 @@ the same commit.
 
 | Version | Summary | Files |
 |---|---|---|
+| [`0/1/0`](../../wiki/logs/0/1/0/CHANGELOG.md) | First release: identity-scoped skins and auras across five backends, Minecraft 26.3, release-branch-gated publishing, and the MCAgents `get_my_cosmetics` tool. | `CHANGELOG.md` |
 | [`0/0/0`](../../wiki/logs/0/0/0/CHANGELOG.md) | Agent instruction and documentation architecture added, then adopted onto the shared set and the centralized index layout. | `CHANGELOG.md` |
