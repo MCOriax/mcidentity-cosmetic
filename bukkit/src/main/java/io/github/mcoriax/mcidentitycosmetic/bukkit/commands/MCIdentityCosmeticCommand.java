@@ -1,208 +1,79 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
-import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
-
-import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveIdentity;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.gui.OpenCosmeticGui;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
-import java.util.Objects;
-import java.util.concurrent.CompletableFuture;
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Executor for {@code /cosmetic}.
  *
  * <p>With no arguments it opens the cosmetic menu for the identity the player is
- * wearing. The subcommands change one field at a time — never both — so a skin
- * change can never clear an aura.</p>
+ * wearing; otherwise it dispatches to the named {@link CosmeticSubcommand}. Every
+ * subcommand's node is checked here, before its handler runs.</p>
  */
 public final class MCIdentityCosmeticCommand implements CommandExecutor {
 
     /**
-     * The argument that clears a field instead of setting it.
+     * Every subcommand, the bare {@code /cosmetic} first, in help order.
      */
-    private static final String CLEAR = "clear";
-
-    private final Plugin plugin;
-    private final MCIdentityCosmeticService service;
+    private final List<CosmeticSubcommand> subcommands;
 
     /**
      * @param plugin  The owning plugin.
      * @param service The runtime facade.
      */
     public MCIdentityCosmeticCommand(Plugin plugin, MCIdentityCosmeticService service) {
-        this.plugin = Objects.requireNonNull(plugin, "plugin");
-        this.service = Objects.requireNonNull(service, "service");
+        this.subcommands = List.of(
+                new OpenMenuSubcommand(plugin, service),
+                new InfoSubcommand(service),
+                new SkinSubcommand(service),
+                new AuraSubcommand(service));
+    }
+
+    /**
+     * Gets every subcommand, the bare {@code /cosmetic} included.
+     * @return The subcommands, in help order.
+     */
+    public List<CosmeticSubcommand> subcommands() {
+        return subcommands;
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (args.length == 0) {
-            return !require(sender, Permissions.USE) || handleOpen(sender);
-        }
-
-        return switch (args[0].toLowerCase()) {
-            case "skin" -> !require(sender, Permissions.SKIN) || handleSkin(sender, args);
-            case "aura" -> !require(sender, Permissions.AURA) || handleAura(sender, args);
-            case "info" -> !require(sender, Permissions.INFO) || handleInfo(sender);
-            default -> {
-                sendHelp(sender);
-                yield true;
+        String name = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
+        for (CosmeticSubcommand subcommand : subcommands) {
+            if (subcommand.name().equals(name)) {
+                if (Permissions.has(sender, subcommand.permission())) {
+                    subcommand.execute(sender, args);
+                } else {
+                    Messages.error(sender, "You do not have permission to do that.");
+                }
+                return true;
             }
-        };
-    }
-
-    /**
-     * Opens the cosmetic menu.
-     * @param sender The command sender.
-     * @return Always true.
-     */
-    private boolean handleOpen(CommandSender sender) {
-        if (!(sender instanceof Player player)) {
-            Messages.error(sender, "Only a player can open the cosmetic menu.");
-            return true;
         }
-        OpenCosmeticGui.execute(plugin, service, player);
+        sendHelp(sender);
         return true;
     }
 
     /**
-     * Reports what the wearer's identity is currently wearing.
-     * @param sender The command sender.
-     * @return Always true.
-     */
-    private boolean handleInfo(CommandSender sender) {
-        if (!(sender instanceof Player player)) {
-            Messages.error(sender, "Only a player can inspect their cosmetics.");
-            return true;
-        }
-        ActiveIdentity identity = service.activeIdentity(player).orElse(null);
-        if (identity == null) {
-            Messages.error(player, "You must be wearing an identity to inspect cosmetics.");
-            return true;
-        }
-
-        service.provider().getCosmetics(identity.identityUuid()).thenAccept(cosmetics ->
-                Schedulers.runForEntity(player, () -> {
-                    Messages.info(player, "Cosmetics worn by your active identity:");
-                    player.sendMessage(ChatColor.GRAY + "  Skin: " + ChatColor.WHITE
-                            + (cosmetics.hasSkin() ? "equipped" : "none"));
-                    player.sendMessage(ChatColor.GRAY + "  Aura: " + ChatColor.WHITE
-                            + (cosmetics.hasAura() ? Messages.sanitize(cosmetics.aura()) : "none"));
-                }, null));
-        return true;
-    }
-
-    /**
-     * Sets or clears the skin.
-     * @param sender The command sender.
-     * @param args The raw arguments.
-     * @return Always true.
-     */
-    private boolean handleSkin(CommandSender sender, String[] args) {
-        if (!(sender instanceof Player player)) {
-            Messages.error(sender, "Only a player can change a skin.");
-            return true;
-        }
-        if (args.length < 2) {
-            Messages.error(player, "Usage: /cosmetic skin <texture_base64|clear>");
-            return true;
-        }
-
-        String value = CLEAR.equalsIgnoreCase(args[1]) ? null : args[1];
-        apply(player, service.saveSkin(player, value),
-                value == null ? "Cleared your skin." : "Updated your skin.");
-        return true;
-    }
-
-    /**
-     * Sets or clears the aura.
-     * @param sender The command sender.
-     * @param args The raw arguments.
-     * @return Always true.
-     */
-    private boolean handleAura(CommandSender sender, String[] args) {
-        if (!(sender instanceof Player player)) {
-            Messages.error(sender, "Only a player can change an aura.");
-            return true;
-        }
-        if (args.length < 2) {
-            Messages.error(player, "Usage: /cosmetic aura <code|clear>");
-            return true;
-        }
-
-        String value = CLEAR.equalsIgnoreCase(args[1]) ? null : args[1];
-        apply(player, service.saveAura(player, value),
-                value == null ? "Cleared your aura." : "Updated your aura.");
-        return true;
-    }
-
-    /**
-     * Reports the outcome of a change on the player's own thread.
-     * @param player The player.
-     * @param result The pending change.
-     * @param successMessage The message shown when it saved.
-     */
-    private void apply(Player player, CompletableFuture<Boolean> result, String successMessage) {
-        result.thenAccept(saved -> Schedulers.runForEntity(player, () -> {
-            if (saved) {
-                Messages.success(player, successMessage);
-            } else {
-                Messages.error(player, "That cosmetic change was refused. "
-                        + "You may not be wearing an identity.");
-            }
-        }, null));
-    }
-
-    /**
-     * Sends the usage summary.
+     * Sends the usage summary, listing only what the sender may run.
      * @param sender The recipient.
      */
     private void sendHelp(CommandSender sender) {
         Messages.info(sender, "Cosmetics belong to the identity you are wearing.");
-        helpLine(sender, Permissions.USE, "/cosmetic", "open the cosmetic menu");
-        helpLine(sender, Permissions.INFO, "/cosmetic info", "show what your identity wears");
-        helpLine(sender, Permissions.SKIN, "/cosmetic skin <texture_base64|clear>", "set or clear the skin");
-        helpLine(sender, Permissions.AURA, "/cosmetic aura <code|clear>", "set or clear the aura");
-    }
-
-    /**
-     * Sends one usage line, only when the sender may run it.
-     * @param sender The recipient.
-     * @param node The node the subcommand requires.
-     * @param usage The usage text.
-     * @param description What the subcommand does.
-     */
-    private void helpLine(CommandSender sender, String node, String usage, String description) {
-        if (Permissions.has(sender, node)) {
-            sender.sendMessage(ChatColor.GRAY + "  " + usage + ChatColor.DARK_GRAY + " — " + description);
+        for (CosmeticSubcommand subcommand : subcommands) {
+            if (Permissions.has(sender, subcommand.permission())) {
+                sender.sendMessage(ChatColor.GRAY + "  " + subcommand.usage()
+                        + ChatColor.DARK_GRAY + " — " + subcommand.description());
+            }
         }
-    }
-
-    /**
-     * Checks a permission, telling the sender when they lack it.
-     *
-     * <p>A dispatch arm reads {@code !require(...) || handle(...)}: a refusal
-     * skips the handler and still reports the command as handled, because the
-     * refusal message has already been sent.</p>
-     *
-     * @param sender The command sender.
-     * @param node   The permission node required.
-     * @return True when the sender holds the node.
-     */
-    private boolean require(CommandSender sender, String node) {
-        if (Permissions.has(sender, node)) {
-            return true;
-        }
-        Messages.error(sender, "You do not have permission to do that.");
-        return false;
     }
 }
