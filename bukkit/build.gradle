@@ -49,6 +49,12 @@ test {
     inputs.files(
         fileTree("${rootDir}/platforms") { include '*/src/main/java/**/*.java' }
     ).withPropertyName('platformSources').withPathSensitivity(PathSensitivity.RELATIVE)
+
+    // PermissionsTest reads every platform's plugin.yml to prove each node the
+    // code checks is declared in all four.
+    inputs.files(
+        fileTree("${rootDir}/platforms") { include '*/src/main/resources/plugin.yml' }
+    ).withPropertyName('pluginDescriptors').withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 base {
