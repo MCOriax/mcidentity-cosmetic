@@ -56,14 +56,14 @@ public class MySQLDB extends AbstractSqlCosmeticDB {
     @Override
     protected String[] schemaStatements() {
         return new String[] {
-            "CREATE TABLE IF NOT EXISTS identity_equipped_cosmetics (identity_uuid VARCHAR(36) PRIMARY KEY, skin TEXT DEFAULT NULL, aura VARCHAR(255) DEFAULT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
+            CosmeticSchema.CREATE_TABLE
         };
     }
 
     /** {@inheritDoc} */
     @Override
     protected String upsertCosmeticSql(String column) {
-        return "INSERT INTO identity_equipped_cosmetics (identity_uuid, " + column + ") VALUES (?, ?) "
+        return "INSERT INTO " + CosmeticSchema.TABLE + " (identity_uuid, " + column + ") VALUES (?, ?) "
              + "ON DUPLICATE KEY UPDATE " + column + " = VALUES(" + column + ")";
     }
 }
