@@ -3,13 +3,17 @@ package io.github.mcoriax.mcidentitycosmetic.bukkit;
 import io.github.mcoriax.mcidentitycosmetic.api.CosmeticProvider;
 import io.github.mcoriax.mcidentitycosmetic.api.IdentitySource;
 import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.event.MCIdentityCosmeticSetEvent;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
 /**
  * The runtime facade every listener and command goes through.
@@ -42,6 +46,25 @@ public final class MCIdentityCosmeticService {
      */
     public CosmeticProvider provider() {
         return provider;
+    }
+
+    /**
+     * Reads what the player's active identity wears, then hands it to
+     * {@code onPlayerThread} on the thread that owns the player.
+     *
+     * @param player The player.
+     * @param noIdentityMessage The error shown, and nothing read, when the
+     *                          player wears no identity.
+     * @param onPlayerThread Receives the identity's cosmetics.
+     */
+    public void withActiveCosmetics(Player player, String noIdentityMessage, Consumer<Cosmetics> onPlayerThread) {
+        ActiveIdentity identity = activeIdentity(player).orElse(null);
+        if (identity == null) {
+            Messages.error(player, noIdentityMessage);
+            return;
+        }
+        provider.getCosmetics(identity.identityUuid()).thenAccept(cosmetics ->
+                Schedulers.runForEntity(player, () -> onPlayerThread.accept(cosmetics), null));
     }
 
     /**

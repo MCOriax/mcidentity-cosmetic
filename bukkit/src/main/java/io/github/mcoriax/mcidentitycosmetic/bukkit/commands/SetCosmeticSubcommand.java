@@ -4,7 +4,6 @@ import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
-import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.util.concurrent.CompletableFuture;
@@ -17,7 +16,7 @@ import java.util.function.BiFunction;
  * <p>The two differ only in their wording, node and save call, so they are two
  * instances of this class, built by {@link #skin} and {@link #aura}.</p>
  */
-final class SetCosmeticSubcommand implements CosmeticSubcommand {
+final class SetCosmeticSubcommand extends PlayerSubcommand {
 
     /**
      * The argument that clears a field instead of setting it.
@@ -25,24 +24,9 @@ final class SetCosmeticSubcommand implements CosmeticSubcommand {
     static final String CLEAR = "clear";
 
     /**
-     * The field's name with its article, as used in messages ("a skin").
-     */
-    private final String article;
-
-    /**
      * The field's name, as used in messages ("skin").
      */
     private final String field;
-
-    /**
-     * The node guarding this subcommand.
-     */
-    private final String permission;
-
-    /**
-     * The usage line.
-     */
-    private final String usage;
 
     /**
      * Saves a new value, or null to clear, on the identity the player wears.
@@ -58,10 +42,9 @@ final class SetCosmeticSubcommand implements CosmeticSubcommand {
      */
     private SetCosmeticSubcommand(String article, String field, String permission, String valueName,
                                   BiFunction<Player, String, CompletableFuture<Boolean>> save) {
-        this.article = article;
+        super(field, permission, "/cosmetic " + field + " <" + valueName + "|" + CLEAR + ">",
+                "set or clear the " + field, "Only a player can change " + article + ".");
         this.field = field;
-        this.permission = permission;
-        this.usage = "/cosmetic " + field + " <" + valueName + "|" + CLEAR + ">";
         this.save = save;
     }
 
@@ -84,31 +67,7 @@ final class SetCosmeticSubcommand implements CosmeticSubcommand {
     }
 
     @Override
-    public String permission() {
-        return permission;
-    }
-
-    @Override
-    public String usage() {
-        return usage;
-    }
-
-    @Override
-    public String name() {
-        return field;
-    }
-
-    @Override
-    public String description() {
-        return "set or clear the " + field;
-    }
-
-    @Override
-    public void execute(CommandSender sender, String[] args) {
-        if (!(sender instanceof Player player)) {
-            Messages.error(sender, "Only a player can change " + article + ".");
-            return;
-        }
+    void execute(Player player, String[] args) {
         if (args.length < 2) {
             Messages.error(player, "Usage: " + usage());
             return;

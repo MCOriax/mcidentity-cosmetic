@@ -15,8 +15,8 @@ import java.util.logging.Logger;
  * Base class for JDBC-backed {@link IMCIdentityCosmeticDB} implementations.
  *
  * <p>All query logic shared by the SQLite, MySQL, and PostgreSQL backends lives
- * here; concrete subclasses supply only their connection and the upsert whose
- * syntax genuinely differs. Every operation runs asynchronously on a dedicated
+ * here; concrete subclasses supply their connection and override a dialect hook
+ * only where their syntax genuinely differs. Every operation runs asynchronously on a dedicated
  * {@link DatabaseExecutor} and opens a short-lived connection, so no external
  * connection pool is required and the game thread is never blocked.</p>
  *
@@ -72,9 +72,12 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
 
     /**
      * Supplies the ordered DDL statements creating this plugin's schema.
-     * @return The dialect-specific schema statements.
+     * @return The schema statements; by default the one table definition every
+     *         supported dialect accepts.
      */
-    protected abstract String[] schemaStatements();
+    protected String[] schemaStatements() {
+        return new String[] {CosmeticSchema.CREATE_TABLE};
+    }
 
     /**
      * Decides whether a schema statement failure may be ignored.
@@ -88,9 +91,12 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
     /**
      * Supplies the single-column upsert with (identity_uuid, value) parameters.
      * @param column The allow-listed column name, "skin" or "aura".
-     * @return The dialect-specific SQL.
+     * @return The SQL; by default the {@code ON CONFLICT} form SQLite and
+     *         PostgreSQL share.
      */
-    protected abstract String upsertCosmeticSql(String column);
+    protected String upsertCosmeticSql(String column) {
+        return CosmeticSchema.onConflictUpsert(column);
+    }
 
     // --- IMCIdentityCosmeticDB ---
 
