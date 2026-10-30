@@ -10,7 +10,7 @@ packages sit under `io.github.mcoriax.mcidentitycosmetic`.
 |---|---|
 | `api` | Pure Java contracts: the cosmetic model and the persistence interface. |
 | `common` | Pure Java logic and the storage backends. |
-| `bukkit` | Shared Bukkit core: the Cosmetic GUI, listeners, commands, and the scheduler registry. |
+| `bukkit` | Shared Bukkit core: the Cosmetic GUI, listeners, one handler per `/cosmetic` subcommand, the storage bootstrap, and the scheduler registry. |
 | `tools` | Pure Java MCAgents AI tools and the reflective adapter that binds them to MCAgents; see [AI Tools](../reference/ai-tools.md). |
 | `platforms:spigotmc` | SpigotMC entry point. |
 | `platforms:papermc` | PaperMC entry point. |

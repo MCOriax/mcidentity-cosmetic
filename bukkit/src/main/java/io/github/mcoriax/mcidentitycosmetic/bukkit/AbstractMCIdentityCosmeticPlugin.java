@@ -1,30 +1,24 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
-import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformTask;
-import io.github.mcoriax.mcidentitycosmetic.api.db.IMCIdentityCosmeticDB;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.tabcompleter.MCIdentityCosmeticTabCompleter;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents.BukkitCosmeticToolPort;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents.MCAgentsToolRegistrar;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.commands.MCIdentityCosmeticCommand;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.config.AgentsSettings;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.config.DatabaseOptions;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.config.MCAgentsGlobal;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.identity.MCIdentityBridge;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.listeners.CosmeticGuiListener;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
-import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticManager;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.storage.CosmeticStorage;
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
 import io.github.mcoriax.mcidentitycosmetic.tools.GetMyCosmeticsTool;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.File;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Shared bootstrap for every platform plugin entry point.
@@ -66,25 +60,9 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
             "io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler";
 
     /**
-     * Milliseconds between storage initialization retries.
+     * The storage backend and its schema initialization, created on enable.
      */
-    private static final long STORAGE_RETRY_PERIOD_MILLIS = 10_000L;
-
-    /**
-     * Whether the schema has been created successfully since enable.
-     */
-    private volatile boolean storageInitialized;
-
-    /**
-     * Guards against overlapping initialization attempts when one is still
-     * waiting on the database while the retry ticker fires again.
-     */
-    private final AtomicBoolean storageInitAttemptInFlight = new AtomicBoolean();
-
-    /**
-     * The retry ticker driving initialization attempts until one succeeds.
-     */
-    private volatile PlatformTask storageRetryTask;
+    private volatile CosmeticStorage storage;
 
     /**
      * The runtime facade shared by the listener and the command.
@@ -143,7 +121,8 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
      * @return True once storage initialization has completed.
      */
     public boolean isStorageInitialized() {
-        return storageInitialized;
+        CosmeticStorage current = storage;
+        return current != null && current.isInitialized();
     }
 
     @Override
@@ -186,7 +165,9 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
             return;
         }
 
-        if (!setupDatabase()) {
+        String databaseType = getConfig().getString("database.type", "sqlite");
+        storage = new CosmeticStorage(getLogger());
+        if (!storage.start(databaseType, DatabaseOptions.read(getConfig(), databaseType, getDataFolder()))) {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -204,100 +185,6 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
                 new GetMyCosmeticsTool(new BukkitCosmeticToolPort(this, service))));
 
         getLogger().info("MCIdentityCosmeticPlugin has been enabled!");
-    }
-
-    /**
-     * Creates the storage backend named by {@code database.type} and starts the
-     * schema initialization retry ticker.
-     *
-     * @return True when a backend was created; false when the configured type is
-     *         unknown and the plugin cannot continue.
-     */
-    private boolean setupDatabase() {
-        String type = getConfig().getString("database.type", "sqlite");
-
-        IMCIdentityCosmeticDB database;
-        try {
-            database = MCIdentityCosmeticManager.createDatabase(type, databaseOptions(type));
-        } catch (IllegalArgumentException e) {
-            getLogger().severe(e.getMessage()
-                    + " (supported: sqlite, mysql, postgresql, mongodb, central). Disabling...");
-            return false;
-        }
-        new MCIdentityCosmeticProvider(database);
-
-        // The ticker keeps retrying until one attempt succeeds, so a briefly
-        // unreachable database only delays startup instead of leaving the plugin
-        // half-initialized. The first attempt runs immediately.
-        storageRetryTask = Schedulers.runAsyncAtFixedRate(
-                () -> attemptStorageInitialization(database, type),
-                STORAGE_RETRY_PERIOD_MILLIS, STORAGE_RETRY_PERIOD_MILLIS);
-        attemptStorageInitialization(database, type);
-        return true;
-    }
-
-    /**
-     * Runs one schema initialization attempt, skipping while storage is already
-     * initialized or a previous attempt is still in flight.
-     * @param database The storage backend to initialize.
-     * @param type The configured database type, used in log messages.
-     */
-    private void attemptStorageInitialization(IMCIdentityCosmeticDB database, String type) {
-        if (storageInitialized || !storageInitAttemptInFlight.compareAndSet(false, true)) {
-            return;
-        }
-        database.initializeSchema().whenComplete((ignored, error) -> {
-            storageInitAttemptInFlight.set(false);
-            if (error == null) {
-                storageInitialized = true;
-                cancelStorageRetryTask();
-                getLogger().info("Connected to " + type + " storage and created the cosmetic schema");
-            } else {
-                getLogger().warning("Failed to initialize the " + type + " storage: "
-                        + error.getMessage() + ". Retrying in 10 seconds...");
-            }
-        });
-    }
-
-    /**
-     * Cancels the storage initialization retry ticker if it is still armed.
-     */
-    private void cancelStorageRetryTask() {
-        PlatformTask task = storageRetryTask;
-        if (task != null) {
-            task.cancel();
-            storageRetryTask = null;
-        }
-    }
-
-    /**
-     * Collects the connection settings of the selected database type.
-     * @param type The configured database type.
-     * @return The connection settings passed to the backend factory.
-     */
-    private Map<String, Object> databaseOptions(String type) {
-        String normalized = type == null ? "" : type.trim().toLowerCase();
-        String sectionPath = switch (normalized) {
-            case "central", "central_server" -> "central_server";
-            case "postgres" -> "database.postgresql";
-            case "mongo" -> "database.mongodb";
-            case "mariadb" -> "database.mysql";
-            default -> "database." + normalized;
-        };
-
-        ConfigurationSection section = getConfig().getConfigurationSection(sectionPath);
-        Map<String, Object> options = section != null
-                ? new HashMap<>(section.getValues(false)) : new HashMap<>();
-
-        if (normalized.equals("sqlite") || normalized.isEmpty()) {
-            // The configured file name is relative to the plugin data folder.
-            if (!getDataFolder().exists()) {
-                getDataFolder().mkdirs();
-            }
-            String fileName = options.getOrDefault("file", "mcidentitycosmetic.db").toString();
-            options.put("file", new File(getDataFolder(), fileName).getAbsolutePath());
-        }
-        return options;
     }
 
     /**
@@ -319,9 +206,9 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        cancelStorageRetryTask();
-        if (MCIdentityCosmeticProvider.hasDatabase()) {
-            MCIdentityCosmeticProvider.instance.shutdown();
+        CosmeticStorage current = storage;
+        if (current != null) {
+            current.stop();
         }
         service = null;
         getLogger().info("MCIdentityCosmeticPlugin has been disabled!");

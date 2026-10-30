@@ -7,7 +7,7 @@ description: Record of the command-permission audit, the single-responsibility r
 
 *Opened on project version 0.3.0.*
 
-**Status:** in progress — 1 of 3
+**Status:** in progress — 2 of 3
 
 ## Goal
 
@@ -65,3 +65,20 @@ Audit of `/cosmetic` (the only command; no console-only path, no other registrat
 * `PermissionsTest` and `MCIdentityCosmeticCommandTest` added; `wiki/reference/commands.md`
   rewritten, `wiki/guides/testing.md` lists the tests.
 * Next: task 2 splits the hot-spot classes.
+
+### Task 2 — refactor/single-responsibility
+
+* `common/db`: `DatabaseExecutor` (daemon pool, log-and-fall-back reads and writes,
+  throwing schema init) replaces the copies in `AbstractSqlCosmeticDB` and `MongoDB`;
+  `CosmeticSchema` holds the table, columns, the CREATE TABLE the three SQL dialects
+  repeated, and the `ON CONFLICT` upsert SQLite and PostgreSQL shared.
+* `bukkit/commands`: `MCIdentityCosmeticCommand` (211 lines) is now a dispatcher over
+  `CosmeticSubcommand` — `OpenMenuSubcommand`, `InfoSubcommand`, `SkinSubcommand`,
+  `AuraSubcommand` (the last two over `SetCosmeticSubcommand`). The tab completer takes
+  the same list.
+* `AbstractMCIdentityCosmeticPlugin` 328 -> ~215 lines: `storage/CosmeticStorage`
+  (backend creation, provider install, schema retry ticker, shutdown) and
+  `config/DatabaseOptions` (section lookup and SQLite path) moved out.
+* Messages, config keys, schema and the `api` module are unchanged. `DatabaseOptionsTest`
+  added; repository map, architecture and testing pages updated.
+* Next: the release task.
