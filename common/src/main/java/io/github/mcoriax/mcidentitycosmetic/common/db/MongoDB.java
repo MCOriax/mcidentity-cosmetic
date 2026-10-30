@@ -2,6 +2,7 @@ package io.github.mcoriax.mcidentitycosmetic.common.db;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.UpdateOptions;
@@ -12,12 +13,6 @@ import org.bson.Document;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Supplier;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  * MongoDB implementation of the cosmetic persistence contract.
@@ -33,16 +28,6 @@ import java.util.logging.Logger;
 public class MongoDB implements IMCIdentityCosmeticDB {
 
     /**
-     * The collection holding one document per identity.
-     */
-    private static final String COSMETICS = "identity_equipped_cosmetics";
-
-    /**
-     * Logger for driver and command failures.
-     */
-    private static final Logger LOGGER = Logger.getLogger(MongoDB.class.getName());
-
-    /**
      * The client owning the connection pool, or null when a database handle was
      * injected directly for tests.
      */
@@ -56,7 +41,7 @@ public class MongoDB implements IMCIdentityCosmeticDB {
     /**
      * Dedicated executor running every database operation off the game thread.
      */
-    private final ExecutorService executor;
+    private final DatabaseExecutor executor;
 
     /**
      * Creates a MongoDB backend for the given connection string.
@@ -64,9 +49,7 @@ public class MongoDB implements IMCIdentityCosmeticDB {
      * @param dbName The database name.
      */
     public MongoDB(String uri, String dbName) {
-        this.mongoClient = MongoClients.create(uri);
-        this.database = this.mongoClient.getDatabase(dbName);
-        this.executor = createExecutor();
+        this(MongoClients.create(uri), dbName);
     }
 
     /**
@@ -74,22 +57,26 @@ public class MongoDB implements IMCIdentityCosmeticDB {
      * @param database The database handle.
      */
     protected MongoDB(MongoDatabase database) {
-        this.mongoClient = null;
-        this.database = database;
-        this.executor = createExecutor();
+        this(null, database);
     }
 
     /**
-     * Builds the daemon worker pool shared by every operation.
-     * @return The executor service.
+     * Opens the named database on a client this backend owns.
+     * @param client The client.
+     * @param dbName The database name.
      */
-    private static ExecutorService createExecutor() {
-        AtomicInteger counter = new AtomicInteger(1);
-        return Executors.newFixedThreadPool(4, runnable -> {
-            Thread thread = new Thread(runnable, "MCIdentityCosmetic-MongoDB-" + counter.getAndIncrement());
-            thread.setDaemon(true);
-            return thread;
-        });
+    private MongoDB(MongoClient client, String dbName) {
+        this(client, client.getDatabase(dbName));
+    }
+
+    /**
+     * @param client The owned client, or null when the handle was injected.
+     * @param database The database handle.
+     */
+    private MongoDB(MongoClient client, MongoDatabase database) {
+        this.mongoClient = client;
+        this.database = database;
+        this.executor = new DatabaseExecutor(4, "MCIdentityCosmetic-MongoDB", RuntimeException.class);
     }
 
     /** {@inheritDoc} */
@@ -98,34 +85,32 @@ public class MongoDB implements IMCIdentityCosmeticDB {
         // The collection is keyed by _id, which Mongo indexes already, so there
         // is nothing to create. The call still round-trips to the server so a
         // misconfigured connection is reported at startup rather than on the
-        // first player interaction.
-        return CompletableFuture.runAsync(
-                () -> database.runCommand(new Document("ping", 1)), executor);
+        // first player interaction. A failure reaches the caller unwrapped.
+        return executor.runUnhandled(() -> database.runCommand(new Document("ping", 1)));
     }
 
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid) {
-        return supplyAsync(Cosmetics.NONE, () -> {
-            Document doc = database.getCollection(COSMETICS)
-                    .find(Filters.eq("_id", identityUuid.toString())).first();
+        return executor.read(Cosmetics.NONE, () -> {
+            Document doc = collection().find(Filters.eq("_id", identityUuid.toString())).first();
             if (doc == null) {
                 return Cosmetics.NONE;
             }
-            return new Cosmetics(doc.getString("skin"), doc.getString("aura"));
+            return new Cosmetics(doc.getString(CosmeticSchema.SKIN), doc.getString(CosmeticSchema.AURA));
         });
     }
 
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> saveSkin(UUID identityUuid, String skin) {
-        return saveField(identityUuid, "skin", skin);
+        return saveField(identityUuid, CosmeticSchema.SKIN, skin);
     }
 
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> saveAura(UUID identityUuid, String aura) {
-        return saveField(identityUuid, "aura", aura);
+        return saveField(identityUuid, CosmeticSchema.AURA, aura);
     }
 
     /** {@inheritDoc} */
@@ -147,44 +132,20 @@ public class MongoDB implements IMCIdentityCosmeticDB {
      * @return A future that completes when saved.
      */
     private CompletableFuture<Void> saveField(UUID identityUuid, String field, String value) {
-        return runAsync(() -> database.getCollection(COSMETICS).updateOne(
-                Filters.eq("_id", identityUuid.toString()),
-                value == null ? Updates.unset(field) : Updates.set(field, value),
-                new UpdateOptions().upsert(true)));
+        return executor.run(() -> {
+            collection().updateOne(
+                    Filters.eq("_id", identityUuid.toString()),
+                    value == null ? Updates.unset(field) : Updates.set(field, value),
+                    new UpdateOptions().upsert(true));
+            return null;
+        });
     }
 
     /**
-     * Runs a write asynchronously, logging any driver failure without failing
-     * the returned future.
-     * @param action The action to run.
-     * @return A future that completes once the write finishes.
+     * The collection holding one document per identity.
+     * @return The collection.
      */
-    private CompletableFuture<Void> runAsync(Runnable action) {
-        return CompletableFuture.runAsync(() -> {
-            try {
-                action.run();
-            } catch (RuntimeException e) {
-                LOGGER.log(Level.WARNING, "Cosmetic database write failed", e);
-            }
-        }, executor);
-    }
-
-    /**
-     * Supplies a read asynchronously, returning a fallback on failure.
-     * @param fallback The value to return if the read fails.
-     * @param action The action producing the result.
-     * @param <T> The result type.
-     * @return A future completing with the result, or the fallback on failure.
-     */
-    @SuppressWarnings("unchecked")
-    private <T> CompletableFuture<T> supplyAsync(Object fallback, Supplier<T> action) {
-        return CompletableFuture.supplyAsync(() -> {
-            try {
-                return action.get();
-            } catch (RuntimeException e) {
-                LOGGER.log(Level.WARNING, "Cosmetic database read failed", e);
-                return (T) fallback;
-            }
-        }, executor);
+    private MongoCollection<Document> collection() {
+        return database.getCollection(CosmeticSchema.TABLE);
     }
 }

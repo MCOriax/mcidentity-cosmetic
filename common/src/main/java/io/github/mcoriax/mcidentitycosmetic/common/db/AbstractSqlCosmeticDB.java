@@ -7,13 +7,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -22,8 +17,8 @@ import java.util.logging.Logger;
  * <p>All query logic shared by the SQLite, MySQL, and PostgreSQL backends lives
  * here; concrete subclasses supply only their connection and the upsert whose
  * syntax genuinely differs. Every operation runs asynchronously on a dedicated
- * daemon executor and opens a short-lived connection, so no external connection
- * pool is required and the game thread is never blocked.</p>
+ * {@link DatabaseExecutor} and opens a short-lived connection, so no external
+ * connection pool is required and the game thread is never blocked.</p>
  *
  * <p>Failure semantics: reads resolve to {@link Cosmetics#NONE} after logging
  * and writes complete normally after logging, while {@link #initializeSchema()}
@@ -32,24 +27,14 @@ import java.util.logging.Logger;
 public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
 
     /**
-     * Logger for connection and statement failures.
+     * Logger for a missing JDBC driver.
      */
     private static final Logger LOGGER = Logger.getLogger(AbstractSqlCosmeticDB.class.getName());
 
     /**
-     * The only column names this class will ever interpolate into SQL.
-     *
-     * <p>A column name cannot be a bound parameter, so the upsert has to build
-     * it into the statement. Restricting it to this frozen set is what keeps
-     * that safe — nothing outside these two constants can ever reach the
-     * statement text.</p>
-     */
-    private static final Set<String> COLUMNS = Set.of("skin", "aura");
-
-    /**
      * Dedicated executor running every database operation off the game thread.
      */
-    private final ExecutorService executor;
+    private final DatabaseExecutor executor;
 
     /**
      * Creates the backend with its own asynchronous executor.
@@ -58,12 +43,7 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
      * @param poolName The base name given to the worker threads.
      */
     protected AbstractSqlCosmeticDB(int poolSize, String poolName) {
-        AtomicInteger counter = new AtomicInteger(1);
-        this.executor = Executors.newFixedThreadPool(poolSize, runnable -> {
-            Thread thread = new Thread(runnable, poolName + "-" + counter.getAndIncrement());
-            thread.setDaemon(true);
-            return thread;
-        });
+        this.executor = new DatabaseExecutor(poolSize, poolName, SQLException.class);
     }
 
     /**
@@ -134,12 +114,12 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
     @Override
     public CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid) {
         return supplyAsync(Cosmetics.NONE, conn -> {
-            String sql = "SELECT skin, aura FROM identity_equipped_cosmetics WHERE identity_uuid = ?";
+            String sql = "SELECT skin, aura FROM " + CosmeticSchema.TABLE + " WHERE identity_uuid = ?";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, identityUuid.toString());
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
-                        return new Cosmetics(rs.getString("skin"), rs.getString("aura"));
+                        return new Cosmetics(rs.getString(CosmeticSchema.SKIN), rs.getString(CosmeticSchema.AURA));
                     }
                 }
             }
@@ -151,13 +131,13 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> saveSkin(UUID identityUuid, String skin) {
-        return saveColumn(identityUuid, "skin", skin);
+        return saveColumn(identityUuid, CosmeticSchema.SKIN, skin);
     }
 
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Void> saveAura(UUID identityUuid, String aura) {
-        return saveColumn(identityUuid, "aura", aura);
+        return saveColumn(identityUuid, CosmeticSchema.AURA, aura);
     }
 
     /** {@inheritDoc} */
@@ -177,7 +157,7 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
      * @throws IllegalArgumentException If the column is not allow-listed.
      */
     private CompletableFuture<Void> saveColumn(UUID identityUuid, String column, String value) {
-        if (!COLUMNS.contains(column)) {
+        if (!CosmeticSchema.COLUMNS.contains(column)) {
             throw new IllegalArgumentException("Unsupported cosmetics column: " + column);
         }
         return runAsync(conn -> {
@@ -196,13 +176,7 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
      * @return A future that completes once the write finishes.
      */
     protected CompletableFuture<Void> runAsync(SqlConsumer action) {
-        return CompletableFuture.runAsync(() -> {
-            try (Connection conn = openConnection()) {
-                action.accept(conn);
-            } catch (SQLException e) {
-                LOGGER.log(Level.WARNING, "Cosmetic database write failed", e);
-            }
-        }, executor);
+        return executor.run(withConnection(action));
     }
 
     /**
@@ -213,13 +187,7 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
      * @return A future that completes once the write finishes.
      */
     protected CompletableFuture<Void> runAsyncOrThrow(SqlConsumer action, String failureMessage) {
-        return CompletableFuture.runAsync(() -> {
-            try (Connection conn = openConnection()) {
-                action.accept(conn);
-            } catch (SQLException e) {
-                throw new RuntimeException(failureMessage, e);
-            }
-        }, executor);
+        return executor.runOrThrow(withConnection(action), failureMessage);
     }
 
     /**
@@ -233,14 +201,26 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
      */
     @SuppressWarnings("unchecked")
     protected <T> CompletableFuture<T> supplyAsync(Object fallback, SqlFunction<T> action) {
-        return CompletableFuture.supplyAsync(() -> {
+        return executor.read((T) fallback, () -> {
             try (Connection conn = openConnection()) {
                 return action.apply(conn);
-            } catch (SQLException e) {
-                LOGGER.log(Level.WARNING, "Cosmetic database read failed", e);
-                return (T) fallback;
             }
-        }, executor);
+        });
+    }
+
+    /**
+     * Adapts a connection-scoped write to an executor operation that opens and
+     * closes its own connection.
+     * @param action The write.
+     * @return The operation.
+     */
+    private DatabaseExecutor.Operation<Void> withConnection(SqlConsumer action) {
+        return () -> {
+            try (Connection conn = openConnection()) {
+                action.accept(conn);
+            }
+            return null;
+        };
     }
 
     /**
