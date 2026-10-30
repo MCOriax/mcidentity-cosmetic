@@ -33,10 +33,21 @@ permissions:
     children:
       mcoriax.mcidentity.cosmetic.command.use: true
       mcoriax.mcidentity.cosmetic.command.info: true
+      mcoriax.mcidentity.cosmetic.command.skin: true
+      mcoriax.mcidentity.cosmetic.command.aura: true
       mcoriax.mcidentity.cosmetic.admin: true
 
   mcoriax.mcidentity.cosmetic.admin:
     description: Grants every administrative cosmetic command
+    default: op
+    children:
+      mcoriax.mcidentity.cosmetic.command.skin: true
+      mcoriax.mcidentity.cosmetic.command.aura: true
+
+  # Legacy node from before the namespaced nodes; still honoured so existing
+  # permission setups keep working. Prefer mcoriax.mcidentity.cosmetic.admin.
+  mcidentitycosmetic.admin:
+    description: Legacy alias of mcoriax.mcidentity.cosmetic.admin
     default: op
     children:
       mcoriax.mcidentity.cosmetic.command.skin: true

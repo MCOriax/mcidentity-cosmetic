@@ -2,6 +2,7 @@ package io.github.mcoriax.mcidentitycosmetic.bukkit.listeners;
 
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.gui.CosmeticGuiLayout;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -53,9 +54,14 @@ public final class CosmeticGuiListener implements Listener {
         }
 
         if (CosmeticGuiLayout.isCosmeticSlot(slot)) {
-            Messages.info(player, slot == CosmeticGuiLayout.SKIN_SLOT
-                    ? "Change your skin with /cosmetic skin."
-                    : "Change your aura with /cosmetic aura.");
+            // The menu never changes a cosmetic itself; it only points at the
+            // command, and only a player who may run that command is told of it.
+            boolean skin = slot == CosmeticGuiLayout.SKIN_SLOT;
+            if (Permissions.has(player, skin ? Permissions.SKIN : Permissions.AURA)) {
+                Messages.info(player, skin
+                        ? "Change your skin with /cosmetic skin."
+                        : "Change your aura with /cosmetic aura.");
+            }
         }
     }
 

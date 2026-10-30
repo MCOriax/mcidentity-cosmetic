@@ -27,27 +27,36 @@ public final class MCIdentityCosmeticTabCompleter implements TabCompleter {
                                                 @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
             List<String> subCommands = new ArrayList<>();
-            if (sender.hasPermission(Permissions.INFO)) {
-                subCommands.add("info");
-            }
-            if (sender.hasPermission(Permissions.SKIN)) {
-                subCommands.add("skin");
-            }
-            if (sender.hasPermission(Permissions.AURA)) {
-                subCommands.add("aura");
+            for (String subCommand : List.of("info", "skin", "aura")) {
+                if (Permissions.has(sender, nodeFor(subCommand))) {
+                    subCommands.add(subCommand);
+                }
             }
             return matching(subCommands, args[0]);
         }
 
         if (args.length == 2
                 && (args[0].equalsIgnoreCase("skin") || args[0].equalsIgnoreCase("aura"))
-                && sender.hasPermission(Permissions.SKIN)) {
+                && Permissions.has(sender, nodeFor(args[0]))) {
             // "clear" is the only value worth suggesting; a texture blob or an
             // aura code is free-form and could not be usefully completed.
             return matching(List.of("clear"), args[1]);
         }
 
         return List.of();
+    }
+
+    /**
+     * The node guarding a subcommand.
+     * @param subCommand The subcommand name, any case.
+     * @return Its permission node.
+     */
+    private static String nodeFor(String subCommand) {
+        return switch (subCommand.toLowerCase(Locale.ROOT)) {
+            case "skin" -> Permissions.SKIN;
+            case "aura" -> Permissions.AURA;
+            default -> Permissions.INFO;
+        };
     }
 
     /**

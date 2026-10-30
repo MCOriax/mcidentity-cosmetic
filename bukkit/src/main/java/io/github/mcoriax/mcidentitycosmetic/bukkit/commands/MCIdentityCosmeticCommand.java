@@ -27,11 +27,6 @@ import java.util.concurrent.CompletableFuture;
 public final class MCIdentityCosmeticCommand implements CommandExecutor {
 
     /**
-     * Permission required by the administrative subcommands.
-     */
-    public static final String ADMIN_PERMISSION = Permissions.ADMIN;
-
-    /**
      * The argument that clears a field instead of setting it.
      */
     private static final String CLEAR = "clear";
@@ -51,13 +46,13 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            return require(sender, Permissions.USE) && handleOpen(sender);
+            return !require(sender, Permissions.USE) || handleOpen(sender);
         }
 
         return switch (args[0].toLowerCase()) {
-            case "skin" -> require(sender, Permissions.SKIN) && handleSkin(sender, args);
-            case "aura" -> require(sender, Permissions.AURA) && handleAura(sender, args);
-            case "info" -> require(sender, Permissions.INFO) && handleInfo(sender);
+            case "skin" -> !require(sender, Permissions.SKIN) || handleSkin(sender, args);
+            case "aura" -> !require(sender, Permissions.AURA) || handleAura(sender, args);
+            case "info" -> !require(sender, Permissions.INFO) || handleInfo(sender);
             default -> {
                 sendHelp(sender);
                 yield true;
@@ -117,10 +112,6 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
             Messages.error(sender, "Only a player can change a skin.");
             return true;
         }
-        if (!player.hasPermission(ADMIN_PERMISSION)) {
-            Messages.error(player, "You do not have permission to change skins.");
-            return true;
-        }
         if (args.length < 2) {
             Messages.error(player, "Usage: /cosmetic skin <texture_base64|clear>");
             return true;
@@ -141,10 +132,6 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
     private boolean handleAura(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
             Messages.error(sender, "Only a player can change an aura.");
-            return true;
-        }
-        if (!player.hasPermission(ADMIN_PERMISSION)) {
-            Messages.error(player, "You do not have permission to change auras.");
             return true;
         }
         if (args.length < 2) {
@@ -181,31 +168,41 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
      */
     private void sendHelp(CommandSender sender) {
         Messages.info(sender, "Cosmetics belong to the identity you are wearing.");
-        sender.sendMessage(ChatColor.GRAY + "  /cosmetic"
-                + ChatColor.DARK_GRAY + " — open the cosmetic menu");
-        sender.sendMessage(ChatColor.GRAY + "  /cosmetic info"
-                + ChatColor.DARK_GRAY + " — show what your identity wears");
-        sender.sendMessage(ChatColor.GRAY + "  /cosmetic skin <texture_base64|clear>"
-                + ChatColor.DARK_GRAY + " — set or clear the skin");
-        sender.sendMessage(ChatColor.GRAY + "  /cosmetic aura <code|clear>"
-                + ChatColor.DARK_GRAY + " — set or clear the aura");
+        helpLine(sender, Permissions.USE, "/cosmetic", "open the cosmetic menu");
+        helpLine(sender, Permissions.INFO, "/cosmetic info", "show what your identity wears");
+        helpLine(sender, Permissions.SKIN, "/cosmetic skin <texture_base64|clear>", "set or clear the skin");
+        helpLine(sender, Permissions.AURA, "/cosmetic aura <code|clear>", "set or clear the aura");
+    }
+
+    /**
+     * Sends one usage line, only when the sender may run it.
+     * @param sender The recipient.
+     * @param node The node the subcommand requires.
+     * @param usage The usage text.
+     * @param description What the subcommand does.
+     */
+    private void helpLine(CommandSender sender, String node, String usage, String description) {
+        if (Permissions.has(sender, node)) {
+            sender.sendMessage(ChatColor.GRAY + "  " + usage + ChatColor.DARK_GRAY + " — " + description);
+        }
     }
 
     /**
      * Checks a permission, telling the sender when they lack it.
      *
-     * <p>Returns true on success so a dispatch arm can read
-     * {@code require(...) && handle(...)} and short-circuit cleanly.</p>
+     * <p>A dispatch arm reads {@code !require(...) || handle(...)}: a refusal
+     * skips the handler and still reports the command as handled, because the
+     * refusal message has already been sent.</p>
      *
      * @param sender The command sender.
      * @param node   The permission node required.
      * @return True when the sender holds the node.
      */
     private boolean require(CommandSender sender, String node) {
-        if (sender.hasPermission(node)) {
+        if (Permissions.has(sender, node)) {
             return true;
         }
         Messages.error(sender, "You do not have permission to do that.");
-        return true;
+        return false;
     }
 }

@@ -1,0 +1,67 @@
+---
+name: memory-task-plugin-refactor
+description: Record of the command-permission audit, the single-responsibility refactor, and release 0.4.0 of MCIdentityCosmetic.
+---
+
+# Task — Plugin Refactor
+
+*Opened on project version 0.3.0.*
+
+**Status:** in progress — 1 of 3
+
+## Goal
+
+Every `/cosmetic` subcommand is guarded by the node `plugin.yml` declares for it, and
+the largest multi-responsibility classes are split so each file has one job — with no
+change to config keys, the schema, the `api` module, messages, or behaviour beyond the
+permission fix.
+
+## Objective
+
+* Each subcommand handler checks its own node; tab completion, help and the GUI hide
+  what the sender lacks; every checked node is declared in all four `plugin.yml` files.
+* `AbstractMCIdentityCosmeticPlugin`, `AbstractSqlCosmeticDB`, `MongoDB` and
+  `MCIdentityCosmeticCommand` are split by responsibility, `./gradlew build` green.
+* Release 0.4.0 merges from `release/0.4.0`; Publish and Release are green.
+
+## Decisions taken while the owner was away
+
+| Question | Choice |
+|---|---|
+| Version | `0.4.0`, chosen in the cross-repository plan: a permission fix is a new surface. |
+| MCIdentity floor | Unchanged (`mcidentity-core-version=4.7.0`); nothing here needs 4.11.0. |
+| Legacy `mcidentitycosmetic.admin` | Declared (op, children skin and aura) and accepted in code, because the docs had told owners to grant it. |
+| Command-level `permission:` in `plugin.yml` | Not set: `info` must keep working for a player whose `use` was revoked. |
+
+## Tasks
+
+| # | Title | Branch | PR |
+|---|---|---|---|
+| 1 | Require each subcommand's node | `refactor/command-permissions` | — |
+| 2 | Split oversized classes | `refactor/single-responsibility` | — |
+| 3 | Release | `release/0.4.0` | — |
+
+## Entries
+
+### Task 1 — refactor/command-permissions
+
+Audit of `/cosmetic` (the only command; no console-only path, no other registration):
+
+| Command | Node | Default | Why |
+|---|---|---|---|
+| `/cosmetic` | `mcoriax.mcidentity.cosmetic.command.use` | true | Opens a read-only menu of the sender's own identity |
+| `/cosmetic info` | `mcoriax.mcidentity.cosmetic.command.info` | true | Reads the sender's own identity only |
+| `/cosmetic skin` | `mcoriax.mcidentity.cosmetic.command.skin` | op | Writes an arbitrary texture blob to storage |
+| `/cosmetic aura` | `mcoriax.mcidentity.cosmetic.command.aura` | op | Writes an arbitrary aura code to storage |
+
+* Bug fixed: `require()` returned true on refusal, so every handler ran for a sender
+  without its node; skin and aura were in fact gated by `.admin` instead of their own
+  nodes. Each arm now short-circuits on refusal.
+* Tab completion offered `clear` for `aura` on the skin node; it now uses the aura node.
+  Help lines are filtered by node; the GUI's skin/aura hint shows only to holders.
+* `Permissions.has` honours legacy `mcidentitycosmetic.admin` for skin and aura; the
+  node is declared in all four `plugin.yml` files, and the `*` wildcard now lists
+  every child.
+* `PermissionsTest` and `MCIdentityCosmeticCommandTest` added; `wiki/reference/commands.md`
+  rewritten, `wiki/guides/testing.md` lists the tests.
+* Next: task 2 splits the hot-spot classes.
