@@ -1,17 +1,23 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
+import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiFunction;
 
 /**
- * A subcommand that sets or clears one cosmetic field — never both, so a skin
- * change can never clear an aura.
+ * {@code /cosmetic skin} and {@code /cosmetic aura}: each sets or clears one
+ * cosmetic field — never both, so a skin change can never clear an aura.
+ *
+ * <p>The two differ only in their wording, node and save call, so they are two
+ * instances of this class, built by {@link #skin} and {@link #aura}.</p>
  */
-abstract class SetCosmeticSubcommand implements CosmeticSubcommand {
+final class SetCosmeticSubcommand implements CosmeticSubcommand {
 
     /**
      * The argument that clears a field instead of setting it.
@@ -29,34 +35,76 @@ abstract class SetCosmeticSubcommand implements CosmeticSubcommand {
     private final String field;
 
     /**
-     * @param article The field's name with its article, e.g. "a skin".
-     * @param field   The field's name, e.g. "skin".
+     * The node guarding this subcommand.
      */
-    SetCosmeticSubcommand(String article, String field) {
+    private final String permission;
+
+    /**
+     * The usage line.
+     */
+    private final String usage;
+
+    /**
+     * Saves a new value, or null to clear, on the identity the player wears.
+     */
+    private final BiFunction<Player, String, CompletableFuture<Boolean>> save;
+
+    /**
+     * @param article    The field's name with its article, e.g. "a skin".
+     * @param field      The field's name, e.g. "skin".
+     * @param permission The node guarding this subcommand.
+     * @param valueName  The name of the value argument in the usage line.
+     * @param save       Saves the value on the identity the player wears.
+     */
+    private SetCosmeticSubcommand(String article, String field, String permission, String valueName,
+                                  BiFunction<Player, String, CompletableFuture<Boolean>> save) {
         this.article = article;
         this.field = field;
+        this.permission = permission;
+        this.usage = "/cosmetic " + field + " <" + valueName + "|" + CLEAR + ">";
+        this.save = save;
     }
 
     /**
-     * Saves the new value on the identity the player wears.
-     * @param player The player.
-     * @param value The new value, or null to clear.
-     * @return Whether it was saved.
+     * Builds {@code /cosmetic skin}.
+     * @param service The runtime facade.
+     * @return The subcommand.
      */
-    abstract CompletableFuture<Boolean> save(Player player, String value);
+    static SetCosmeticSubcommand skin(MCIdentityCosmeticService service) {
+        return new SetCosmeticSubcommand("a skin", "skin", Permissions.SKIN, "texture_base64", service::saveSkin);
+    }
+
+    /**
+     * Builds {@code /cosmetic aura}.
+     * @param service The runtime facade.
+     * @return The subcommand.
+     */
+    static SetCosmeticSubcommand aura(MCIdentityCosmeticService service) {
+        return new SetCosmeticSubcommand("an aura", "aura", Permissions.AURA, "code", service::saveAura);
+    }
 
     @Override
-    public final String name() {
+    public String permission() {
+        return permission;
+    }
+
+    @Override
+    public String usage() {
+        return usage;
+    }
+
+    @Override
+    public String name() {
         return field;
     }
 
     @Override
-    public final String description() {
+    public String description() {
         return "set or clear the " + field;
     }
 
     @Override
-    public final void execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
             Messages.error(sender, "Only a player can change " + article + ".");
             return;
@@ -68,7 +116,7 @@ abstract class SetCosmeticSubcommand implements CosmeticSubcommand {
 
         String value = CLEAR.equalsIgnoreCase(args[1]) ? null : args[1];
         String successMessage = value == null ? "Cleared your " + field + "." : "Updated your " + field + ".";
-        report(player, save(player, value), successMessage);
+        report(player, save.apply(player, value), successMessage);
     }
 
     /**

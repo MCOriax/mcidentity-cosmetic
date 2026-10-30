@@ -34,8 +34,8 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
         this.subcommands = List.of(
                 new OpenMenuSubcommand(plugin, service),
                 new InfoSubcommand(service),
-                new SkinSubcommand(service),
-                new AuraSubcommand(service));
+                SetCosmeticSubcommand.skin(service),
+                SetCosmeticSubcommand.aura(service));
     }
 
     /**

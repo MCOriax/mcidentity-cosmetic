@@ -73,8 +73,8 @@ Audit of `/cosmetic` (the only command; no console-only path, no other registrat
   `CosmeticSchema` holds the table, columns, the CREATE TABLE the three SQL dialects
   repeated, and the `ON CONFLICT` upsert SQLite and PostgreSQL shared.
 * `bukkit/commands`: `MCIdentityCosmeticCommand` (211 lines) is now a dispatcher over
-  `CosmeticSubcommand` — `OpenMenuSubcommand`, `InfoSubcommand`, `SkinSubcommand`,
-  `AuraSubcommand` (the last two over `SetCosmeticSubcommand`). The tab completer takes
+  `CosmeticSubcommand` — `OpenMenuSubcommand`, `InfoSubcommand`, and `SetCosmeticSubcommand` (one class,
+  built twice by `skin()` and `aura()`, since the two differ only in wording). The tab completer takes
   the same list.
 * `AbstractMCIdentityCosmeticPlugin` 328 -> ~215 lines: `storage/CosmeticStorage`
   (backend creation, provider install, schema retry ticker, shutdown) and
