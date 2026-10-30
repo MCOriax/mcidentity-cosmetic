@@ -193,8 +193,9 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
 
         service = new MCIdentityCosmeticService(this, MCIdentityCosmeticProvider.instance, identitySource.get());
 
-        getCommand("cosmetic").setExecutor(new MCIdentityCosmeticCommand(this, service));
-        getCommand("cosmetic").setTabCompleter(new MCIdentityCosmeticTabCompleter());
+        MCIdentityCosmeticCommand command = new MCIdentityCosmeticCommand(this, service);
+        getCommand("cosmetic").setExecutor(command);
+        getCommand("cosmetic").setTabCompleter(new MCIdentityCosmeticTabCompleter(command.subcommands()));
         getServer().getPluginManager().registerEvents(new CosmeticGuiListener(service), this);
 
         // MCAgents is optional: offer it the read-only player tools when it is

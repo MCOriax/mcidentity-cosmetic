@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.tabcompleter;
 
+import io.github.mcoriax.mcidentitycosmetic.bukkit.commands.CosmeticSubcommand;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -21,23 +22,36 @@ import java.util.Locale;
  */
 public final class MCIdentityCosmeticTabCompleter implements TabCompleter {
 
+    /**
+     * The subcommands {@code /cosmetic} dispatches to.
+     */
+    private final List<CosmeticSubcommand> subcommands;
+
+    /**
+     * @param subcommands The subcommands {@code /cosmetic} dispatches to.
+     */
+    public MCIdentityCosmeticTabCompleter(List<CosmeticSubcommand> subcommands) {
+        this.subcommands = List.copyOf(subcommands);
+    }
+
     /** {@inheritDoc} */
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
                                                 @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
             List<String> subCommands = new ArrayList<>();
-            for (String subCommand : List.of("info", "skin", "aura")) {
-                if (Permissions.has(sender, nodeFor(subCommand))) {
-                    subCommands.add(subCommand);
+            for (CosmeticSubcommand subcommand : subcommands) {
+                if (!subcommand.name().isEmpty() && Permissions.has(sender, subcommand.permission())) {
+                    subCommands.add(subcommand.name());
                 }
             }
             return matching(subCommands, args[0]);
         }
 
-        if (args.length == 2
-                && (args[0].equalsIgnoreCase("skin") || args[0].equalsIgnoreCase("aura"))
-                && Permissions.has(sender, nodeFor(args[0]))) {
+        CosmeticSubcommand target = args.length == 2 ? find(args[0]) : null;
+        if (target != null
+                && (target.name().equals("skin") || target.name().equals("aura"))
+                && Permissions.has(sender, target.permission())) {
             // "clear" is the only value worth suggesting; a texture blob or an
             // aura code is free-form and could not be usefully completed.
             return matching(List.of("clear"), args[1]);
@@ -47,16 +61,17 @@ public final class MCIdentityCosmeticTabCompleter implements TabCompleter {
     }
 
     /**
-     * The node guarding a subcommand.
-     * @param subCommand The subcommand name, any case.
-     * @return Its permission node.
+     * Finds a named subcommand.
+     * @param name The name typed, any case.
+     * @return The subcommand, or null when none has that name.
      */
-    private static String nodeFor(String subCommand) {
-        return switch (subCommand.toLowerCase(Locale.ROOT)) {
-            case "skin" -> Permissions.SKIN;
-            case "aura" -> Permissions.AURA;
-            default -> Permissions.INFO;
-        };
+    private CosmeticSubcommand find(String name) {
+        for (CosmeticSubcommand subcommand : subcommands) {
+            if (subcommand.name().equalsIgnoreCase(name)) {
+                return subcommand;
+            }
+        }
+        return null;
     }
 
     /**
