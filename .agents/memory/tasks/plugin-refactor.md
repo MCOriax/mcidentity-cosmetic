@@ -74,7 +74,12 @@ Audit of `/cosmetic` (the only command; no console-only path, no other registrat
   repeated, and the `ON CONFLICT` upsert SQLite and PostgreSQL shared.
 * `bukkit/commands`: `MCIdentityCosmeticCommand` (211 lines) is now a dispatcher over
   `CosmeticSubcommand` — `OpenMenuSubcommand`, `InfoSubcommand`, and `SetCosmeticSubcommand` (one class,
-  built twice by `skin()` and `aura()`, since the two differ only in wording). The tab completer takes
+  built twice by `skin()` and `aura()`, since the two differ only in wording), all over
+  `PlayerSubcommand`, which holds the fixed description and refuses non-players.
+  `MCIdentityCosmeticService.withActiveCosmetics` is the one identity-then-read path the
+  menu and `info` share. MySQL and PostgreSQL share `AbstractServerSqlCosmeticDB`; the
+  schema and the `ON CONFLICT` upsert are the base class defaults. (SonarCloud flagged
+  3.1–3.3% duplication on new code until these went in.) The tab completer takes
   the same list.
 * `AbstractMCIdentityCosmeticPlugin` 328 -> ~215 lines: `storage/CosmeticStorage`
   (backend creation, provider install, schema retry ticker, shutdown) and

@@ -11,7 +11,7 @@ import java.sql.SQLException;
  * works with no external database at all. The pool is fixed at one worker
  * because SQLite serialises writes and concurrent connections only contend.</p>
  *
- * <p>Only the dialect-specific statements live here; every query is inherited
+ * <p>Only the connection lives here; every statement and query is inherited
  * from {@link AbstractSqlCosmeticDB}.</p>
  */
 public class SQLiteDB extends AbstractSqlCosmeticDB {
@@ -34,19 +34,5 @@ public class SQLiteDB extends AbstractSqlCosmeticDB {
     @Override
     protected Connection openConnection() throws SQLException {
         return DriverManager.getConnection("jdbc:sqlite:" + file);
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    protected String[] schemaStatements() {
-        return new String[] {
-            CosmeticSchema.CREATE_TABLE
-        };
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    protected String upsertCosmeticSql(String column) {
-        return CosmeticSchema.onConflictUpsert(column);
     }
 }

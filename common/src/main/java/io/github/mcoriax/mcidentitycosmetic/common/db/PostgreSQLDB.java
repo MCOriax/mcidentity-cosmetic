@@ -1,34 +1,16 @@
 package io.github.mcoriax.mcidentitycosmetic.common.db;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
  * PostgreSQL implementation of the cosmetic persistence contract.
  *
  * <p>For networks that prefer PostgreSQL. The driver is downloaded at runtime
- * through the plugin.yml libraries section rather than shaded.</p>
- *
- * <p>Only the dialect-specific statements live here; every query is inherited
+ * through the plugin.yml libraries section rather than shaded. Only the
+ * connection URL and the schema-error rule live here; every query is inherited
  * from {@link AbstractSqlCosmeticDB}.</p>
  */
-public class PostgreSQLDB extends AbstractSqlCosmeticDB {
-
-    /**
-     * The JDBC connection URL.
-     */
-    private final String url;
-
-    /**
-     * The connection username.
-     */
-    private final String username;
-
-    /**
-     * The connection password.
-     */
-    private final String password;
+public class PostgreSQLDB extends AbstractServerSqlCosmeticDB {
 
     /**
      * @param host The server host.
@@ -38,17 +20,8 @@ public class PostgreSQLDB extends AbstractSqlCosmeticDB {
      * @param password The connection password.
      */
     public PostgreSQLDB(String host, int port, String database, String username, String password) {
-        super(4, "MCIdentityCosmetic-PostgreSQL");
-        this.url = "jdbc:postgresql://" + host + ":" + port + "/" + database;
-        this.username = username;
-        this.password = password;
-        loadDriver("org.postgresql.Driver");
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    protected Connection openConnection() throws SQLException {
-        return DriverManager.getConnection(url, username, password);
+        super("MCIdentityCosmetic-PostgreSQL", "org.postgresql.Driver",
+                "jdbc:postgresql://" + host + ":" + port + "/" + database, username, password);
     }
 
     /**
@@ -61,19 +34,5 @@ public class PostgreSQLDB extends AbstractSqlCosmeticDB {
     @Override
     protected boolean isIgnorableSchemaError(SQLException e) {
         return "42P07".equals(e.getSQLState()) || "42710".equals(e.getSQLState());
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    protected String[] schemaStatements() {
-        return new String[] {
-            CosmeticSchema.CREATE_TABLE
-        };
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    protected String upsertCosmeticSql(String column) {
-        return CosmeticSchema.onConflictUpsert(column);
     }
 }

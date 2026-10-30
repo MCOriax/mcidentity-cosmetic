@@ -1,34 +1,13 @@
 package io.github.mcoriax.mcidentitycosmetic.common.db;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-
 /**
  * MySQL implementation of the cosmetic persistence contract.
  *
- * <p>For networks with an existing MySQL or MariaDB deployment. A client-server
- * database handles concurrent connections, so the pool is wider than SQLite's.</p>
- *
- * <p>Only the dialect-specific statements live here; every query is inherited
- * from {@link AbstractSqlCosmeticDB}.</p>
+ * <p>For networks with an existing MySQL or MariaDB deployment. Only the
+ * connection URL and the upsert syntax live here; every query is inherited from
+ * {@link AbstractSqlCosmeticDB}.</p>
  */
-public class MySQLDB extends AbstractSqlCosmeticDB {
-
-    /**
-     * The JDBC connection URL.
-     */
-    private final String url;
-
-    /**
-     * The connection username.
-     */
-    private final String username;
-
-    /**
-     * The connection password.
-     */
-    private final String password;
+public class MySQLDB extends AbstractServerSqlCosmeticDB {
 
     /**
      * @param host The server host.
@@ -38,26 +17,10 @@ public class MySQLDB extends AbstractSqlCosmeticDB {
      * @param password The connection password.
      */
     public MySQLDB(String host, int port, String database, String username, String password) {
-        super(4, "MCIdentityCosmetic-MySQL");
-        this.url = "jdbc:mysql://" + host + ":" + port + "/" + database
-                 + "?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8";
-        this.username = username;
-        this.password = password;
-        loadDriver("com.mysql.cj.jdbc.Driver");
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    protected Connection openConnection() throws SQLException {
-        return DriverManager.getConnection(url, username, password);
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    protected String[] schemaStatements() {
-        return new String[] {
-            CosmeticSchema.CREATE_TABLE
-        };
+        super("MCIdentityCosmetic-MySQL", "com.mysql.cj.jdbc.Driver",
+                "jdbc:mysql://" + host + ":" + port + "/" + database
+                        + "?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8",
+                username, password);
     }
 
     /** {@inheritDoc} */

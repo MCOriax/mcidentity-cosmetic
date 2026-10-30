@@ -1,9 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.gui;
 
-import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveIdentity;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -35,14 +33,8 @@ public final class OpenCosmeticGui {
      * @param player  The player to open the menu for.
      */
     public static void execute(Plugin plugin, MCIdentityCosmeticService service, Player player) {
-        ActiveIdentity identity = service.activeIdentity(player).orElse(null);
-        if (identity == null) {
-            Messages.error(player, "You must be wearing an identity to manage cosmetics.");
-            return;
-        }
-
-        service.provider().getCosmetics(identity.identityUuid()).thenAccept(cosmetics ->
-                Schedulers.runForEntity(player, () -> player.openInventory(build(cosmetics)), null));
+        service.withActiveCosmetics(player, "You must be wearing an identity to manage cosmetics.",
+                cosmetics -> player.openInventory(build(cosmetics)));
     }
 
     /**

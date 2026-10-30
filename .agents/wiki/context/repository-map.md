@@ -43,8 +43,8 @@ only; nothing below imports from something above it.
 | Module | Java files | Holds | May import a platform type? |
 |---|---|---|---|
 | `api` | 9 | `CosmeticProvider`, `IdentitySource`, `IMCIdentityCosmeticDB`, and the `Cosmetics` / `ActiveIdentity` models | **No** — pure Java |
-| `common` | 14 | `MCIdentityCosmeticManager`, the five backends under `db/` (with the shared `DatabaseExecutor` and `CosmeticSchema`), and the central-server client | **No** — pure Java |
-| `bukkit` | 33 | Command dispatcher and one `CosmeticSubcommand` per subcommand, tab completer, GUI, listeners, permissions, `storage/CosmeticStorage` (backend creation and schema retry), `config/` (`AgentsSettings`, `DatabaseOptions`), the `Schedulers` registry, `MCIdentityBridge` | Yes |
+| `common` | 15 | `MCIdentityCosmeticManager`, the five backends under `db/` (with the shared `DatabaseExecutor` and `CosmeticSchema`), and the central-server client | **No** — pure Java |
+| `bukkit` | 32 | Command dispatcher and one `CosmeticSubcommand` per subcommand, tab completer, GUI, listeners, permissions, `storage/CosmeticStorage` (backend creation and schema retry), `config/` (`AgentsSettings`, `DatabaseOptions`), the `Schedulers` registry, `MCIdentityBridge` | Yes |
 | `platforms:spigotmc` | 2 | `MCIdentityCosmeticPlugin` entry point | Yes |
 | `platforms:papermc` | 2 | `MCIdentityCosmeticPlugin` entry point | Yes |
 | `platforms:foliamc` | 3 | Entry point plus `FoliaPlatformScheduler` | Yes |
@@ -53,7 +53,8 @@ only; nothing below imports from something above it.
 Package root is `io.github.mcoriax.mcidentitycosmetic` in every module.
 
 Storage backends in `common/db/`: `SQLiteDB` (default), `MySQLDB`,
-`PostgreSQLDB`, `MongoDB` — the SQL three over `AbstractSqlCosmeticDB`, all four
+`PostgreSQLDB`, `MongoDB` — the SQL three over `AbstractSqlCosmeticDB` (MySQL and
+PostgreSQL through `AbstractServerSqlCosmeticDB`), all four
 on `DatabaseExecutor` (worker pool and failure semantics) and `CosmeticSchema`
 (table, columns, shared DDL and upsert), plus `central/MCIdentityCosmeticCentralServer` for the REST backend. A
 change to the storage contract lands in **every** backend in the same change.
@@ -79,7 +80,8 @@ toolchain and the configuration cache are pinned through it.
   `main` in `platforms/engine/src/main/resources/plugin.yml`.
 * Per-platform: each `platforms/*/…/MCIdentityCosmeticPlugin.java`.
 * Command surface: `/cosmetic`, wired in `bukkit/commands/` — `MCIdentityCosmeticCommand`
-  checks each `CosmeticSubcommand`'s node and dispatches; help and tab completion read
+  checks each `CosmeticSubcommand`'s node and dispatches (the handlers extend
+  `PlayerSubcommand`); help and tab completion read
   the same list. Permission
   nodes under `mcoriax.mcidentity.cosmetic.*` declared in each `plugin.yml`.
 
