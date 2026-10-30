@@ -5,13 +5,13 @@ description: Current known state of the MCIdentityCosmetic repository — what e
 
 # Repository State
 
-**As of:** 2026-10-25
+**As of:** 2026-10-30
 
 ## What this repository is
 
 The MCIdentityCosmetic plugin — a Gradle multi-project build shipping skins and
 auras for MCIdentity identities across SpigotMC, PaperMC, and Folia from one
-universal shaded jar. Group `io.github.mcoriax`, version `0.2.0`, Java toolchain
+universal shaded jar. Group `io.github.mcoriax`, version `0.4.0`, Java toolchain
 25.
 
 Layout, commands, entry points and build gotchas are in
@@ -41,13 +41,17 @@ eleven files that shadowed the shared set; the second found none remaining.
 
 ## Version and release
 
-`project-version=0.2.0` in `gradle.properties`, cut on 2026-10-25 by the
-`release/0.2.0` branch with the owner's approval; `wiki/logs/0/2/0/CHANGELOG.md`
+`project-version=0.4.0` in `gradle.properties`, cut on 2026-10-30 by the
+`release/0.4.0` branch with the owner's approval; `wiki/logs/0/4/0/CHANGELOG.md`
 logs it. Before 0.1.0, `0.0.0` was never tagged or published.
 
 * 2026-10-25: release 0.1.0 merged and tagged `v0.1.0`.
 * 2026-10-25: release 0.2.0 prepared (the `agents` block) — its merge runs Publish
   (tag `v0.2.0`) and Release.
+* 2026-10-26: release 0.3.0 (per-modality `agents` block).
+* 2026-10-30: release 0.4.0 prepared — each `/cosmetic` subcommand enforces its own
+  node, and the hot-spot classes are split; its merge runs Publish (tag `v0.4.0`)
+  and Release.
 
 Its header says `Released: 2026-08-08`, which no tag or artifact supports. That
 line is a version claim, so it was left alone rather than corrected unilaterally.
@@ -62,6 +66,5 @@ line is a version claim, so it was left alone rather than corrected unilaterally
 
 ## Next obvious step
 
-Merge `release/0.2.0` and confirm Publish tagged `v0.2.0` and Release attached
-the engine jar. After that, a pull-request build workflow so the CI gates are
+Confirm Publish tagged `v0.4.0` and Release attached the engine jar. After that, a pull-request build workflow so the CI gates are
 enforced rather than described is the largest gap.

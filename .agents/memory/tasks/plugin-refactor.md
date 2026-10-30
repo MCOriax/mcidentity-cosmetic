@@ -7,7 +7,9 @@ description: Record of the command-permission audit, the single-responsibility r
 
 *Opened on project version 0.3.0.*
 
-**Status:** in progress — 2 of 3
+*Closed on version 0.4.0, cut with the owner's approval.*
+
+**Status:** done — 3 of 3
 
 ## Goal
 
@@ -37,9 +39,9 @@ permission fix.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Require each subcommand's node | `refactor/command-permissions` | — |
-| 2 | Split oversized classes | `refactor/single-responsibility` | — |
-| 3 | Release | `release/0.4.0` | — |
+| 1 | Require each subcommand's node | `refactor/command-permissions` | #34 |
+| 2 | Split oversized classes | `refactor/single-responsibility` | #35 |
+| 3 | Release | `release/0.4.0` | #36 |
 
 ## Entries
 
@@ -87,3 +89,10 @@ Audit of `/cosmetic` (the only command; no console-only path, no other registrat
 * Messages, config keys, schema and the `api` module are unchanged. `DatabaseOptionsTest`
   added; repository map, architecture and testing pages updated.
 * Next: the release task.
+
+### Task 3 — release/0.4.0
+
+Cut version 0.4.0 with the owner's approval: `project-version` bumped,
+`wiki/logs/0/4/0/CHANGELOG.md` covers #34 and #35, and the logs index gains the 0.4.0
+row plus the 0.3.0 row the previous release left out. Repository state updated; the
+record is closed. Publish tags `v0.4.0` when this branch's pull request merges.
