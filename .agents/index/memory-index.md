@@ -29,6 +29,7 @@ commit. Memory is written freely and needs no approval — see
 | [`../memory/tasks/plugin-unification.md`](../memory/tasks/plugin-unification.md) | Record of the shared release workflows, Minecraft 26.3 support, the MCAgents tools sub-project, the release-branch gate, and the 0.1.0 release — closed. |
 | [`../memory/tasks/agents-config.md`](../memory/tasks/agents-config.md) | Record of the `agents` block (model and token, `global` by default) resolved against MCAgents' own settings; closed by release 0.2.0. |
 | [`../memory/tasks/plugin-refactor.md`](../memory/tasks/plugin-refactor.md) | Record of the `/cosmetic` permission audit, the single-responsibility refactor, and release 0.4.0. |
+| [`../memory/tasks/gradle-plugin-adoption.md`](../memory/tasks/gradle-plugin-adoption.md) | Record of moving the root build onto the shared `io.github.mcengine.build-logic` convention plugin; closes with release 0.4.1. |
 
 ## Decisions
 
