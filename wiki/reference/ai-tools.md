@@ -34,3 +34,16 @@ blob, so it is never sent to the AI.
   ask**, the same rule as `/cosmetic info`. A player wearing no identity gets an
   error instead of a player-wide fallback.
 * There are no tools that change a skin or an aura.
+
+## Permissions
+
+Every tool has a permission node. MCAgents 6.9.0 and later only offer a player the
+tools they are OP for or hold the node of, so nobody spends tokens on a tool they cannot
+use, and they check the node again when the tool runs. The server caller is never
+restricted. Older MCAgents versions ignore the nodes.
+
+| Tool | Node | Default |
+|---|---|---|
+| `get_my_cosmetics` | `mcoriax.mcidentity.cosmetic.tool.get_my_cosmetics` | `true` |
+
+`mcoriax.mcidentity.cosmetic.tool.*` grants every tool with a `true` default; deny one node to hide that tool from a player.

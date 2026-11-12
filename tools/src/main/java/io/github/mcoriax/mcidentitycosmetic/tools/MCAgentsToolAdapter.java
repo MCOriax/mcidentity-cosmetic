@@ -106,6 +106,7 @@ public final class MCAgentsToolAdapter {
                 case "getName" -> tool.getName();
                 case "getDescription" -> tool.getDescription();
                 case "getParametersJsonSchema" -> tool.getParametersJsonSchema();
+                case "getPermission" -> tool.getPermission();
                 case "getCategories" -> tool.getCategories();
                 case "execute" -> execute(arguments);
                 case "equals" -> arguments.length == 1 && proxy == arguments[0];
