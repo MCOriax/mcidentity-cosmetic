@@ -44,7 +44,7 @@ only; nothing below imports from something above it.
 |---|---|---|---|
 | `api` | 9 | `CosmeticProvider`, `IdentitySource`, `IMCIdentityCosmeticDB`, and the `Cosmetics` / `ActiveIdentity` models | **No** — pure Java |
 | `common` | 15 | `MCIdentityCosmeticManager`, the five backends under `db/` (with the shared `DatabaseExecutor` and `CosmeticSchema`), and the central-server client | **No** — pure Java |
-| `bukkit` | 32 | Command dispatcher and one `CosmeticSubcommand` per subcommand, tab completer, GUI, listeners, permissions, `storage/CosmeticStorage` (backend creation and schema retry), `config/` (`AgentsSettings`, `DatabaseOptions`), the `Schedulers` registry, `MCIdentityBridge` | Yes |
+| `bukkit` | 32 | Command dispatcher and one `CosmeticSubcommand` per subcommand, tab completer, GUI, listeners, permissions, `storage/CosmeticStorage` (backend creation and schema retry), `config/` (`AgentsSettings`, `DatabaseOptions`), the `Schedulers` registry, `MCIdentityProfessionSource` | Yes |
 | `platforms:spigotmc` | 2 | `MCIdentityCosmeticPlugin` entry point | Yes |
 | `platforms:papermc` | 2 | `MCIdentityCosmeticPlugin` entry point | Yes |
 | `platforms:foliamc` | 3 | Entry point plus `FoliaPlatformScheduler` | Yes |

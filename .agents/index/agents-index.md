@@ -33,8 +33,8 @@ from these folders is reflected here in the same commit.
 
 | File | Purpose |
 |---|---|
-| [`../knowledge/cosmetic-data-model.md`](../knowledge/cosmetic-data-model.md) | The skin and aura columns, their formats, and identity scoping. |
-| [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md) | Reading the player's active identity from the core plugin. |
+| [`../knowledge/cosmetic-data-model.md`](../knowledge/cosmetic-data-model.md) | The skin and aura columns, their formats, and player scoping. |
+| [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md) | Reading the player's worn profession from the core plugin. |
 | [`../knowledge/folia-threading-model.md`](../knowledge/folia-threading-model.md) | Folia regions and the `PlatformScheduler` abstraction. |
 
 ## Skills

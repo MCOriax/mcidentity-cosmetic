@@ -19,19 +19,19 @@ Created automatically on first start, and re-run harmlessly on every start.
 
 | Table | Contents |
 |---|---|
-| `identity_equipped_cosmetics` | The skin (Base64 head texture) and aura (system code) worn by an identity. |
+| `identity_equipped_cosmetics` | The skin (Base64 head texture) and aura (system code) worn by a player, keyed by `player_uuid`. |
 
-Every row is keyed by an **identity** UUID. There is no player-keyed table in this
-plugin, by design.
+Every row is keyed by the **player** UUID. Since MCIdentity 5.0.0 a player has one
+character, so their cosmetics follow them whichever profession they wear.
 
 ## What this plugin does not touch
 
-It owns `identity_equipped_cosmetics` and nothing else. It never reads or writes `identity_keys`,
-`identity_properties`, `identity_stats`, `identity_sessions`, or any other table
-belonging to the core plugin — and never joins onto one. Storing the identity
+It owns `identity_equipped_cosmetics` and nothing else. It never reads or writes `player_stats`,
+`player_professions`, `player_profession_progress`, or any other table
+belonging to the core plugin — and never joins onto one. Storing the player
 UUID as an opaque key is what lets the two plugins upgrade independently.
 
-Uninstalling this plugin means dropping only its own tables; core identity data
+Uninstalling this plugin means dropping only its own tables; core player data
 is untouched.
 
 ## Drivers

@@ -23,7 +23,7 @@ This plugin **owns its own database**. That is a deliberate contrast with the
 skill add-on, which is storage free:
 
 * A skill *is* an item you hold, so the item can carry it.
-* A cosmetic is the skin and aura equipped on an identity. Equipped state has to survive a relog and follow the identity, which
+* A cosmetic is the skin and aura a player has equipped. Equipped state has to survive a relog and follow the player, which
   an item cannot do.
 
 It creates and owns `identity_equipped_cosmetics`, selected with `database.type` in `config.yml`
@@ -39,23 +39,22 @@ across SQLite, MySQL, PostgreSQL, MongoDB, and the central REST server.
    identity_equipped_cosmetics
 ```
 
-## Identity scoping
+## Player scoping
 
-Every row is keyed by the **identity** UUID it belongs to, never the player UUID.
-A player wearing a different identity sees different cosmetics. This is the single
-most important invariant in the plugin, and the reason the API takes an identity
-UUID everywhere.
+Every row is keyed by the **player** UUID it belongs to. Since MCIdentity 5.0.0 a
+player has one character and wears one profession at a time, so cosmetics follow
+the player whichever profession they wear.
 
 ## Integration boundary
 
 ```text
-  MCIdentity ──(which identity is this player wearing?)──▶ MCIdentityCosmetic
-   identity, stats,                                        cosmetics, keyed by
-   sessions                                                that identity
+  MCIdentity ──(which profession is this player wearing?)──▶ MCIdentityCosmetic
+   professions, stats,                                       cosmetics, keyed by
+   worn profession                                           the player UUID
 ```
 
 MCIdentity is a **hard dependency**, verified at enable time. From it this plugin
-reads exactly one thing: the player's active identity. It never reads or writes a
+reads exactly one thing: the profession the player wears. It never reads or writes a
 core table.
 
 ## Threading

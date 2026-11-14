@@ -1,20 +1,20 @@
 # MCOriax Identity Cosmetic Plugin
 
-Skins and auras for MCIdentity identities. A standalone add-on to the core
+Skins and auras for MCIdentity players. A standalone add-on to the core
 [MCIdentity](https://github.com/MCOriax/mcidentity) plugin, supporting
 **SpigotMC**, **PaperMC**, and **Folia** from a single universal jar.
 
-A cosmetic is equipped appearance on an identity — a skin (a Base64 head texture)
-and an aura (a system code). Swap identity and your appearance changes with it.
+A cosmetic is equipped appearance on a player — a skin (a Base64 head texture)
+and an aura (a system code). It stays the same whichever profession you wear.
 
 ## Key features
 
-- Per-identity skins and auras that survive a relog.
+- Per-player skins and auras that survive a relog.
 - Its own `/cosmetic` command and GUI.
 - Owns `identity_equipped_cosmetics` and never touches a core-plugin table.
 - Selectable storage: SQLite (default), MySQL, PostgreSQL, MongoDB, or the
   MCIdentity central REST server.
-- Fully asynchronous persistence, cached per identity and dropped on swap.
+- Fully asynchronous persistence.
 - Optional read-only AI tools for MCAgents — see [AI Tools](wiki/reference/ai-tools.md).
 
 ## Quick start
