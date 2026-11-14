@@ -17,6 +17,7 @@ the same commit.
 
 | Version | Summary | Files |
 |---|---|---|
+| [`0/6/1`](../../wiki/logs/0/6/1/CHANGELOG.md) | Lists MCMultiverse and MCRealm under `softdepend` in every `plugin.yml`. | `CHANGELOG.md` |
 | [`0/6/0`](../../wiki/logs/0/6/0/CHANGELOG.md) | Skins and auras keyed by the player UUID, for MCIdentity 5.0.0 profession wearing. | `CHANGELOG.md` |
 | [`0/5/0`](../../wiki/logs/0/5/0/CHANGELOG.md) | A permission node named by every AI tool. | `CHANGELOG.md` |
 | [`0/4/1`](../../wiki/logs/0/4/1/CHANGELOG.md) | The build applies the shared `io.github.mcengine.build-logic` Gradle convention plugin. | `CHANGELOG.md` |

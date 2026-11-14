@@ -5,9 +5,9 @@ description: Task record for listing MCMultiverse and MCRealm under softdepend i
 
 # Soft depend on MCMultiverse and MCRealm
 
-**Status:** in progress
+**Status:** done, merged through release 0.6.1
 
-*Opened on project version 0.6.0; closes on 0.6.1.*
+*Opened on project version 0.6.0; closed on 0.6.1.*
 
 ## Goal
 
@@ -36,9 +36,9 @@ the load order is the same across the family. Neither is required.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Record the plan | `plan/softdepend-universe` | |
-| 2 | Soft depend on MCMultiverse and MCRealm | `chore/softdepend-universe` | |
-| 3 | Release 0.6.1 | `release/0.6.1` | |
+| 1 | Record the plan | `plan/softdepend-universe` | #46 |
+| 2 | Soft depend on MCMultiverse and MCRealm | `chore/softdepend-universe` | #47 |
+| 3 | Release 0.6.1 | `release/0.6.1` | #48 |
 
 ## Progress
 
@@ -53,3 +53,8 @@ Record opened. Nothing built yet.
 * No table or collection is keyed by `account_type` + `account_uuid`, so the shared
   `accounts` table is not adopted.
 * `./gradlew build` passes locally.
+
+### Task 3 — release/0.6.1
+
+* Set `project-version=0.6.1` and added `wiki/logs/0/6/1/CHANGELOG.md`, listed in the logs index.
+* The chain merges in order #46 to #48; merging #48 runs Publish, then Release.
