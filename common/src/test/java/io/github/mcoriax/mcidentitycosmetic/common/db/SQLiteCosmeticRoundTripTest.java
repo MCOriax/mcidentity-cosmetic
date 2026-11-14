@@ -38,7 +38,7 @@ class SQLiteCosmeticRoundTripTest {
     }
 
     @Test
-    @DisplayName("An identity with nothing set reads back as NONE, not missing")
+    @DisplayName("A player with nothing set reads back as NONE, not missing")
     void testEmptyIdentity() {
         assertEquals(Cosmetics.NONE, database.getCosmetics(IDENTITY).join());
     }
@@ -104,7 +104,7 @@ class SQLiteCosmeticRoundTripTest {
     }
 
     @Test
-    @DisplayName("Two identities wear their cosmetics independently")
+    @DisplayName("Two players wear their cosmetics independently")
     void testIdentitiesIsolated() {
         database.saveAura(IDENTITY, "ember").join();
         database.saveAura(OTHER_IDENTITY, "frost").join();

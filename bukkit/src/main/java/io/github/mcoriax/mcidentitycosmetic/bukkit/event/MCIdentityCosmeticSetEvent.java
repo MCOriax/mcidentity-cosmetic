@@ -9,10 +9,10 @@ import org.bukkit.event.HandlerList;
 import java.util.UUID;
 
 /**
- * Fired when a cosmetic is about to be saved onto an identity, or cleared from
+ * Fired when a cosmetic is about to be saved onto a player, or cleared from
  * one.
  *
- * <p>Fired after the plugin has resolved which identity the change applies to,
+ * <p>Fired after the plugin has resolved the player the change applies to,
  * so a listener never has to repeat that lookup. Cancelling stops the write.</p>
  *
  * <p>Supports Folia's asynchronous execution context.</p>
@@ -44,9 +44,9 @@ public class MCIdentityCosmeticSetEvent extends Event implements Cancellable {
     private final Player player;
 
     /**
-     * The identity the change applies to.
+     * The player the change applies to.
      */
-    private final UUID identityUuid;
+    private final UUID playerUuid;
 
     /**
      * Which field is changing.
@@ -67,14 +67,14 @@ public class MCIdentityCosmeticSetEvent extends Event implements Cancellable {
      * Creates a new cosmetic set event.
      * Automatically determines if the event is asynchronous based on the current thread.
      * @param player The player making the change.
-     * @param identityUuid The identity the change applies to.
+     * @param playerUuid The player the change applies to.
      * @param kind Which field is changing.
      * @param value The new value, or null to clear.
      */
-    public MCIdentityCosmeticSetEvent(Player player, UUID identityUuid, Kind kind, String value) {
+    public MCIdentityCosmeticSetEvent(Player player, UUID playerUuid, Kind kind, String value) {
         super(!Bukkit.isPrimaryThread());
         this.player = player;
-        this.identityUuid = identityUuid;
+        this.playerUuid = playerUuid;
         this.kind = kind;
         this.value = value;
     }
@@ -88,15 +88,12 @@ public class MCIdentityCosmeticSetEvent extends Event implements Cancellable {
     }
 
     /**
-     * Gets the identity the change applies to.
+     * Gets the player the change applies to.
      *
-     * <p>This is the identity resolved when the interaction began, not a fresh
-     * lookup. A player who swaps identity mid-interaction still writes to the
-     * identity they started with.</p>
-     * @return The identity UUID.
+     * @return The player's UUID.
      */
-    public UUID getIdentityUuid() {
-        return identityUuid;
+    public UUID getPlayerUuid() {
+        return playerUuid;
     }
 
     /**

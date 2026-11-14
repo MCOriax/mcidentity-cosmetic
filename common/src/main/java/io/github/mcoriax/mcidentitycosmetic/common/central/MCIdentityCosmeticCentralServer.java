@@ -24,12 +24,12 @@ import java.util.concurrent.CompletableFuture;
 public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
 
     /**
-     * Path prefix of the identity resource on the central server.
+     * Path prefix of the player resource on the central server.
      */
     private static final String IDENTITY_PATH = "/v1/identities/";
 
     /**
-     * Path segment of an identity's cosmetics sub-resource.
+     * Path segment of a player's cosmetics sub-resource.
      */
     private static final String COSMETICS_PATH = "/cosmetics";
 
@@ -56,8 +56,8 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid) {
-        return http.read(cosmeticsPath(identityUuid), Cosmetics.NONE, json -> {
+    public CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid) {
+        return http.read(cosmeticsPath(playerUuid), Cosmetics.NONE, json -> {
             JsonObject o = json.getAsJsonObject();
             return new Cosmetics(asStringOrNull(o.get("skin")), asStringOrNull(o.get("aura")));
         });
@@ -65,18 +65,18 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> saveSkin(UUID identityUuid, String skin) {
+    public CompletableFuture<Void> saveSkin(UUID playerUuid, String skin) {
         JsonObject body = new JsonObject();
         body.addProperty("skin", skin);
-        return http.write("PUT", cosmeticsPath(identityUuid), body);
+        return http.write("PUT", cosmeticsPath(playerUuid), body);
     }
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> saveAura(UUID identityUuid, String aura) {
+    public CompletableFuture<Void> saveAura(UUID playerUuid, String aura) {
         JsonObject body = new JsonObject();
         body.addProperty("aura", aura);
-        return http.write("PUT", cosmeticsPath(identityUuid), body);
+        return http.write("PUT", cosmeticsPath(playerUuid), body);
     }
 
     /** {@inheritDoc} */
@@ -88,12 +88,12 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     // --- Internal helpers ---
 
     /**
-     * Builds the path of an identity's cosmetics resource.
-     * @param identityUuid The identity the path addresses.
+     * Builds the path of a player's cosmetics resource.
+     * @param playerUuid The player the path addresses.
      * @return The request path, relative to the base URI.
      */
-    private static String cosmeticsPath(UUID identityUuid) {
-        return IDENTITY_PATH + identityUuid + COSMETICS_PATH;
+    private static String cosmeticsPath(UUID playerUuid) {
+        return IDENTITY_PATH + playerUuid + COSMETICS_PATH;
     }
 
     /**

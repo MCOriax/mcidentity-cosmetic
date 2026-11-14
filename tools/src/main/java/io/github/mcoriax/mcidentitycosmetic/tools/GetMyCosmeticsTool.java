@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentitycosmetic.tools;
 
-import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 
 import java.util.List;
@@ -11,11 +11,10 @@ import java.util.concurrent.CompletableFuture;
 import java.util.regex.Pattern;
 
 /**
- * {@code get_my_cosmetics}: tells a player which skin and aura their active
- * identity wears.
+ * {@code get_my_cosmetics}: tells a player which skin and aura they wear.
  *
  * <p>The AI-facing twin of {@code /cosmetic info}. It is read-only and only ever
- * reports the calling player's own active identity, so it needs no operator or
+ * reports the calling player's own cosmetics, so it needs no operator or
  * permission check. It fails closed: a caller that is not an online player gets
  * an error, never someone else's data.</p>
  *
@@ -57,10 +56,9 @@ public final class GetMyCosmeticsTool implements PluginTool {
 
     @Override
     public String getDescription() {
-        return "Shows the cosmetics the calling player's currently active identity wears: whether a"
-                + " skin is equipped and which aura code is equipped. Cosmetics belong to the identity"
-                + " the player is wearing, not the player account, so swapping identity changes the"
-                + " answer. Read-only; only reports the calling player's own data. Takes no arguments.";
+        return "Shows the cosmetics the calling player wears: whether a"
+                + " skin is equipped and which aura code is equipped, with the player's worn"
+                + " profession. Read-only; only reports the calling player's own data. Takes no arguments.";
     }
 
     @Override
@@ -81,33 +79,33 @@ public final class GetMyCosmeticsTool implements PluginTool {
                     "Error: get_my_cosmetics is only available to an in-game player.");
         }
 
-        ActiveIdentity identity = port.activeIdentity(playerUuid).orElse(null);
-        if (identity == null) {
+        ActiveProfession worn = port.activeProfession(playerUuid).orElse(null);
+        if (worn == null) {
             return CompletableFuture.completedFuture(
-                    "Error: You are not wearing an identity right now, so there are no cosmetics to show.");
+                    "Error: You are not wearing a profession right now, so there are no cosmetics to show.");
         }
 
         CompletableFuture<Cosmetics> lookup;
         try {
-            lookup = port.cosmetics(identity.identityUuid());
+            lookup = port.cosmetics(worn.playerUuid());
         } catch (RuntimeException e) {
             lookup = CompletableFuture.failedFuture(e);
         }
         return lookup.handle((cosmetics, error) -> error != null
                 ? "Error: Your cosmetics could not be read right now. Please try again later."
-                : format(identity, cosmetics == null ? Cosmetics.NONE : cosmetics));
+                : format(worn, cosmetics == null ? Cosmetics.NONE : cosmetics));
     }
 
     /**
      * Writes the answer the AI relays to the player.
-     * @param identity  The identity the player wears.
-     * @param cosmetics What that identity wears.
+     * @param worn      The profession the player wears.
+     * @param cosmetics What the player wears.
      * @return The result text.
      */
-    static String format(ActiveIdentity identity, Cosmetics cosmetics) {
-        String profession = identity.professionCode() == null ? "unknown" : identity.professionCode();
+    static String format(ActiveProfession worn, Cosmetics cosmetics) {
+        String profession = worn.professionCode() == null ? "unknown" : worn.professionCode();
         String aura = cosmetics.hasAura() ? FORMAT_CODES.matcher(cosmetics.aura()).replaceAll("") : "";
-        return "Cosmetics worn by your active identity (profession: " + profession + "):\n"
+        return "Your cosmetics (worn profession: " + profession + "):\n"
                 + "- Skin: " + (cosmetics.hasSkin() ? "equipped" : "none (the profession default is used)") + "\n"
                 + "- Aura: " + (aura.isBlank() ? "none" : aura);
     }

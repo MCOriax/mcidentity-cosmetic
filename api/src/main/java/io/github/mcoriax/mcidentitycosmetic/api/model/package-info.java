@@ -1,4 +1,4 @@
 /**
- * Domain model types describing identity skins and auras.
+ * Domain model types describing player skins and auras.
  */
 package io.github.mcoriax.mcidentitycosmetic.api.model;

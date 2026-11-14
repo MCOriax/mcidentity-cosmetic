@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
  * it ever sees SQL, Mongo, or HTTP.</p>
  *
  * <p>Every method takes an <strong>identity</strong> UUID. There is deliberately
- * no player-keyed overload: cosmetics belong to identities, and offering a
+ * no player-keyed overload: cosmetics belong to players, and offering a
  * convenience method keyed by player would make the most damaging mistake in
  * this plugin the easiest one to write.</p>
  */
@@ -58,20 +58,20 @@ public class MCIdentityCosmeticProvider implements CosmeticProvider {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid) {
-        return database.getCosmetics(identityUuid);
+    public CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid) {
+        return database.getCosmetics(playerUuid);
     }
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> saveSkin(UUID identityUuid, String skin) {
-        return database.saveSkin(identityUuid, skin);
+    public CompletableFuture<Void> saveSkin(UUID playerUuid, String skin) {
+        return database.saveSkin(playerUuid, skin);
     }
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> saveAura(UUID identityUuid, String aura) {
-        return database.saveAura(identityUuid, aura);
+    public CompletableFuture<Void> saveAura(UUID playerUuid, String aura) {
+        return database.saveAura(playerUuid, aura);
     }
 
     /**

@@ -30,7 +30,7 @@ public final class MCAgentsToolRegistrar {
      * The category id and description offered to MCAgents for these tools.
      */
     private static final String CATEGORY_DESCRIPTION =
-            "Tools that report the skin and aura the player's active identity wears.";
+            "Tools that report the skin and aura the player wears.";
 
     private MCAgentsToolRegistrar() {
     }

@@ -8,32 +8,31 @@ import java.util.concurrent.CompletableFuture;
 /**
  * The public API other plugins compile against.
  *
- * <p>Every method takes an <strong>identity</strong> UUID, never a player UUID.
- * To answer a question about a player, resolve their active identity through
- * MCIdentity first and then ask about that identity.</p>
+ * <p>Every method takes the player's own UUID: since MCIdentity 5.0.0 a player
+ * has one character and their cosmetics belong to it.</p>
  */
 public interface CosmeticProvider {
 
     /**
-     * Retrieves the cosmetics an identity wears.
-     * @param identityUuid The UUID of the identity.
+     * Retrieves the cosmetics a player wears.
+     * @param playerUuid The UUID of the player.
      * @return A future containing the cosmetics, never null.
      */
-    CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid);
+    CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid);
 
     /**
      * Saves the skin, leaving the aura untouched.
-     * @param identityUuid The UUID of the identity.
+     * @param playerUuid The UUID of the player.
      * @param skin The Base64 head texture, or null to clear it.
      * @return A future that completes when saved.
      */
-    CompletableFuture<Void> saveSkin(UUID identityUuid, String skin);
+    CompletableFuture<Void> saveSkin(UUID playerUuid, String skin);
 
     /**
      * Saves the aura, leaving the skin untouched.
-     * @param identityUuid The UUID of the identity.
+     * @param playerUuid The UUID of the player.
      * @param aura The aura system code, or null to clear it.
      * @return A future that completes when saved.
      */
-    CompletableFuture<Void> saveAura(UUID identityUuid, String aura);
+    CompletableFuture<Void> saveAura(UUID playerUuid, String aura);
 }

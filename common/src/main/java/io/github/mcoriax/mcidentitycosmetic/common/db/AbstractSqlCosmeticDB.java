@@ -89,7 +89,7 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
     }
 
     /**
-     * Supplies the single-column upsert with (identity_uuid, value) parameters.
+     * Supplies the single-column upsert with (player_uuid, value) parameters.
      * @param column The allow-listed column name, "skin" or "aura".
      * @return The SQL; by default the {@code ON CONFLICT} form SQLite and
      *         PostgreSQL share.
@@ -118,32 +118,32 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid) {
+    public CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid) {
         return supplyAsync(Cosmetics.NONE, conn -> {
-            String sql = "SELECT skin, aura FROM " + CosmeticSchema.TABLE + " WHERE identity_uuid = ?";
+            String sql = "SELECT skin, aura FROM " + CosmeticSchema.TABLE + " WHERE player_uuid = ?";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setString(1, identityUuid.toString());
+                ps.setString(1, playerUuid.toString());
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
                         return new Cosmetics(rs.getString(CosmeticSchema.SKIN), rs.getString(CosmeticSchema.AURA));
                     }
                 }
             }
-            // No row is the normal state for a fresh identity, not an error.
+            // No row is the normal state for a fresh player, not an error.
             return Cosmetics.NONE;
         });
     }
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> saveSkin(UUID identityUuid, String skin) {
-        return saveColumn(identityUuid, CosmeticSchema.SKIN, skin);
+    public CompletableFuture<Void> saveSkin(UUID playerUuid, String skin) {
+        return saveColumn(playerUuid, CosmeticSchema.SKIN, skin);
     }
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> saveAura(UUID identityUuid, String aura) {
-        return saveColumn(identityUuid, CosmeticSchema.AURA, aura);
+    public CompletableFuture<Void> saveAura(UUID playerUuid, String aura) {
+        return saveColumn(playerUuid, CosmeticSchema.AURA, aura);
     }
 
     /** {@inheritDoc} */
@@ -156,19 +156,19 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
 
     /**
      * Upserts one cosmetics column, leaving the other untouched.
-     * @param identityUuid The identity UUID.
+     * @param playerUuid The player's UUID.
      * @param column The allow-listed column name.
      * @param value The new value, or null to clear.
      * @return A future that completes when saved.
      * @throws IllegalArgumentException If the column is not allow-listed.
      */
-    private CompletableFuture<Void> saveColumn(UUID identityUuid, String column, String value) {
+    private CompletableFuture<Void> saveColumn(UUID playerUuid, String column, String value) {
         if (!CosmeticSchema.COLUMNS.contains(column)) {
             throw new IllegalArgumentException("Unsupported cosmetics column: " + column);
         }
         return runAsync(conn -> {
             try (PreparedStatement ps = conn.prepareStatement(upsertCosmeticSql(column))) {
-                ps.setString(1, identityUuid.toString());
+                ps.setString(1, playerUuid.toString());
                 ps.setString(2, value);
                 ps.executeUpdate();
             }

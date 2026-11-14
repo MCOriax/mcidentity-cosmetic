@@ -15,7 +15,7 @@ import java.util.Locale;
 /**
  * Executor for {@code /cosmetic}.
  *
- * <p>With no arguments it opens the cosmetic menu for the identity the player is
+ * <p>With no arguments it opens the cosmetic menu for the player the player is
  * wearing; otherwise it dispatches to the named {@link CosmeticSubcommand}. Every
  * subcommand's node is checked here, before its handler runs.</p>
  */

@@ -1,9 +1,9 @@
 package io.github.mcoriax.mcidentitycosmetic.api.model;
 
 /**
- * The appearance equipped on an identity: a skin and an aura.
+ * The appearance equipped on a player: a skin and an aura.
  *
- * <p>Both fields are independent and both are optional. An identity with neither
+ * <p>Both fields are independent and both are optional. A player with neither
  * set renders the default for its profession, so absent means "use the default",
  * never "invalid".</p>
  *
@@ -15,7 +15,7 @@ package io.github.mcoriax.mcidentitycosmetic.api.model;
 public record Cosmetics(String skin, String aura) {
 
     /**
-     * An identity wearing neither a skin nor an aura.
+     * A player wearing neither a skin nor an aura.
      */
     public static final Cosmetics NONE = new Cosmetics(null, null);
 
@@ -36,7 +36,7 @@ public record Cosmetics(String skin, String aura) {
 
     /**
      * Whether a skin is set.
-     * @return True when this identity wears a skin.
+     * @return True when this player wears a skin.
      */
     public boolean hasSkin() {
         return skin != null;
@@ -44,7 +44,7 @@ public record Cosmetics(String skin, String aura) {
 
     /**
      * Whether an aura is set.
-     * @return True when this identity wears an aura.
+     * @return True when this player wears an aura.
      */
     public boolean hasAura() {
         return aura != null;
