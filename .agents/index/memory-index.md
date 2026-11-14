@@ -32,6 +32,7 @@ commit. Memory is written freely and needs no approval — see
 | [`../memory/tasks/gradle-plugin-adoption.md`](../memory/tasks/gradle-plugin-adoption.md) | Record of moving the root build onto the shared `io.github.mcengine.build-logic` convention plugin; closes with release 0.4.1. |
 | [`../memory/tasks/tool-permissions.md`](../memory/tasks/tool-permissions.md) | Record of giving every AI tool a permission node for MCAgents to filter by; closes with release 0.5.0. |
 | [`../memory/tasks/profession-wearing.md`](../memory/tasks/profession-wearing.md) | Record of keying skins and auras by the player UUID for MCIdentity 5.0.0 profession wearing; closes with release 0.6.0. |
+| [`../memory/tasks/softdepend-universe.md`](../memory/tasks/softdepend-universe.md) | Record of listing MCMultiverse and MCRealm under `softdepend` in every `plugin.yml`; closes with release 0.6.1. |
 
 ## Decisions
 
