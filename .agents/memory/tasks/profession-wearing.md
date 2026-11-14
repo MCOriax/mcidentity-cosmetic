@@ -5,9 +5,9 @@ description: Task record for keying skins and auras by the player UUID instead o
 
 # Profession wearing
 
-**Status:** in progress
+**Status:** done
 
-*Opened on project version 0.5.0.*
+*Opened on project version 0.5.0; closed on 0.6.0.*
 
 ## Goal
 
@@ -37,9 +37,9 @@ and wears one profession at a time. Skins and auras belong to the player.
 
 | # | Title | Branch | PR |
 |---|---|---|---|
-| 1 | Record the plan | `plan/profession-wearing` | |
-| 2 | Key cosmetics by the player | `refactor/profession-wearing` | |
-| 3 | Release 0.6.0 | `release/0.6.0` | |
+| 1 | Record the plan | `plan/profession-wearing` | #43 |
+| 2 | Key cosmetics by the player | `refactor/profession-wearing` | #44 |
+| 3 | Release 0.6.0 | `release/0.6.0` | #45 |
 
 ### Task 1 — plan/profession-wearing
 
@@ -55,3 +55,7 @@ Recorded the plan.
 * The enable check needs MCIdentity 5.0.0 (`ProfessionWearing` in the core bukkit module).
 * Wiki, README, knowledge pages and plugin.yml reworded. Compiled locally with JDK 21; all 61
   tests pass.
+
+### Task 3 — release/0.6.0
+
+`project-version` 0.6.0, `wiki/logs/0/6/0/CHANGELOG.md` and its logs index row, record closed.
