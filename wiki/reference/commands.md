@@ -28,8 +28,8 @@ aura slot points at the matching command only when you hold that command's node.
 | `mcoriax.mcidentity.cosmetic.command.aura` | `op` | `/cosmetic aura` |
 | `mcidentitycosmetic.admin` | `op` | Legacy alias of `mcoriax.mcidentity.cosmetic.admin`, still honoured so older permission setups keep working |
 
-## Requires an active identity
+## Requires a worn profession
 
-`/cosmetic` acts on the identity you are wearing right now. With no active identity
-the command reports that and does nothing — it never falls back to a player-wide
-view, because cosmetics do not belong to players.
+`/cosmetic` acts on your own cosmetics, keyed by your player UUID. Until MCIdentity
+reports the profession you wear (it loads it when you join), the command reports
+that and does nothing.

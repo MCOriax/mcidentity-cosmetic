@@ -44,3 +44,14 @@ and wears one profession at a time. Skins and auras belong to the player.
 ### Task 1 — plan/profession-wearing
 
 Recorded the plan.
+
+### Task 2 — refactor/profession-wearing
+
+* `ProfessionSource` and `ActiveProfession(playerUuid, professionCode)` replace
+  `IdentitySource` and `ActiveIdentity`; `MCIdentityProfessionSource` reads
+  `getActiveProfession` instead of the session cache.
+* `identity_equipped_cosmetics` keys by `player_uuid`; `MCIdentityCosmeticSetEvent` carries
+  `getPlayerUuid()`.
+* The enable check needs MCIdentity 5.0.0 (`ProfessionWearing` in the core bukkit module).
+* Wiki, README, knowledge pages and plugin.yml reworded. Compiled locally with JDK 21; all 61
+  tests pass.

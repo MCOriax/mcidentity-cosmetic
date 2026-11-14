@@ -11,29 +11,29 @@
 | **Repository** | [mcidentity-cosmetic](https://github.com/MCOriax/mcidentity-cosmetic) |
 | **Website** | [mcoriax.github.io](https://mcoriax.github.io/) |
 
-Skins and auras for MCIdentity identities. A standalone add-on to the core
+Skins and auras for MCIdentity players. A standalone add-on to the core
 [MCIdentity](https://github.com/MCOriax/mcidentity) plugin, supporting
 **SpigotMC**, **PaperMC**, and **Folia** from a single universal jar.
 
 ## What the plugin does
 
 **MCIdentityCosmetic** owns everything about **cosmetics**: the skin and the aura
-equipped on an identity, and the GUI players use to change them.
+a player has equipped, and the GUI players use to change them.
 
-A cosmetic is **equipped appearance on an identity** — a skin (a Base64 head
-texture) and an aura (a system code). Swap identity and your appearance changes
-with it.
+A cosmetic is **equipped appearance on a player** — a skin (a Base64 head
+texture) and an aura (a system code). It stays the same whichever profession the
+player wears.
 
 ## Scope boundary
 
-The core `MCIdentity` plugin keeps identity, stats, and session management. This
-add-on owns cosmetics and nothing else: it reads which identity a player is
-currently wearing, and stores its own data against that identity's UUID.
+The core `MCIdentity` plugin keeps professions and stats. This add-on owns
+cosmetics and nothing else: it reads the profession a player is currently
+wearing, and stores its own data against the player's UUID.
 
 ## Storage ownership
 
 Unlike the [skill add-on](https://github.com/MCOriax/mcidentity-skill), which
-stores everything on the item, cosmetics are **equipped state on an identity** and
+stores everything on the item, cosmetics are **equipped state on a player** and
 must survive a relog. This plugin therefore owns its own storage, selected with
 `database.type` in `config.yml`:
 
@@ -44,7 +44,7 @@ must survive a relog. This plugin therefore owns its own storage, selected with
   authenticated API across a whole network.
 
 It creates and owns `identity_equipped_cosmetics` (the skin and aura per
-identity). It never reads or writes a table belonging to the core plugin.
+player). It never reads or writes a table belonging to the core plugin.
 
 ## Where to go next
 

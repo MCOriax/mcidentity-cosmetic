@@ -2,7 +2,7 @@
 
 When the [MCAgents](https://github.com/MCPaimon/mcagents) plugin is installed,
 MCIdentityCosmetic offers it an AI tool, so a player can ask the in-game AI what
-their active identity is wearing.
+they are wearing.
 
 ## MCAgents is optional
 
@@ -18,7 +18,7 @@ their active identity is wearing.
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `get_my_cosmetics` | none | The profession of the caller's active identity, whether a skin is equipped, and the aura code it wears (or `none`). |
+| `get_my_cosmetics` | none | The caller's worn profession, whether a skin is equipped, and the aura code they wear (or `none`). |
 
 The skin is reported only as *equipped* or *none*. Its value is an opaque texture
 blob, so it is never sent to the AI.
@@ -30,9 +30,9 @@ blob, so it is never sent to the AI.
 * The caller must be an in-game player who is online. A call from the console, the
   server, or any account that cannot be matched to an online player gets
   `Error: ... only available to an in-game player.`
-* The answer is about the identity the player is wearing **at the moment they
-  ask**, the same rule as `/cosmetic info`. A player wearing no identity gets an
-  error instead of a player-wide fallback.
+* The answer is about the calling player's own cosmetics, the same rule as
+  `/cosmetic info`. A player MCIdentity reports no worn profession for gets an
+  error.
 * There are no tools that change a skin or an aura.
 
 ## Permissions

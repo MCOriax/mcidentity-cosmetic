@@ -1,6 +1,6 @@
 ---
 name: cosmetic-data-model
-description: The skin and aura columns, their formats, and how they are keyed by identity.
+description: The skin and aura columns, their formats, and how they are keyed by the player.
 ---
 
 # Knowledge: Cosmetic Data Model
@@ -9,21 +9,21 @@ One table, owned by this plugin and nothing else.
 
 ## `identity_equipped_cosmetics`
 
-One row per identity, keyed by `identity_uuid`, holding two independent columns:
+One row per player, keyed by `player_uuid`, holding two independent columns:
 
 | Column | Format | Meaning |
 |---|---|---|
-| `skin` | Base64 profile-property texture | The head texture the identity wears. |
-| `aura` | system code | The aura effect the identity wears. |
+| `skin` | Base64 profile-property texture | The head texture the player wears. |
+| `aura` | system code | The aura effect the player wears. |
 
 ## Rules
 
-* **Keyed by identity, never by player.** A player wearing a different identity
-  has a different appearance. Writing a row against a player UUID is a bug.
+* **Keyed by the player.** Since MCIdentity 5.0.0 a player has one character;
+  the worn profession never changes which row is read.
 * **The two columns are independent.** Saving a skin must never clear an aura,
   and vice versa. Each write upserts exactly one column.
 * **Absent means "none", not "invalid".** A missing row or a null column is the
-  normal state for a fresh identity; render the default rather than failing.
+  normal state for a fresh player; render the default rather than failing.
 * **The skin is a long Base64 blob.** Store it in a TEXT column, never a bounded
   VARCHAR, and never log it in full.
 * **Do not validate the skin's contents.** It is an opaque texture string owned
