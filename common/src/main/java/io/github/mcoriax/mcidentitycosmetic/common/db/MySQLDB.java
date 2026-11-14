@@ -26,7 +26,7 @@ public class MySQLDB extends AbstractServerSqlCosmeticDB {
     /** {@inheritDoc} */
     @Override
     protected String upsertCosmeticSql(String column) {
-        return "INSERT INTO " + CosmeticSchema.TABLE + " (identity_uuid, " + column + ") VALUES (?, ?) "
+        return "INSERT INTO " + CosmeticSchema.TABLE + " (player_uuid, " + column + ") VALUES (?, ?) "
              + "ON DUPLICATE KEY UPDATE " + column + " = VALUES(" + column + ")";
     }
 }

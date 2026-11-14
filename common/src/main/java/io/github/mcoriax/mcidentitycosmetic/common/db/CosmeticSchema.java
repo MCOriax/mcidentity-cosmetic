@@ -9,7 +9,7 @@ import java.util.Set;
 final class CosmeticSchema {
 
     /**
-     * The table (or Mongo collection) holding one row per identity.
+     * The table (or Mongo collection) holding one row per player.
      */
     static final String TABLE = "identity_equipped_cosmetics";
 
@@ -37,7 +37,7 @@ final class CosmeticSchema {
      * The table definition; its types are valid in SQLite, MySQL and PostgreSQL.
      */
     static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE
-            + " (identity_uuid VARCHAR(36) PRIMARY KEY, skin TEXT DEFAULT NULL,"
+            + " (player_uuid VARCHAR(36) PRIMARY KEY, skin TEXT DEFAULT NULL,"
             + " aura VARCHAR(255) DEFAULT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)";
 
     private CosmeticSchema() {
@@ -45,12 +45,12 @@ final class CosmeticSchema {
 
     /**
      * The {@code ON CONFLICT} single-column upsert SQLite and PostgreSQL share,
-     * with (identity_uuid, value) parameters.
+     * with (player_uuid, value) parameters.
      * @param column The allow-listed column name.
      * @return The SQL.
      */
     static String onConflictUpsert(String column) {
-        return "INSERT INTO " + TABLE + " (identity_uuid, " + column + ") VALUES (?, ?) "
-                + "ON CONFLICT (identity_uuid) DO UPDATE SET " + column + " = EXCLUDED." + column;
+        return "INSERT INTO " + TABLE + " (player_uuid, " + column + ") VALUES (?, ?) "
+                + "ON CONFLICT (player_uuid) DO UPDATE SET " + column + " = EXCLUDED." + column;
     }
 }

@@ -29,7 +29,7 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
     private final String field;
 
     /**
-     * Saves a new value, or null to clear, on the identity the player wears.
+     * Saves a new value, or null to clear, on the player the player wears.
      */
     private final BiFunction<Player, String, CompletableFuture<Boolean>> save;
 
@@ -38,7 +38,7 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      * @param field      The field's name, e.g. "skin".
      * @param permission The node guarding this subcommand.
      * @param valueName  The name of the value argument in the usage line.
-     * @param save       Saves the value on the identity the player wears.
+     * @param save       Saves the value on the player the player wears.
      */
     private SetCosmeticSubcommand(String article, String field, String permission, String valueName,
                                   BiFunction<Player, String, CompletableFuture<Boolean>> save) {
@@ -90,7 +90,7 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
                 Messages.success(player, successMessage);
             } else {
                 Messages.error(player, "That cosmetic change was refused. "
-                        + "You may not be wearing an identity.");
+                        + "You may not be wearing a profession.");
             }
         }, null));
     }

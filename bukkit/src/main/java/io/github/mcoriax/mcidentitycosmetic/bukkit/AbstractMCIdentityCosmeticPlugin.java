@@ -8,7 +8,7 @@ import io.github.mcoriax.mcidentitycosmetic.bukkit.commands.MCIdentityCosmeticCo
 import io.github.mcoriax.mcidentitycosmetic.bukkit.config.AgentsSettings;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.config.DatabaseOptions;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.config.MCAgentsGlobal;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.identity.MCIdentityBridge;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.identity.MCIdentityProfessionSource;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.listeners.CosmeticGuiListener;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.storage.CosmeticStorage;
@@ -29,28 +29,29 @@ import java.util.Optional;
  * extends this class with a concrete entry point.
  * </p>
  * <p>
- * Cosmetics are the skin and aura equipped on an identity. They are stored in
+ * Cosmetics are the skin and aura equipped on a player. They are stored in
  * this plugin's own database rather than on an item, because an equipped
- * cosmetic has to survive a relog and follow the identity that wears it.
+ * cosmetic has to survive a relog and follow the player that wears it.
  * </p>
  */
 public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
 
     /**
-     * Name of the core identity plugin this add-on extends.
+     * Name of the core MCIdentity plugin this add-on extends.
      */
     public static final String CORE_PLUGIN_NAME = "MCIdentity";
 
     /**
      * Lowest core plugin version this add-on can run on.
      *
-     * <p>MCIdentity 4.2.0 is the first release that exports the scheduler types
-     * ({@code PlatformScheduler}, {@code PlatformTask},
-     * {@code BukkitPlatformScheduler}) this add-on shares with the core instead
-     * of carrying its own copies. An older core lacks them, so the add-on refuses
-     * to enable rather than failing later with a class-loading error.</p>
+     * <p>MCIdentity 5.0.0 is the first release where a player wears one
+     * profession and owns their data by their own UUID, and it exports the
+     * scheduler types ({@code PlatformScheduler}, {@code PlatformTask},
+     * {@code BukkitPlatformScheduler}) this add-on shares with the core. An
+     * older core lacks them, so the add-on refuses to enable rather than
+     * failing later.</p>
      */
-    public static final String MINIMUM_CORE_VERSION = "4.2.0";
+    public static final String MINIMUM_CORE_VERSION = "5.0.0";
 
     /**
      * The core class whose presence proves the shared scheduler types exist.
@@ -58,6 +59,14 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
      */
     private static final String CORE_SCHEDULER_CLASS =
             "io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler";
+
+    /**
+     * The core class whose presence proves profession wearing (MCIdentity
+     * 5.0.0), where cosmetics belong to the player's own UUID. It lives in
+     * the core's bukkit module, the one this add-on compiles against.
+     */
+    private static final String CORE_PROFESSION_CLASS =
+            "io.github.mcoriax.mcidentity.bukkit.profession.ProfessionWearing";
 
     /**
      * The storage backend and its schema initialization, created on enable.
@@ -158,9 +167,9 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        Optional<MCIdentityBridge> identitySource = MCIdentityBridge.resolve(this, corePlugin);
-        if (identitySource.isEmpty()) {
-            getLogger().severe("Cannot resolve the active identity without MCIdentity. Disabling...");
+        Optional<MCIdentityProfessionSource> professionSource = MCIdentityProfessionSource.resolve(this, corePlugin);
+        if (professionSource.isEmpty()) {
+            getLogger().severe("Cannot resolve the worn profession without MCIdentity. Disabling...");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -172,7 +181,7 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
             return;
         }
 
-        service = new MCIdentityCosmeticService(this, MCIdentityCosmeticProvider.instance, identitySource.get());
+        service = new MCIdentityCosmeticService(this, MCIdentityCosmeticProvider.instance, professionSource.get());
 
         MCIdentityCosmeticCommand command = new MCIdentityCosmeticCommand(this, service);
         getCommand("cosmetic").setExecutor(command);
@@ -189,15 +198,17 @@ public abstract class AbstractMCIdentityCosmeticPlugin extends JavaPlugin {
 
     /**
      * Whether the core plugin visible to the given class loader exports the
-     * scheduler types this add-on shares with it.
+     * scheduler types this add-on shares with it, and wears professions.
      *
      * @param loader The class loader to probe, normally this plugin's own.
-     * @return True when {@code PlatformScheduler} can be found, false on a core
+     * @return True when {@code PlatformScheduler} and
+     *         {@code ProfessionWearing} can be found, false on a core
      *         older than {@value #MINIMUM_CORE_VERSION}.
      */
     static boolean coreSchedulerAvailable(ClassLoader loader) {
         try {
             Class.forName(CORE_SCHEDULER_CLASS, false, loader);
+            Class.forName(CORE_PROFESSION_CLASS, false, loader);
             return true;
         } catch (ClassNotFoundException | LinkageError e) {
             return false;

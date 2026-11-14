@@ -17,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * MongoDB implementation of the cosmetic persistence contract.
  *
- * <p>One document per identity, holding the two independent fields. Each save
+ * <p>One document per player, holding the two independent fields. Each save
  * sets a single field, so changing a skin never clears an aura — the same
  * guarantee the SQL backends get from their single-column upsert.</p>
  *
@@ -91,9 +91,9 @@ public class MongoDB implements IMCIdentityCosmeticDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid) {
+    public CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid) {
         return executor.read(Cosmetics.NONE, () -> {
-            Document doc = collection().find(Filters.eq("_id", identityUuid.toString())).first();
+            Document doc = collection().find(Filters.eq("_id", playerUuid.toString())).first();
             if (doc == null) {
                 return Cosmetics.NONE;
             }
@@ -103,14 +103,14 @@ public class MongoDB implements IMCIdentityCosmeticDB {
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> saveSkin(UUID identityUuid, String skin) {
-        return saveField(identityUuid, CosmeticSchema.SKIN, skin);
+    public CompletableFuture<Void> saveSkin(UUID playerUuid, String skin) {
+        return saveField(playerUuid, CosmeticSchema.SKIN, skin);
     }
 
     /** {@inheritDoc} */
     @Override
-    public CompletableFuture<Void> saveAura(UUID identityUuid, String aura) {
-        return saveField(identityUuid, CosmeticSchema.AURA, aura);
+    public CompletableFuture<Void> saveAura(UUID playerUuid, String aura) {
+        return saveField(playerUuid, CosmeticSchema.AURA, aura);
     }
 
     /** {@inheritDoc} */
@@ -126,15 +126,15 @@ public class MongoDB implements IMCIdentityCosmeticDB {
 
     /**
      * Sets one field, leaving the other untouched.
-     * @param identityUuid The identity UUID.
+     * @param playerUuid The player's UUID.
      * @param field The field name.
      * @param value The new value, or null to clear.
      * @return A future that completes when saved.
      */
-    private CompletableFuture<Void> saveField(UUID identityUuid, String field, String value) {
+    private CompletableFuture<Void> saveField(UUID playerUuid, String field, String value) {
         return executor.run(() -> {
             collection().updateOne(
-                    Filters.eq("_id", identityUuid.toString()),
+                    Filters.eq("_id", playerUuid.toString()),
                     value == null ? Updates.unset(field) : Updates.set(field, value),
                     new UpdateOptions().upsert(true));
             return null;
@@ -142,7 +142,7 @@ public class MongoDB implements IMCIdentityCosmeticDB {
     }
 
     /**
-     * The collection holding one document per identity.
+     * The collection holding one document per player.
      * @return The collection.
      */
     private MongoCollection<Document> collection() {

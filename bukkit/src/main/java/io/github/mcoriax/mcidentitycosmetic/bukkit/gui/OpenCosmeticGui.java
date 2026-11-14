@@ -15,7 +15,7 @@ import org.bukkit.plugin.Plugin;
 import java.util.List;
 
 /**
- * Renders the cosmetic menu for the identity a player is currently wearing.
+ * Renders the cosmetic menu for the player a player is currently wearing.
  *
  * <p>The read is asynchronous, so the menu is opened back on the thread that
  * owns the player — opening an inventory is entity-bound work.</p>
@@ -33,13 +33,13 @@ public final class OpenCosmeticGui {
      * @param player  The player to open the menu for.
      */
     public static void execute(Plugin plugin, MCIdentityCosmeticService service, Player player) {
-        service.withActiveCosmetics(player, "You must be wearing an identity to manage cosmetics.",
+        service.withActiveCosmetics(player, "You must be wearing a profession to manage cosmetics.",
                 cosmetics -> player.openInventory(build(cosmetics)));
     }
 
     /**
      * Builds the menu contents.
-     * @param cosmetics The identity's current appearance.
+     * @param cosmetics The player's current appearance.
      * @return The rendered inventory.
      */
     private static Inventory build(Cosmetics cosmetics) {

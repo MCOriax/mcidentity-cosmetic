@@ -32,28 +32,28 @@ public interface IMCIdentityCosmeticDB {
     CompletableFuture<Void> initializeSchema();
 
     /**
-     * Retrieves the cosmetics an identity wears.
-     * @param identityUuid The UUID of the identity.
+     * Retrieves the cosmetics a player wears.
+     * @param playerUuid The UUID of the player.
      * @return A future containing the cosmetics, or
-     *         {@link Cosmetics#NONE} when the identity wears none.
+     *         {@link Cosmetics#NONE} when the player wears none.
      */
-    CompletableFuture<Cosmetics> getCosmetics(UUID identityUuid);
+    CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid);
 
     /**
      * Saves the skin, leaving the aura untouched.
-     * @param identityUuid The UUID of the identity.
+     * @param playerUuid The UUID of the player.
      * @param skin The Base64 head texture, or null to clear it.
      * @return A future that completes when saved.
      */
-    CompletableFuture<Void> saveSkin(UUID identityUuid, String skin);
+    CompletableFuture<Void> saveSkin(UUID playerUuid, String skin);
 
     /**
      * Saves the aura, leaving the skin untouched.
-     * @param identityUuid The UUID of the identity.
+     * @param playerUuid The UUID of the player.
      * @param aura The aura system code, or null to clear it.
      * @return A future that completes when saved.
      */
-    CompletableFuture<Void> saveAura(UUID identityUuid, String aura);
+    CompletableFuture<Void> saveAura(UUID playerUuid, String aura);
 
     /**
      * Releases the backend's connections and worker threads.

@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentitycosmetic.tools;
 
-import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,22 +18,21 @@ import static org.junit.jupiter.api.Assertions.*;
 class GetMyCosmeticsToolTest {
 
     private static final UUID PLAYER = UUID.randomUUID();
-    private static final UUID IDENTITY = UUID.randomUUID();
 
     /**
-     * A port with one online player wearing one identity.
-     * @param identity  What the player wears, or null for none.
-     * @param cosmetics What the identity wears.
+     * A port with one online player wearing one profession.
+     * @param worn      What the player wears, or null for none.
+     * @param cosmetics What the player wears.
      * @return The port.
      */
-    private static CosmeticToolPort port(ActiveIdentity identity, CompletableFuture<Cosmetics> cosmetics) {
+    private static CosmeticToolPort port(ActiveProfession worn, CompletableFuture<Cosmetics> cosmetics) {
         return new CosmeticToolPort() {
             @Override public boolean isOnlinePlayer(UUID playerUuid) { return PLAYER.equals(playerUuid); }
-            @Override public Optional<ActiveIdentity> activeIdentity(UUID playerUuid) {
-                return PLAYER.equals(playerUuid) ? Optional.ofNullable(identity) : Optional.empty();
+            @Override public Optional<ActiveProfession> activeProfession(UUID playerUuid) {
+                return PLAYER.equals(playerUuid) ? Optional.ofNullable(worn) : Optional.empty();
             }
-            @Override public CompletableFuture<Cosmetics> cosmetics(UUID identityUuid) {
-                assertEquals(IDENTITY, identityUuid, "looked up by identity, never by player");
+            @Override public CompletableFuture<Cosmetics> cosmetics(UUID playerUuid) {
+                assertEquals(PLAYER, playerUuid, "looked up by the player UUID");
                 return cosmetics;
             }
         };
@@ -44,9 +43,9 @@ class GetMyCosmeticsToolTest {
     }
 
     @Test
-    @DisplayName("Reports the active identity's skin and aura")
+    @DisplayName("Reports the player's skin and aura")
     void testReportsCosmetics() {
-        CosmeticToolPort port = port(new ActiveIdentity(IDENTITY, "Mage"),
+        CosmeticToolPort port = port(new ActiveProfession(PLAYER, "Mage"),
                 CompletableFuture.completedFuture(new Cosmetics("texture", "&cflame")));
 
         String result = run(port, new ToolCaller("player", PLAYER.toString()));
@@ -60,7 +59,7 @@ class GetMyCosmeticsToolTest {
     @Test
     @DisplayName("Rejects a caller that is not an online player")
     void testRejectsNonPlayer() {
-        CosmeticToolPort port = port(new ActiveIdentity(IDENTITY, "mage"),
+        CosmeticToolPort port = port(new ActiveProfession(PLAYER, "mage"),
                 CompletableFuture.completedFuture(Cosmetics.NONE));
 
         for (ToolCaller caller : new ToolCaller[] {
@@ -73,13 +72,13 @@ class GetMyCosmeticsToolTest {
     }
 
     @Test
-    @DisplayName("No identity and a storage failure both become errors")
+    @DisplayName("No worn profession and a storage failure both become errors")
     void testErrors() {
         ToolCaller caller = new ToolCaller("PLAYER", PLAYER.toString());
 
         assertTrue(run(port(null, CompletableFuture.completedFuture(Cosmetics.NONE)), caller)
-                .startsWith("Error: You are not wearing an identity"));
-        assertTrue(run(port(new ActiveIdentity(IDENTITY, null),
+                .startsWith("Error: You are not wearing a profession"));
+        assertTrue(run(port(new ActiveProfession(PLAYER, null),
                 CompletableFuture.failedFuture(new IllegalStateException("down"))), caller)
                 .startsWith("Error: Your cosmetics could not be read"));
     }

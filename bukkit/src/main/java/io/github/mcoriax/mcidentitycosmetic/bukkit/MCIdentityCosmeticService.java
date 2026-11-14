@@ -1,8 +1,8 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcoriax.mcidentitycosmetic.api.CosmeticProvider;
-import io.github.mcoriax.mcidentitycosmetic.api.IdentitySource;
-import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveIdentity;
+import io.github.mcoriax.mcidentitycosmetic.api.ProfessionSource;
+import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.event.MCIdentityCosmeticSetEvent;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
@@ -12,33 +12,33 @@ import org.bukkit.plugin.Plugin;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 /**
  * The runtime facade every listener and command goes through.
  *
- * <p>It pairs the storage provider with the identity lookup, so callers never
- * have to remember that a cosmetic belongs to an identity rather than a player —
- * they pass a {@link Player}, and this class resolves which identity that
- * currently means.</p>
+ * <p>It pairs the storage provider with the worn profession lookup: callers
+ * pass a {@link Player}, and every cosmetic is keyed by that player's own
+ * UUID.</p>
  */
 public final class MCIdentityCosmeticService {
 
     private final Plugin plugin;
     private final CosmeticProvider provider;
-    private final IdentitySource identitySource;
+    private final ProfessionSource professionSource;
 
     /**
      * @param plugin         The owning plugin, used to fire events.
      * @param provider       The storage facade.
-     * @param identitySource Resolves which identity a player is wearing.
+     * @param professionSource Resolves which profession a player is wearing.
      */
     public MCIdentityCosmeticService(Plugin plugin, CosmeticProvider provider,
-                                     IdentitySource identitySource) {
+                                     ProfessionSource professionSource) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
         this.provider = Objects.requireNonNull(provider, "provider");
-        this.identitySource = Objects.requireNonNull(identitySource, "identitySource");
+        this.professionSource = Objects.requireNonNull(professionSource, "professionSource");
     }
 
     /**
@@ -49,43 +49,47 @@ public final class MCIdentityCosmeticService {
     }
 
     /**
-     * Reads what the player's active identity wears, then hands it to
+     * Reads what the player wears, then hands it to
      * {@code onPlayerThread} on the thread that owns the player.
      *
      * @param player The player.
-     * @param noIdentityMessage The error shown, and nothing read, when the
-     *                          player wears no identity.
-     * @param onPlayerThread Receives the identity's cosmetics.
+     * @param noProfessionMessage The error shown, and nothing read, when the
+     *                            player wears no profession.
+     * @param onPlayerThread Receives the player's cosmetics.
      */
-    public void withActiveCosmetics(Player player, String noIdentityMessage, Consumer<Cosmetics> onPlayerThread) {
-        ActiveIdentity identity = activeIdentity(player).orElse(null);
-        if (identity == null) {
-            Messages.error(player, noIdentityMessage);
+    public void withActiveCosmetics(Player player, String noProfessionMessage, Consumer<Cosmetics> onPlayerThread) {
+        ActiveProfession worn = activeProfession(player).orElse(null);
+        if (worn == null) {
+            Messages.error(player, noProfessionMessage);
             return;
         }
-        provider.getCosmetics(identity.identityUuid()).thenAccept(cosmetics ->
+        provider.getCosmetics(worn.playerUuid()).thenAccept(cosmetics ->
                 Schedulers.runForEntity(player, () -> onPlayerThread.accept(cosmetics), null));
     }
 
     /**
-     * Resolves the identity a player is currently wearing.
+     * Resolves the profession a player is currently wearing.
      *
-     * <p>Empty means "show nothing". Never substitute a player-keyed lookup:
-     * cosmetics belong to identities.</p>
+     * <p>Empty means "show nothing": MCIdentity has not loaded the player yet,
+     * or could not be reached.</p>
      *
      * @param player The player.
-     * @return The active identity, or empty when there is none.
+     * @return The worn profession keyed by the player's UUID, or empty when
+     *         there is none.
      */
-    public Optional<ActiveIdentity> activeIdentity(Player player) {
-        return player == null ? Optional.empty() : identitySource.activeIdentity(player.getUniqueId());
+    public Optional<ActiveProfession> activeProfession(Player player) {
+        if (player == null) {
+            return Optional.empty();
+        }
+        UUID playerUuid = player.getUniqueId();
+        return professionSource.activeProfession(playerUuid)
+                .map(code -> new ActiveProfession(playerUuid, code));
     }
 
     /**
-     * Saves the skin for the identity the player is currently wearing.
+     * Saves the player's skin.
      *
-     * <p>The aura is left untouched. The identity is resolved once, up front, so
-     * a player who swaps identity mid-interaction cannot write to the identity
-     * they just left.</p>
+     * <p>The aura is left untouched.</p>
      *
      * @param player The player performing the change.
      * @param skin   The Base64 head texture, or null to clear it.
@@ -96,7 +100,7 @@ public final class MCIdentityCosmeticService {
     }
 
     /**
-     * Saves the aura for the identity the player is currently wearing.
+     * Saves the player's aura.
      *
      * <p>The skin is left untouched.</p>
      *
@@ -117,21 +121,21 @@ public final class MCIdentityCosmeticService {
      */
     private CompletableFuture<Boolean> save(Player player,
                                             MCIdentityCosmeticSetEvent.Kind kind, String value) {
-        ActiveIdentity identity = activeIdentity(player).orElse(null);
-        if (identity == null) {
+        ActiveProfession worn = activeProfession(player).orElse(null);
+        if (worn == null) {
             return CompletableFuture.completedFuture(false);
         }
 
         MCIdentityCosmeticSetEvent event =
-                new MCIdentityCosmeticSetEvent(player, identity.identityUuid(), kind, value);
+                new MCIdentityCosmeticSetEvent(player, worn.playerUuid(), kind, value);
         plugin.getServer().getPluginManager().callEvent(event);
         if (event.isCancelled()) {
             return CompletableFuture.completedFuture(false);
         }
 
         CompletableFuture<Void> write = kind == MCIdentityCosmeticSetEvent.Kind.SKIN
-                ? provider.saveSkin(identity.identityUuid(), value)
-                : provider.saveAura(identity.identityUuid(), value);
+                ? provider.saveSkin(worn.playerUuid(), value)
+                : provider.saveAura(worn.playerUuid(), value);
         return write.thenApply(ignored -> true);
     }
 }

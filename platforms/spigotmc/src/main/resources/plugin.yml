@@ -3,15 +3,15 @@ version: ${version}
 main: io.github.mcoriax.mcidentitycosmetic.spigotmc.MCIdentityCosmeticPlugin
 commands:
   cosmetic:
-    description: Manage identity skins and auras for your active identity
+    description: Manage your skin and aura
     usage: /cosmetic
 api-version: '1.20'
 author: MCOriax
 description: A cosmetic add-on plugin for SpigotMC
 
-# MCIdentity is a hard dependency: it owns the identity a cosmetic is attached to.
-# MCIdentity 4.2.0 or newer is required: it is the first release that exports
-# the scheduler types this add-on shares. An older core makes it disable itself.
+# MCIdentity is a hard dependency: it owns the worn profession and the shared
+# scheduler. MCIdentity 5.0.0 or newer is required: it is the first release with
+# profession wearing. An older core makes it disable itself.
 depend:
   - MCIdentity
 
@@ -66,7 +66,7 @@ permissions:
     default: true
 
   mcoriax.mcidentity.cosmetic.command.info:
-    description: Show what the active identity wears with /cosmetic info
+    description: Show what you wear with /cosmetic info
     default: true
 
   mcoriax.mcidentity.cosmetic.command.skin:

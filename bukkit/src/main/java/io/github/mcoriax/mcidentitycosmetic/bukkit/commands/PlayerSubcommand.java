@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 
 /**
  * A {@link CosmeticSubcommand} only a player can run, since every cosmetic
- * belongs to the identity a player is wearing. Holds the subcommand's fixed
+ * belongs to the player a player is wearing. Holds the subcommand's fixed
  * description and refuses any other sender.
  */
 abstract class PlayerSubcommand implements CosmeticSubcommand {
