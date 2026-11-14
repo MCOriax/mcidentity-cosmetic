@@ -18,8 +18,12 @@ depend:
 
 # MCAgents is optional: when it is installed it enables first, and this plugin
 # offers it read-only AI tools about the player's own cosmetics.
+# MCMultiverse and MCRealm are optional: listed so that, when installed, they
+# enable first, the load order every MCPlugins plugin declares.
 softdepend:
   - MCAgents
+  - MCMultiverse
+  - MCRealm
 
 libraries:
   - com.google.code.gson:gson:2.13.2
