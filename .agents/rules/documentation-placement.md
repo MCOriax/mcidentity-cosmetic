@@ -1,5 +1,5 @@
 ---
-name: documentation-placement
+name: Documentation Placement
 description: Which wiki page documents which surface of this add-on, where configuration keys live, and what mirrors out to the project website.
 ---
 

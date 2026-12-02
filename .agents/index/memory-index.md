@@ -1,6 +1,6 @@
 ---
-name: memory-index
-description: Index of .agents/memory/ — task records and repository state, read every session so work continues instead of restarting.
+name: Memory Index
+description: Index of .agents/memory/, task records and repository state, read every session so work continues instead of restarting.
 ---
 
 # Memory Index

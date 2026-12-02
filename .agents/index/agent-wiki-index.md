@@ -1,6 +1,6 @@
 ---
-name: agent-wiki-index
-description: Index of .agents/wiki/ — orientation and standard operating procedures written for agents, not for people.
+name: Agent Wiki Index
+description: Index of .agents/wiki/, orientation and standard operating procedures written for agents, not for people.
 ---
 
 # Agent Wiki Index

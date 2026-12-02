@@ -1,5 +1,5 @@
 ---
-name: task-duplicate-instruction-audit
+name: Duplicate Instruction Audit Task
 description: Record of the duplicate-instruction audit against the lxagents-agents-base connector and the removals it produced.
 ---
 

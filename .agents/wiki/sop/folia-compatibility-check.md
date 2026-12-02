@@ -1,6 +1,6 @@
 ---
-name: agent-wiki-sop-folia-compatibility-check
-description: SOP for reviewing a change for Folia region-threading violations — the five questions to answer per changed file.
+name: Folia Compatibility Check
+description: SOP for reviewing a change for Folia region-threading violations, the five questions to answer per changed file.
 ---
 
 # SOP: Folia Compatibility Check

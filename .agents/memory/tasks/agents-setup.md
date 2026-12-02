@@ -1,5 +1,5 @@
 ---
-name: memory-tasks-agents-setup
+name: Agents Setup Task
 description: Record of the AGENTS-SETUP task that adopted the centralized index layout, the agent wiki tree, and the auto-activation contract.
 ---
 
