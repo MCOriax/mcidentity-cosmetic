@@ -1,5 +1,5 @@
 ---
-name: profession-wearing
+name: Profession Wearing
 description: Task record for keying skins and auras by the player UUID instead of an identity UUID, for MCIdentity 5.0.0 profession wearing; released as 0.6.0.
 ---
 

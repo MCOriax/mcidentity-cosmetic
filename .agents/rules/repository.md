@@ -1,5 +1,5 @@
 ---
-name: repository-rules
+name: Repository Rules
 description: Rules specific to the MCIdentityCosmetic add-on plugin repository.
 ---
 

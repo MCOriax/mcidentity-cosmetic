@@ -1,6 +1,6 @@
 ---
-name: root-index
-description: Router for the MCIdentityCosmetic repository — lists every local index, the shared router, and the declared overrides.
+name: Root Index
+description: Router for the MCIdentityCosmetic repository, lists every local index, the shared router, and the declared overrides.
 ---
 
 # Root Index

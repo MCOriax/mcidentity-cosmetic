@@ -1,5 +1,5 @@
 ---
-name: add-storage-backend
+name: Add a Storage Backend
 description: Steps for implementing a new storage backend for this plugin.
 ---
 

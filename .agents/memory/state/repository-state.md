@@ -1,6 +1,6 @@
 ---
-name: memory-state-repository-state
-description: Current known state of the MCIdentityCosmetic repository — what exists, how the shared set resolves, what is not built, and the next step.
+name: Repository State
+description: Current known state of the MCIdentityCosmetic repository, what exists, how the shared set resolves, what is not built, and the next step.
 ---
 
 # Repository State

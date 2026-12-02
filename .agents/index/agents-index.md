@@ -1,6 +1,6 @@
 ---
-name: agents-index
-description: Index of the MCIdentityCosmetic instruction set — this repository's own rules, skills, personas, and domain constraints.
+name: Agents Index
+description: Index of the MCIdentityCosmetic instruction set, this repository's own rules, skills, personas, and domain constraints.
 ---
 
 # Agents Index

@@ -1,6 +1,6 @@
 ---
-name: feature-implementation-steps
-description: Bottom-up procedure for implementing a feature in this repository — contract, persistence, schema, platform wiring, entry points, docs.
+name: Feature Implementation Steps
+description: Bottom-up procedure for implementing a feature in this repository, contract, persistence, schema, platform wiring, entry points, docs.
 ---
 
 # Skill: Feature Implementation Steps

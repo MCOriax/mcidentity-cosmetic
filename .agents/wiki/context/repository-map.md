@@ -1,6 +1,6 @@
 ---
-name: agent-wiki-context-repository-map
-description: Orientation before touching this repository — module layout, entry points, build and test commands, generated paths, and the known gotchas.
+name: Repository Map
+description: Orientation before touching this repository, module layout, entry points, build and test commands, generated paths, and the known gotchas.
 ---
 
 # Repository Map

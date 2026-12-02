@@ -1,5 +1,5 @@
 ---
-name: memory-task-plugin-refactor
+name: Plugin Refactor Task
 description: Record of the command-permission audit, the single-responsibility refactor, and release 0.4.0 of MCIdentityCosmetic.
 ---
 

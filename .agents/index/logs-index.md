@@ -1,6 +1,6 @@
 ---
-name: logs-index
-description: Release history of the MCIdentityCosmetic add-on, newest version first — one row per version directory under wiki/logs/.
+name: Logs Index
+description: Release history of the MCIdentityCosmetic add-on, newest version first, one row per version directory under wiki/logs/.
 ---
 
 # Logs Index

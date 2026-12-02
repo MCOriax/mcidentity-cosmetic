@@ -1,6 +1,6 @@
 ---
-name: project-wiki-index
-description: Index of wiki/ — the human-facing documentation for the MCIdentityCosmetic add-on, excluding the versioned logs.
+name: Project Wiki Index
+description: Index of wiki/, the human-facing documentation for the MCIdentityCosmetic add-on, excluding the versioned logs.
 ---
 
 # Project Wiki Index

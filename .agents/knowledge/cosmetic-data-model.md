@@ -1,5 +1,5 @@
 ---
-name: cosmetic-data-model
+name: Cosmetic Data Model
 description: The skin and aura columns, their formats, and how they are keyed by the player.
 ---
 

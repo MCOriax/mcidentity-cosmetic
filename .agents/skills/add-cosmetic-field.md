@@ -1,5 +1,5 @@
 ---
-name: add-cosmetic-field
+name: Add a Cosmetic Field
 description: Steps for adding a field to the cosmetic schema compatibly.
 ---
 

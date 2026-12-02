@@ -1,5 +1,5 @@
 ---
-name: memory-tasks-claude-md-import
+name: CLAUDE.md Import Task
 description: Record of adding .claude/CLAUDE.md as an import of the root AGENTS.md, and the duplicate audit run alongside it.
 ---
 
