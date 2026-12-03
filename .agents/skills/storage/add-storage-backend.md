@@ -15,8 +15,8 @@ description: Steps for adding a new database.type backend behind IMCIdentityCosm
 4. **Declare the driver** `compileOnly` and list it under `libraries` in `plugin.yml` so
    the server downloads it.
 5. **Test** every operation; a driver that cannot run in CI is covered over mocks.
-6. **Document** it in [`../../wiki/reference/database.md`](../../wiki/reference/database.md)
-   and [`../../wiki/environments/env.md`](../../wiki/environments/env.md).
+6. **Document** it in [`../../wiki/reference/database.md`](../../../wiki/reference/database.md)
+   and [`../../wiki/environments/env.md`](../../../wiki/environments/env.md).
 
 The contract and failure rules it must meet are in
-[`../architecture/storage-abstraction.md`](../architecture/storage-abstraction.md).
+[`../architecture/storage-abstraction.md`](../../architecture/storage-abstraction.md).

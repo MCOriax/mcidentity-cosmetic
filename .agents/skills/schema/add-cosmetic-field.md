@@ -12,13 +12,13 @@ description: Steps for adding a column to identity_equipped_cosmetics without br
 3. **Add it to `CosmeticSchema`** (the `CREATE_TABLE` statement and, if it is upserted by
    name, `COLUMNS`), then to every backend in one change: the three SQL dialects, the
    MongoDB document shape and the central server client. Rules:
-   [`../database/schema-migrations.md`](../database/schema-migrations.md).
+   [`../database/schema-migrations.md`](../../database/schema-migrations.md).
 4. **Extend the model** `api/model/Cosmetics`, remembering that a record component rename
-   breaks integrators ([`../api/provider-contract.md`](../api/provider-contract.md)).
+   breaks integrators ([`../api/provider-contract.md`](../../api/provider-contract.md)).
 5. **Test** the round trip (extend `SQLiteCosmeticRoundTripTest`), the absent-value
    fallback and a malformed value.
-6. **Document** it in [`../../wiki/reference/database.md`](../../wiki/reference/database.md)
-   and [`../knowledge/cosmetic-data-model.md`](../knowledge/cosmetic-data-model.md).
+6. **Document** it in [`../../wiki/reference/database.md`](../../../wiki/reference/database.md)
+   and [`../knowledge/cosmetic-data-model.md`](../../knowledge/cosmetic-data-model.md).
 
 Never rename or repurpose an existing column, and never add a `NOT NULL` column without a
 default.

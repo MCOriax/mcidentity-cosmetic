@@ -80,9 +80,9 @@ description: Index of MCIdentityCosmetic's local rules, architecture, knowledge,
 
 | File | Purpose |
 |---|---|
-| [`../skills/feature-implementation-steps.md`](../skills/feature-implementation-steps.md) | Bottom-up order for a feature across the modules. |
-| [`../skills/add-storage-backend.md`](../skills/add-storage-backend.md) | Add a new `database.type` backend. |
-| [`../skills/add-cosmetic-field.md`](../skills/add-cosmetic-field.md) | Add a column to the cosmetic table compatibly. |
+| [`../skills/features/feature-implementation-steps.md`](../skills/features/feature-implementation-steps.md) | Bottom-up order for a feature across the modules. |
+| [`../skills/storage/add-storage-backend.md`](../skills/storage/add-storage-backend.md) | Add a new `database.type` backend. |
+| [`../skills/schema/add-cosmetic-field.md`](../skills/schema/add-cosmetic-field.md) | Add a column to the cosmetic table compatibly. |
 
 ## Tools
 

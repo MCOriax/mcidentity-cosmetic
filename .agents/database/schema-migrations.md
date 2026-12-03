@@ -10,7 +10,7 @@ description: How the identity_equipped_cosmetics schema is created on every star
   idempotent so a restart is never destructive.
 * A new column is added to every backend in the same change: SQLite, MySQL, PostgreSQL,
   the MongoDB document shape and the central server contract. The procedure is
-  [`../skills/add-cosmetic-field.md`](../skills/add-cosmetic-field.md).
+  [`../skills/schema/add-cosmetic-field.md`](../skills/schema/add-cosmetic-field.md).
 * Never drop or rename a column an older release wrote. Add a new one and leave the old in
   place unless the owner explicitly asks for the destructive change; such a release states
   in its notes what is lost.
