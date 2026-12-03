@@ -1,38 +1,28 @@
 ---
 name: Storage Ownership
-description: The rule that this plugin owns its own tables and never touches another plugin's.
+description: MCIdentityCosmetic owns the identity_equipped_cosmetics table and touches no table owned by another plugin.
 ---
 
-# Architecture: Storage Ownership
+# Storage Ownership
 
-## Rule
-
-This plugin creates, migrates, reads, and writes **`identity_equipped_cosmetics`**. It touches no
-other table, in no other schema, owned by no other plugin.
+This plugin creates, migrates, reads and writes **`identity_equipped_cosmetics`**. It
+touches no other table, in no other schema, owned by no other plugin.
 
 ## Why
 
-The MCIdentity ecosystem is deliberately split into a core plugin plus add-ons.
-That split is only real if each plugin owns its own data:
+The MCIdentity ecosystem is a core plugin plus add-ons, and that split is only real if
+each plugin owns its own data:
 
-* A shared table would make the two plugins' release cycles depend on each other
-  — exactly what decoupling was meant to end.
-* The core plugin's schema can change without warning. Reading it would make
-  this add-on break on somebody else's upgrade.
-* An add-on that can be uninstalled cleanly must have data that can be dropped
-  cleanly.
-
-## The one thing read from the core plugin
-
-Which identity a player is currently wearing. That is a single in-memory lookup
-through the documented provider, never a database read. See
-[`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md).
+* A shared table would tie the core's and this add-on's release cycles together.
+* The core's schema can change without warning; reading it would break this add-on on
+  someone else's upgrade.
+* An add-on that can be uninstalled cleanly must have data that can be dropped cleanly.
 
 ## Enforcement
 
-* No SQL in this repository may name a table outside `identity_equipped_cosmetics`.
-* Never `JOIN` onto `identity_keys`, `identity_properties`, or any core table.
-  Store the identity UUID and treat it as an opaque key.
-* A foreign key onto a core table is forbidden for the same reason: it couples
-  the schemas and blocks independent upgrades.
-* Deleting this plugin's tables must never orphan or corrupt core data.
+* No SQL in this repository names a table other than `identity_equipped_cosmetics`.
+* Never `JOIN` onto a core table such as `identity_keys` or `identity_properties`, and
+  never declare a foreign key onto one. Store the player UUID as an opaque key.
+* Dropping this plugin's table must never orphan or corrupt core data.
+* The only thing read from the core is the worn profession, an in-memory lookup, never a
+  database read: [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md).

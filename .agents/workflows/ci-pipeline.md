@@ -1,28 +1,29 @@
 ---
-name: CI Pipeline
-description: What continuous integration must verify for every change.
+name: Verification Gates
+description: The checks a MCIdentityCosmetic change must pass locally, and what the GitHub workflows actually run.
 ---
 
-# Workflows: CI Pipeline
+# Verification Gates
 
-Every pull request must pass these gates.
+## What GitHub runs
+
+`.github/workflows/` holds only `publish.yml` and `release.yml`, both callers of the shared
+`MCEngine/actions` workflows (see
+[`../deploy/github-packages-publishing.md`](../deploy/github-packages-publishing.md)).
+No workflow builds or tests a pull request, so the gates below are run locally.
 
 ## Gates
 
-1. **Build.** `./gradlew build` succeeds on the Java 25 toolchain, including the
-   engine module's shaded jar.
-2. **Tests.** The unit suites in `common`, `bukkit`, and the platform modules
-   pass. A storage change requires a test that fails without it.
-3. **Dialect parity.** A schema or query change is covered for every backend,
-   not just the default SQLite one.
-4. **Shading validation.** The engine jar carries a single `plugin.yml` and none
-   of the compile-only dependencies.
-5. **Docs.** The affected `wiki/` pages and the index that owns any added or
-   removed file were updated, and the
-   version in `gradle.properties` was bumped.
+1. **Build.** `./gradlew build` succeeds, including the engine's shaded jar.
+2. **Tests.** The suites in `api`, `common`, `tools`, `bukkit` and the platform modules
+   pass. A storage change ships with a test that fails without it.
+3. **Backend parity.** A schema or query change is covered for every backend, not only
+   SQLite. [`../tools/schema-parity-validator.json`](../tools/schema-parity-validator.json)
+   lists the checks.
+4. **Shading.** The engine jar carries a single `plugin.yml` and none of the compile-only
+   dependencies ([`../deploy/engine-jar-export.md`](../deploy/engine-jar-export.md)).
+5. **Docs.** The affected `wiki/` page and any index for an added or removed file are
+   updated.
 
-## Notes
-
-* The SQLite backend is exercised against a real database file, so CI needs no
-  external service. MySQL, PostgreSQL, and MongoDB are covered over mocked
-  drivers.
+Only SQLite has a round-trip test (`SQLiteCosmeticRoundTripTest`, against a real database
+file); the central backend is covered by `MCIdentityCosmeticCentralServerTest`.

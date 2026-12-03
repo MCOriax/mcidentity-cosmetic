@@ -10,8 +10,7 @@ description: Index of .agents/memory/, task records and repository state, read e
 
 Read every session, and load only the rows whose scope matches the request. Any
 file added to or removed from `.agents/memory/` is reflected here in the same
-commit. Memory is written freely and needs no approval — see
-`agents://rules/memory-policy.md`.
+commit.
 
 ## State
 

@@ -1,34 +1,30 @@
 ---
-name: Hard Plugin Dependencies
-description: Policy for the MCIdentity hard dependency.
+name: Plugin Dependencies
+description: The plugins MCIdentityCosmetic depends on at runtime, the minimum MCIdentity version, and what happens when one is missing.
 ---
 
-# Dependencies: Hard Plugin Dependencies
+# Plugin Dependencies
 
-This plugin has exactly one hard dependency, declared under `depend:` in every
-`plugin.yml` so the server enforces load order.
+## Hard
 
-| Plugin | Owns | Without it |
-|---|---|---|
-| `MCIdentity` | The player's active identity | Nothing to attach a cosmetic to |
+| Plugin | Declared | Owns | Without it |
+|---|---|---|---|
+| `MCIdentity` | `depend` in every `plugin.yml` | The worn profession and the shared scheduler types | The plugin logs a severe message and disables itself. |
 
-## Rules
+* The minimum core is **5.0.0** (`MINIMUM_CORE_VERSION` in
+  `AbstractMCIdentityCosmeticPlugin`), the first release with profession wearing. At
+  enable time the plugin probes the core's `PlatformScheduler` and `ProfessionWearing`
+  classes; on an older core it logs a severe message and disables itself rather than
+  failing with a class-loading error.
+* The `central` database type uses the core's `CentralHttpClient`; without it the backend
+  refuses with a clear message.
+* MCIdentity is never bundled or shaded. Compile-time artifacts:
+  [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md).
+* Do not add a second hard dependency without an explicit decision from the owner.
 
-* MCIdentity is verified at enable time. Missing means this plugin logs a severe
-  message and disables itself — it never runs with cosmetics attached to nothing.
-* The minimum supported core version is **4.2.0**, the first release that exports
-  `PlatformScheduler`, `PlatformTask` and `BukkitPlatformScheduler` from its
-  `bukkit` module. They are `compileOnly` from the core's published
-  `mcidentity-bukkit` and never shaded. On an older core the plugin logs a severe
-  message and disables itself at enable time; it does not fail with a
-  class-loading error.
-* The `Schedulers` registry is not shared. It is owned by this plugin and bound
-  to its own `Plugin` instance, so tasks are cancelled with the plugin that
-  scheduled them. Never import the core's `Schedulers`.
-* The `central` database type needs core **4.7.0** or newer: the HTTP transport is
-  `CentralHttpClient` from the core's `common` module, resolved from the provider
-  plugin at runtime. It is a `compileOnly` dependency and is never shaded; an
-  older core makes the backend refuse with a clear message.
-* MCIdentity is never bundled or shaded. The server provides its jar.
-* Do not add a second hard dependency without an explicit decision from the
-  user; every one of them is a server that cannot start without it.
+## Soft
+
+`softdepend: [MCAgents, MCMultiverse, MCRealm]`. MCAgents, when installed, receives the
+read-only `get_my_cosmetics` AI tool through `bukkit/bridge/mcagents/MCAgentsToolRegistrar`;
+`bukkit/config/MCAgentsGlobal` resolves `global` values in the `agents` config block from
+MCAgents. MCMultiverse and MCRealm are listed only so they enable first when installed.

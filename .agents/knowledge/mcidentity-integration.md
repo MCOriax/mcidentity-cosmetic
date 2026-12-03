@@ -1,35 +1,38 @@
 ---
 name: MCIdentity Integration
-description: How this add-on reads the player's active identity from the core MCIdentity plugin.
+description: What MCIdentityCosmetic reads from the core MCIdentity plugin, how the lookup is bound, and the core version it needs.
 ---
 
-# Knowledge: MCIdentity Integration
+# MCIdentity Integration
 
-MCIdentity is a **hard dependency**. It owns professions, stats, and the worn
-profession. This add-on reads exactly one thing from it: which profession the
-player is currently wearing.
+MCIdentity is the core plugin and a hard dependency (`depend: [MCIdentity]` in every
+`plugin.yml`). It owns professions, stats and the worn profession. This add-on reads one
+thing from it at runtime: which profession the player currently wears.
 
-## The contract
+## The lookup
 
-* MCIdentity exposes `IdentityProvider#getActiveProfession(UUID)`, a RAM-only
-  lookup. That single call is the entire integration surface.
-* Never read MCIdentity's database, its config, or its item formats, and never
-  write to any of them. See
+* `api/ProfessionSource#activeProfession(UUID)` is the pure-Java contract. `common` and
+  `api` never name an MCIdentity type.
+* `bukkit/identity/MCIdentityProfessionSource` binds it to the core's
+  `IdentityProvider#getActiveProfession(UUID)`, a RAM-only lookup, resolved reflectively
+  through the MCIdentity plugin's own classloader once at enable time.
+* Empty means "show nothing". `MCIdentityCosmeticService` refuses to read or save when the
+  player wears no profession; it never falls back to another key.
+* Never read or write MCIdentity's database, config or item formats. See
   [`../architecture/storage-ownership.md`](../architecture/storage-ownership.md).
-
-## The binding
-
-* `common` depends on a pure interface, never on a MCIdentity type, so the
-  logic stays testable without the core plugin present.
-* `bukkit` binds that interface to the live plugin at enable time and resolves
-  the provider reflectively through the MCIdentity plugin's own classloader.
-  This keeps the build free of a credentialed GitHub Packages dependency and
-  keeps a core version bump from breaking this jar at compile time.
-* Resolve once at enable, cache the handle, and treat any resolution failure as
-  "no worn profession", which shows nothing.
 
 ## Keyed by the player
 
-Since MCIdentity 5.0.0 a player has one character, keyed by their own UUID, and
-wears one profession at a time. Every row this plugin stores is keyed by the
-**player** UUID, so cosmetics follow the player whichever profession they wear.
+Since MCIdentity 5.0.0 a player has one character, keyed by their own UUID, and wears one
+profession at a time. Every row this plugin stores is keyed by the player UUID
+(`ActiveProfession.playerUuid()`), so cosmetics follow the player whichever profession
+they wear. The worn profession only gates whether the player may use cosmetics now.
+
+## Compile-time artifacts
+
+`common` compiles against `io.github.mcoriax:mcidentity-common` (for `CentralHttpClient`,
+used by the central backend) and `bukkit` and the platform modules against
+`io.github.mcoriax:mcidentity-bukkit` (the scheduler types). Both are `compileOnly`,
+`transitive = false`, never shaded, at the version in `mcidentity-core-version` in
+`gradle.properties`. Version floor and enable checks:
+[`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md).

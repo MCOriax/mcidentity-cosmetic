@@ -1,29 +1,38 @@
 ---
 name: Storage Abstraction
-description: Keeping every backend behind one persistence facade.
+description: How every MCIdentityCosmetic storage backend sits behind the one IMCIdentityCosmeticDB contract and how the SQL backends share code.
 ---
 
-# Architecture: Storage Abstraction
+# Storage Abstraction
 
-## Rule
-
-All persistence goes through this plugin's single database contract. Callers —
-the GUI, the command, the listeners — never see which backend is configured.
+All persistence goes through `api/db/IMCIdentityCosmeticDB`. Callers (the GUI, the
+command, the listeners, the AI tool port) never see which backend is configured.
 
 ## Backends
 
-SQLite (the default), MySQL, PostgreSQL, MongoDB, and the MCIdentity central
-REST server. Every one of them implements the same contract, so adding a backend
-never changes a caller.
+`database.type` in `config.yml` selects one, through
+`MCIdentityCosmeticManager.createDatabase` in `common` and `bukkit/storage/CosmeticStorage`
+(creation and schema retry):
+
+| Type | Class |
+|---|---|
+| `sqlite` (default) | `common/db/SQLiteDB` |
+| `mysql` | `common/db/MySQLDB` |
+| `postgresql` | `common/db/PostgreSQLDB` |
+| `mongodb` | `common/db/MongoDB` |
+| `central` | `common/central/MCIdentityCosmeticCentralServer`, over the core's `CentralHttpClient` |
 
 ## Rules
 
-* The three SQL dialects share their query logic in one abstract base; a
-  subclass supplies only its connection and the handful of statements whose
-  syntax genuinely differs (schema DDL, insert-ignore, upserts).
-* Reads resolve to a neutral fallback on failure — an empty map, an empty
-  optional — and log. Writes complete after logging. Only schema initialization
-  fails loudly, because a server with no schema cannot work.
-* Never leak a JDBC or Mongo type out of the storage package.
-* Adding a column means updating every backend in the same change, including
-  MongoDB's document shape.
+* The three SQL backends share their query logic in `AbstractSqlCosmeticDB` (MySQL and
+  PostgreSQL through `AbstractServerSqlCosmeticDB`). A subclass supplies only its
+  connection and the statements whose syntax differs (DDL, insert-ignore, upserts).
+* Table and column names come from `CosmeticSchema`; every value is a bound parameter. See
+  [`../database/sql-injection-prevention.md`](../database/sql-injection-prevention.md).
+* Every backend runs on `DatabaseExecutor`, which also owns the failure semantics described
+  in [`../ethics/safe-degradation.md`](../ethics/safe-degradation.md).
+* Never leak a JDBC or Mongo type out of the storage package, and never widen the contract
+  for one backend's convenience.
+* A contract change lands in every backend, including the central server client, in the
+  same change. [`../tools/schema-parity-validator.json`](../tools/schema-parity-validator.json)
+  lists the parity checks.

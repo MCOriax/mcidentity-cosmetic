@@ -1,30 +1,32 @@
 ---
 name: Cosmetic Data Model
-description: The skin and aura columns, their formats, and how they are keyed by the player.
+description: The identity_equipped_cosmetics table, its skin and aura columns, and the rules for reading and writing them.
 ---
 
-# Knowledge: Cosmetic Data Model
+# Cosmetic Data Model
 
-One table, owned by this plugin and nothing else.
+One table, owned by this plugin and nothing else. Its name and statements live once in
+`common/db/CosmeticSchema`.
 
 ## `identity_equipped_cosmetics`
 
-One row per player, keyed by `player_uuid`, holding two independent columns:
-
-| Column | Format | Meaning |
+| Column | Type | Meaning |
 |---|---|---|
-| `skin` | Base64 profile-property texture | The head texture the player wears. |
-| `aura` | system code | The aura effect the player wears. |
+| `player_uuid` | `VARCHAR(36)`, primary key | The player's own UUID. |
+| `skin` | `TEXT`, nullable | Base64 profile-property head texture the player wears. |
+| `aura` | `VARCHAR(255)`, nullable | System code of the aura the player wears. |
+| `updated_at` | `TIMESTAMP`, defaults to now | Last write. |
+
+MongoDB stores the same fields in a collection of the same name.
 
 ## Rules
 
-* **Keyed by the player.** Since MCIdentity 5.0.0 a player has one character;
-  the worn profession never changes which row is read.
-* **The two columns are independent.** Saving a skin must never clear an aura,
-  and vice versa. Each write upserts exactly one column.
-* **Absent means "none", not "invalid".** A missing row or a null column is the
-  normal state for a fresh player; render the default rather than failing.
-* **The skin is a long Base64 blob.** Store it in a TEXT column, never a bounded
-  VARCHAR, and never log it in full.
-* **Do not validate the skin's contents.** It is an opaque texture string owned
-  by the client and Mojang's session service; this plugin only carries it.
+* **Keyed by the player.** The worn profession never changes which row is read; see
+  [`mcidentity-integration.md`](mcidentity-integration.md).
+* **The two columns are independent.** Saving a skin never clears an aura, and the other
+  way round. Each write upserts exactly one column, named from `CosmeticSchema.COLUMNS`.
+* **Absent means "none".** A missing row or a null column is the normal state for a fresh
+  player; render the default.
+* **The skin is a long Base64 blob.** Keep it in a `TEXT` column and never log it in full.
+* **Do not validate the skin's contents.** It is an opaque texture string; this plugin only
+  carries it.

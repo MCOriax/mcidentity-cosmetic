@@ -1,27 +1,22 @@
 ---
 name: Add a Storage Backend
-description: Steps for implementing a new storage backend for this plugin.
+description: Steps for adding a new database.type backend behind IMCIdentityCosmeticDB.
 ---
 
-# Skill: Add a Storage Backend
+# Add a Storage Backend
 
-## Steps
+1. **Implement `IMCIdentityCosmeticDB`** in `common/db/`. For SQL, extend
+   `AbstractSqlCosmeticDB` (or `AbstractServerSqlCosmeticDB` for a networked server) and
+   supply only the dialect-specific statements; run work on `DatabaseExecutor`.
+2. **Create the schema** idempotently with the same shape `CosmeticSchema` defines.
+3. **Register the type** in `MCIdentityCosmeticManager.createDatabase` so `database.type`
+   selects it, and add its section to `config.yml` with options read through
+   `bukkit/config/DatabaseOptions`.
+4. **Declare the driver** `compileOnly` and list it under `libraries` in `plugin.yml` so
+   the server downloads it.
+5. **Test** every operation; a driver that cannot run in CI is covered over mocks.
+6. **Document** it in [`../../wiki/reference/database.md`](../../wiki/reference/database.md)
+   and [`../../wiki/environments/env.md`](../../wiki/environments/env.md).
 
-1. **Implement the persistence contract** for the new engine. If it is SQL,
-   extend the shared abstract base and supply only the dialect-specific
-   statements; do not re-implement the query logic.
-2. **Add the schema DDL** idempotently, matching the shape every other backend
-   already creates.
-3. **Register the type** in the backend factory so `database.type` selects it.
-4. **Match the failure semantics**: reads fall back and log, writes complete
-   after logging, schema initialization fails loudly.
-5. **Declare the driver** `compileOnly` and add it to the `plugin.yml`
-   `libraries` list so it is downloaded rather than shaded.
-6. **Test it.** Round-trip every operation. A driver that cannot run in CI is
-   covered over mocks.
-7. **Document it** in `wiki/database.md` and `wiki/environment.md`.
-
-## Never
-
-* Widen the contract for one backend's convenience.
-* Leak a driver type out of the storage package.
+The contract and failure rules it must meet are in
+[`../architecture/storage-abstraction.md`](../architecture/storage-abstraction.md).
