@@ -1,15 +1,15 @@
 ---
 name: Secret Management
-description: Rules for handling database credentials and build tokens.
+description: Where MCIdentityCosmetic's database credentials, central server token and build credentials come from, and how they must never leak.
 ---
 
-# Security: Secret Management
+# Secret Management
 
-* Database credentials and the central server token live in `config.yml` and are
-  read at enable time. Never hardcode them and never commit a filled-in config.
-* Never log a connection string, a password, or a bearer token — not even at
-  debug level, and not inside an exception message that gets logged.
-* The only build credentials are the GitHub Packages ones, read from the
-  `GITHUB_ACTOR` and `GITHUB_TOKEN` environment variables.
-* Do not create a `.env.example`. Document environment variables in
-  `wiki/environment.md` using placeholder values such as `your_github_token`.
+* Database credentials and the `central_server.token` live in `config.yml` and are read at
+  enable time. Never hardcode them and never commit a filled-in config.
+* Never log a connection string, a password or a bearer token, not even inside a logged
+  exception message.
+* Build and publish credentials are `GITHUB_ACTOR` and `GITHUB_TOKEN`, read from the
+  environment ([`../dependencies/gradle-multi-project-rules.md`](../dependencies/gradle-multi-project-rules.md)).
+* Environment variables are documented with placeholder values on the page named in
+  [`../rules/documentation-placement.md`](../rules/documentation-placement.md).

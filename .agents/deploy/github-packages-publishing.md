@@ -1,31 +1,18 @@
 ---
 name: GitHub Packages Publishing
-description: Procedure for publishing the api, common, and bukkit jars to the GitHub Maven registry.
+description: Which MCIdentityCosmetic modules publish to GitHub Packages, under which coordinates, and how a publish is triggered.
 ---
 
-# Deploy: GitHub Packages Publishing
+# GitHub Packages Publishing
 
-Publish the `api`, `common`, and `bukkit` jars to the GitHub Maven registry so
-other plugins can compile against this add-on's contracts.
-
-## Authentication
-
-* Authenticate with `GITHUB_ACTOR` (username) and `GITHUB_TOKEN` (password) read
-  from the environment. Never hardcode credentials. See
-  [`../security/secret-management.md`](../security/secret-management.md).
-
-## Procedure
-
-1. Ensure the version follows Semantic Versioning (`Major.Minor.Patch`) and has
-   been bumped for this release.
-2. Run the Gradle publish task for the `api`, `common`, and `bukkit` modules
-   targeting the GitHub Packages Maven repository.
-3. Confirm the artifacts appear in the registry under the `io.github.mcoriax`
-   group.
-
-## Notes
-
-* Only publish the library modules — the shaded engine jar is exported
-  separately, see [`engine-jar-export.md`](engine-jar-export.md).
-* Platform APIs and database drivers are `compileOnly` and must not be bundled
-  into published jars.
+* Published modules: `api`, `common` and `bukkit`, each with its own `mavenJava`
+  publication. Artifacts are named `mcidentity-cosmetic-{module}` under group
+  `io.github.mcoriax`, at `project-version` from `gradle.properties`.
+* Repository, POM metadata and credentials come from the `io.github.mcengine.build-logic`
+  convention plugin; the target is `https://maven.pkg.github.com/MCOriax/mcidentity-cosmetic`.
+* `tools` and the platform modules are never published; they are shaded into the plugin
+  jar ([`engine-jar-export.md`](engine-jar-export.md)).
+* Locally: `./gradlew publish` with `GITHUB_ACTOR` and `GITHUB_TOKEN` (`write:packages`).
+* In CI: `.github/workflows/publish.yml` calls `MCEngine/actions` publish when a
+  `release/*` pull request merges into `master`, or on manual dispatch.
+  `.github/workflows/release.yml` then creates the GitHub release.

@@ -1,25 +1,15 @@
 ---
 name: SQL Injection Prevention
-description: Parameter binding and identifier allow-list rules for every query.
+description: How MCIdentityCosmetic keeps every query safe, with bound values and column names limited to the CosmeticSchema allow-list.
 ---
 
-# Database: SQL Injection Prevention
+# SQL Injection Prevention
 
-## Rules
-
-* **Every value is bound**, never concatenated. Use a prepared statement with
-  `?` placeholders for all user-supplied and config-supplied values.
-* **Identifiers cannot be bound**, so any column name reaching SQL must come
-  from a frozen, compile-time allow-list — never from a request, a config file,
-  or a player. If a feature seems to need a dynamic table name, the design is
-  wrong.
-* Codes supplied by players or admins are values, not identifiers. Bind them.
-* Never build a query by string formatting a name the caller passed in.
-
-## Review checklist
-
-For each changed query, answer:
-
-1. Is every value a bound parameter?
-2. Does any identifier come from outside a frozen constant?
-3. Could a crafted code change the statement's shape rather than its data?
+* **Every value is bound** with a `?` placeholder: player UUIDs, skins, aura codes and any
+  config-supplied value.
+* **Identifiers cannot be bound**, so a column name that reaches SQL comes only from the
+  frozen `CosmeticSchema.COLUMNS` set (`skin`, `aura`). The upsert builds its column into
+  the statement and is safe only because of that allow-list. Never widen it from a
+  request, a config file or a player.
+* Aura codes and skins supplied by players or admins are values, not identifiers.
+* Never build a query by formatting a name the caller passed in.

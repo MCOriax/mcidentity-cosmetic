@@ -1,29 +1,26 @@
 ---
 name: Module Isolation
-description: Constraint keeping api and common pure Java, with Minecraft types confined to platform modules.
+description: Which MCIdentityCosmetic modules must stay pure Java and where platform types are allowed.
 ---
 
-# Architecture: Module Isolation
-
-Strict architectural constraint on module boundaries.
+# Module Isolation
 
 ## Rule
 
-* The `api` and `common` modules are **pure Java**. They must NEVER import a
-  Bukkit, Paper, Spigot, or Folia type.
-* All Minecraft-specific logic — the GUI, listeners, and commands — is confined
-  to the `bukkit` module and the `platforms:*` entry points.
+* `api`, `common` and `tools` are **pure Java**. They never import a Bukkit, Paper, Spigot
+  or Folia type, and `api` never names an MCIdentity type.
+* Minecraft-specific code (GUI, listeners, commands, scheduling, the MCAgents bridge) lives
+  in `bukkit` and the `platforms:*` entry points.
 
 ## Why
 
-* Keeps the data layer and contracts unit-testable without a running server.
-* Lets the same core run unchanged across SpigotMC, PaperMC, and Folia.
-* Prevents platform quirks from leaking into persistence or the public API.
+* The data layer and contracts stay unit-testable without a running server.
+* The same core runs unchanged on SpigotMC, PaperMC and Folia.
+* Platform quirks cannot leak into persistence or the public API.
 
 ## Enforcement
 
-* If core logic seems to need a Minecraft type, invert the dependency: expose a
-  pure abstraction from `api` and implement it in `bukkit`. The active identity
-  lookup is the reference example.
-* Threading concerns belong to the `PlatformScheduler` abstraction, not to
-  `common`.
+If core logic seems to need a Minecraft or MCIdentity type, invert the dependency: expose
+a pure abstraction from `api` and implement it in `bukkit`. `ProfessionSource` (implemented
+by `bukkit/identity/MCIdentityProfessionSource`) is the reference example. Threading
+belongs to the scheduler abstraction in `bukkit`, not to `common`.

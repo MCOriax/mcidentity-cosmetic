@@ -1,32 +1,30 @@
 ---
 name: Safe Degradation
-description: Fail-soft policy for reads and writes, and fail-loud policy for schema setup.
+description: How MCIdentityCosmetic fails when storage or MCIdentity misbehaves, so players see nothing rather than an error or the wrong data.
 ---
 
-# Ethics: Safe Degradation
+# Safe Degradation
 
 ## Reads and writes fail soft
 
-A database that is briefly unreachable must not break the game:
+`common/db/DatabaseExecutor` owns these semantics for every backend:
 
-* A failed read resolves to its neutral fallback — an empty map or an empty
-  optional — and logs. The player sees an empty GUI, not an error screen.
+* A failed read resolves to its fallback and logs. The player sees an empty GUI, not an
+  error.
 * A failed write logs and completes. It never throws into a listener.
 * Never retry in a tight loop, and never block a region thread waiting.
 
 ## Schema setup fails loud
 
-Schema initialization is the exception. A server whose tables do not exist
-cannot store anything, so initialization failure is reported and retried rather
-than swallowed.
+Schema initialization is the exception: a server with no table cannot store anything. Its
+future fails, and `bukkit/storage/CosmeticStorage` reports and retries it.
 
 ## Never show the wrong data
 
-Failing to resolve the player's active identity means showing **nothing**, never
-falling back to another identity's cosmetics or to a player-keyed lookup. An empty
-GUI is correct; someone else's data is not.
+If the worn profession cannot be resolved, show nothing and save nothing. Never fall back
+to another key. An empty GUI is correct; someone else's data is not.
 
 ## Startup
 
-A missing MCIdentity disables this plugin with a severe log message. Running
-without it would mean cosmetics attached to nothing.
+A missing MCIdentity, or one older than the minimum version, disables this plugin with a
+severe log message ([`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md)).

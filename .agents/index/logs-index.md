@@ -8,10 +8,7 @@ description: Release history of the MCIdentityCosmetic add-on, newest version fi
 **Scope:** `wiki/logs/`
 **Parent:** [project-wiki-index](project-wiki-index.md)
 
-Newest first, one row per version directory. Creating a new version directory is
-itself a version claim and requires explicit user approval — see
-`agents://rules/versioning.md`. Any version directory added is reflected here in
-the same commit.
+Newest first, one row per version directory.
 
 ## Versions
 
