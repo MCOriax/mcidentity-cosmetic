@@ -1,25 +1,43 @@
 ---
-name: Feature Implementation Steps
-description: The bottom-up order for implementing an MCIdentityCosmetic feature across api, common, bukkit and the platform modules.
+name: Implement a Feature
+description: Build a feature in MCIdentityCosmetic bottom-up through api, common, bukkit and the platform modules. Use for any change that adds behaviour.
+tags:
+  - agents/skill
+  - area/features
+related:
+  - "[[module-isolation]]"
+  - "[[schema-migrations]]"
+  - "[[documentation-placement]]"
+updated: 2026-12-05
 ---
 
-# Feature Implementation Steps
+# Implement a Feature
 
-Work bottom-up so each layer is testable before the next depends on it.
+Adds behaviour layer by layer so each layer is testable before the next depends on it.
 
-1. **Contract (`api`).** Add or extend the model or interface.
-2. **Persistence (`common`).** Extend `IMCIdentityCosmeticDB` and implement it in every
-   backend in the same change.
-3. **Schema.** Check [`../database/schema-migrations.md`](../../database/schema-migrations.md)
-   before touching a column.
-4. **Platform wiring (`bukkit`).** GUI, listeners, commands (one `CosmeticSubcommand` per
-   subcommand), events, MCAgents bridge. Follow
-   [`../knowledge/folia-threading-model.md`](../../knowledge/folia-threading-model.md).
-5. **Entry points (`platforms:*`).** Only if the feature needs new registration or a new
-   `plugin.yml` entry; keep every `plugin.yml` in step.
-6. **Docs.** Update the wiki page named in
-   [`../rules/documentation-placement.md`](../../rules/documentation-placement.md) and the
-   index for any file added or removed, in the same commit.
+## When to Use
 
-Before starting, confirm the feature belongs to this add-on and not to the core plugin, and
-whether a config setting would do instead of a new column.
+- A change adds or alters behaviour in any module.
+
+## Prerequisites
+
+- Confirm the feature belongs to this add-on and not to the core plugin, and whether a config setting would do instead of a new column.
+
+## Steps
+
+1. Contract in `api`: add or extend the model or interface ([[provider-contract]]).
+2. Persistence in `common`: extend `IMCIdentityCosmeticDB` and implement it in every backend in the same change ([[storage-abstraction]]).
+3. Schema: read [[schema-migrations]] before touching a column.
+4. Platform wiring in `bukkit`: GUI, listeners, commands (one `CosmeticSubcommand` per subcommand), events and the MCAgents bridge. Follow [[folia-threading-model]].
+5. Entry points in `platforms:*`: only if the feature needs new registration or a `plugin.yml` entry. Keep every `plugin.yml` in step.
+6. Docs: update the wiki page named in [[documentation-placement]] and any `.agents/` file the change makes inaccurate ([[maintain-agent-docs]]).
+
+## Verification
+
+```bash
+./gradlew build
+```
+
+## Related
+
+- [[build-and-test|Build and Test]]
