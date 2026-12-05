@@ -1,9 +1,13 @@
 ---
-name: Agents Setup Task
+name: 2026-08-29 Agents Setup
 description: Record of the AGENTS-SETUP task that adopted the centralized index layout, the agent wiki tree, and the auto-activation contract.
+tags:
+  - agents/history
+  - area/tasks
+date: 2026-08-29
 ---
 
-# Task: Agents Setup
+# 2026-08-29 Agents Setup
 
 **Date:** 2026-08-29
 **Mode:** B — consuming repository, shared set resolved through the
@@ -43,14 +47,14 @@ indexed; and no folder forbidden to a consumer remains under `.agents/`.
 ## Duplicate-instruction audit
 
 Run first, at the user's explicit request, per
-[`../../../.agents`](../..) → `agents://rules/duplicate-instruction-audit.md`.
+`../../../.agents` → `agents://rules/duplicate-instruction-audit.md`.
 
 29 candidates under `.agents/` after the audit's exclusions, matched against the
 27-file shared manifest by frontmatter `name`, then normalized body `sha256`,
 then path.
 
 **Result: no file shadows the shared set.** The eleven that did were removed
-earlier — see [`duplicate-instruction-audit.md`](duplicate-instruction-audit.md).
+earlier — see `duplicate-instruction-audit.md`.
 
 Three findings fell outside that strict test and were approved for repair:
 

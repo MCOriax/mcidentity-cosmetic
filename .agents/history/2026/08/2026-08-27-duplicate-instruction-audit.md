@@ -1,9 +1,13 @@
 ---
-name: Duplicate Instruction Audit Task
+name: 2026-08-27 Duplicate Instruction Audit
 description: Record of the duplicate-instruction audit against the lxagents-agents-base connector and the removals it produced.
+tags:
+  - agents/history
+  - area/tasks
+date: 2026-08-27
 ---
 
-# Task: Duplicate Instruction Audit
+# 2026-08-27 Duplicate Instruction Audit
 
 **Date:** 2026-08-27
 **Branch:** `chore/duplicate-instruction`

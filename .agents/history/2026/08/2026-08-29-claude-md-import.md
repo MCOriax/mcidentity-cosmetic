@@ -1,9 +1,13 @@
 ---
-name: CLAUDE.md Import Task
+name: 2026-08-29 CLAUDE.md Import
 description: Record of adding .claude/CLAUDE.md as an import of the root AGENTS.md, and the duplicate audit run alongside it.
+tags:
+  - agents/history
+  - area/tasks
+date: 2026-08-29
 ---
 
-# Task: CLAUDE.md Import
+# 2026-08-29 CLAUDE.md Import
 
 **Date:** 2026-08-29
 **Branch:** `docs/claude-md-import`
