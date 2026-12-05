@@ -1,6 +1,15 @@
 ---
 name: Plugin Dependencies
 description: The plugins MCIdentityCosmetic depends on at runtime, the minimum MCIdentity version, and what happens when one is missing.
+tags:
+  - agents/domain
+  - area/integrations
+related:
+  - "[[mcidentity-integration]]"
+source-paths:
+  - platforms/engine/src/main/resources/plugin.yml
+  - bukkit/
+updated: 2026-12-05
 ---
 
 # Plugin Dependencies
@@ -19,7 +28,7 @@ description: The plugins MCIdentityCosmetic depends on at runtime, the minimum M
 * The `central` database type uses the core's `CentralHttpClient`; without it the backend
   refuses with a clear message.
 * MCIdentity is never bundled or shaded. Compile-time artifacts:
-  [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md).
+  [[mcidentity-integration]].
 * Do not add a second hard dependency without an explicit decision from the owner.
 
 ## Soft

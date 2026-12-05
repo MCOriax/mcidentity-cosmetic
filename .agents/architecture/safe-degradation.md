@@ -1,6 +1,16 @@
 ---
 name: Safe Degradation
 description: How MCIdentityCosmetic fails when storage or MCIdentity misbehaves, so players see nothing rather than an error or the wrong data.
+tags:
+  - agents/domain
+  - area/architecture
+related:
+  - "[[hard-dependencies]]"
+  - "[[storage-abstraction]]"
+source-paths:
+  - common/
+  - bukkit/
+updated: 2026-12-05
 ---
 
 # Safe Degradation
@@ -27,4 +37,4 @@ to another key. An empty GUI is correct; someone else's data is not.
 ## Startup
 
 A missing MCIdentity, or one older than the minimum version, disables this plugin with a
-severe log message ([`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md)).
+severe log message ([[hard-dependencies]]).

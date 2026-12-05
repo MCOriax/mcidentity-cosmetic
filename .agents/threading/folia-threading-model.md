@@ -1,6 +1,16 @@
 ---
 name: Threading and Async Work
 description: How MCIdentityCosmetic keeps database work off game threads and hops back to the owning region thread through its own Schedulers registry.
+tags:
+  - agents/domain
+  - area/threading
+related:
+  - "[[safe-degradation]]"
+source-paths:
+  - bukkit/
+  - common/
+  - platforms/
+updated: 2026-12-05
 ---
 
 # Threading and Async Work

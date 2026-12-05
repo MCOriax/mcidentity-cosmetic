@@ -1,6 +1,15 @@
 ---
 name: Cosmetic Data Model
 description: The identity_equipped_cosmetics table, its skin and aura columns, and the rules for reading and writing them.
+tags:
+  - agents/domain
+  - area/storage
+related:
+  - "[[mcidentity-integration]]"
+  - "[[schema-migrations]]"
+source-paths:
+  - common/
+updated: 2026-12-05
 ---
 
 # Cosmetic Data Model
@@ -22,7 +31,7 @@ MongoDB stores the same fields in a collection of the same name.
 ## Rules
 
 * **Keyed by the player.** The worn profession never changes which row is read; see
-  [`mcidentity-integration.md`](mcidentity-integration.md).
+  [[mcidentity-integration]].
 * **The two columns are independent.** Saving a skin never clears an aura, and the other
   way round. Each write upserts exactly one column, named from `CosmeticSchema.COLUMNS`.
 * **Absent means "none".** A missing row or a null column is the normal state for a fresh

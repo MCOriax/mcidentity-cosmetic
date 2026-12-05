@@ -1,6 +1,14 @@
 ---
 name: SQL Injection Prevention
 description: How MCIdentityCosmetic keeps every query safe, with bound values and column names limited to the CosmeticSchema allow-list.
+tags:
+  - agents/domain
+  - area/storage
+related:
+  - "[[storage-abstraction]]"
+source-paths:
+  - common/
+updated: 2026-12-05
 ---
 
 # SQL Injection Prevention

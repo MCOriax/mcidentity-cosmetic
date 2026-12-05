@@ -1,6 +1,15 @@
 ---
 name: Storage Ownership
 description: MCIdentityCosmetic owns the identity_equipped_cosmetics table and touches no table owned by another plugin.
+tags:
+  - agents/domain
+  - area/storage
+related:
+  - "[[storage-abstraction]]"
+  - "[[schema-migrations]]"
+source-paths:
+  - common/
+updated: 2026-12-05
 ---
 
 # Storage Ownership
@@ -25,4 +34,4 @@ each plugin owns its own data:
   never declare a foreign key onto one. Store the player UUID as an opaque key.
 * Dropping this plugin's table must never orphan or corrupt core data.
 * The only thing read from the core is the worn profession, an in-memory lookup, never a
-  database read: [`../knowledge/mcidentity-integration.md`](../knowledge/mcidentity-integration.md).
+  database read: [[mcidentity-integration]].

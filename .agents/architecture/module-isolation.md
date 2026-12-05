@@ -1,6 +1,17 @@
 ---
 name: Module Isolation
 description: Which MCIdentityCosmetic modules must stay pure Java and where platform types are allowed.
+tags:
+  - agents/domain
+  - area/architecture
+related:
+  - "[[provider-contract]]"
+source-paths:
+  - api/
+  - common/
+  - tools/
+  - bukkit/
+updated: 2026-12-05
 ---
 
 # Module Isolation

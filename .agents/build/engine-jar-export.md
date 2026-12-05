@@ -1,6 +1,14 @@
 ---
 name: Engine Jar Export
 description: How the universal MCIdentityCosmetic jar is built and copied to a test server, and what to check before shipping it.
+tags:
+  - agents/domain
+  - area/build
+related:
+  - "[[gradle-multi-project-rules]]"
+source-paths:
+  - platforms/engine/
+updated: 2026-12-05
 ---
 
 # Engine Jar Export
@@ -17,7 +25,7 @@ time; the shared scheduler types and the Bukkit scheduler come from the core plu
    `ENGINE_PLUGIN_JAR_PATH` points at a plugins folder, into that folder, deleting older
    jars of this project first.
 3. The target server needs MCIdentity 5.0.0 or newer
-   ([`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md)).
+   ([[hard-dependencies]]).
 
 ## Checks before shipping
 

@@ -1,6 +1,16 @@
 ---
 name: Storage Abstraction
 description: How every MCIdentityCosmetic storage backend sits behind the one IMCIdentityCosmeticDB contract and how the SQL backends share code.
+tags:
+  - agents/domain
+  - area/storage
+related:
+  - "[[storage-ownership]]"
+  - "[[safe-degradation]]"
+source-paths:
+  - api/
+  - common/
+updated: 2026-12-05
 ---
 
 # Storage Abstraction
@@ -28,11 +38,10 @@ command, the listeners, the AI tool port) never see which backend is configured.
   PostgreSQL through `AbstractServerSqlCosmeticDB`). A subclass supplies only its
   connection and the statements whose syntax differs (DDL, insert-ignore, upserts).
 * Table and column names come from `CosmeticSchema`; every value is a bound parameter. See
-  [`../database/sql-injection-prevention.md`](../database/sql-injection-prevention.md).
+  [[sql-injection-prevention]].
 * Every backend runs on `DatabaseExecutor`, which also owns the failure semantics described
-  in [`../ethics/safe-degradation.md`](../ethics/safe-degradation.md).
+  in [[safe-degradation]].
 * Never leak a JDBC or Mongo type out of the storage package, and never widen the contract
   for one backend's convenience.
 * A contract change lands in every backend, including the central server client, in the
-  same change. [`../tools/schema-parity-validator.json`](../tools/schema-parity-validator.json)
-  lists the parity checks.
+  same change. The parity checks are in [[ci-pipeline]].

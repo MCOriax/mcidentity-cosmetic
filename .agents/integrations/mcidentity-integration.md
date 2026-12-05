@@ -1,6 +1,16 @@
 ---
 name: MCIdentity Integration
 description: What MCIdentityCosmetic reads from the core MCIdentity plugin, how the lookup is bound, and the core version it needs.
+tags:
+  - agents/domain
+  - area/integrations
+related:
+  - "[[hard-dependencies]]"
+source-paths:
+  - bukkit/
+  - common/
+  - gradle.properties
+updated: 2026-12-05
 ---
 
 # MCIdentity Integration
@@ -19,7 +29,7 @@ thing from it at runtime: which profession the player currently wears.
 * Empty means "show nothing". `MCIdentityCosmeticService` refuses to read or save when the
   player wears no profession; it never falls back to another key.
 * Never read or write MCIdentity's database, config or item formats. See
-  [`../architecture/storage-ownership.md`](../architecture/storage-ownership.md).
+  [[storage-ownership]].
 
 ## Keyed by the player
 
@@ -35,4 +45,4 @@ used by the central backend) and `bukkit` and the platform modules against
 `io.github.mcoriax:mcidentity-bukkit` (the scheduler types). Both are `compileOnly`,
 `transitive = false`, never shaded, at the version in `mcidentity-core-version` in
 `gradle.properties`. Version floor and enable checks:
-[`../dependencies/hard-dependencies.md`](../dependencies/hard-dependencies.md).
+[[hard-dependencies]].
