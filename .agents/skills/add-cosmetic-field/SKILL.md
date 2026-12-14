@@ -1,14 +1,10 @@
 ---
-name: Add a Cosmetic Field
+name: add-cosmetic-field
 description: Add a column or document field for a new cosmetic to every storage backend without breaking existing rows. Use when a new cosmetic kind must be stored.
-tags:
-  - agents/skill
-  - area/storage
-related:
-  - "[[cosmetic-data-model]]"
-  - "[[schema-migrations]]"
-  - "[[provider-contract]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/storage
+  related: "cosmetic-data-model schema-migrations provider-contract"
+  updated: "2026-12-14"
 ---
 
 # Add a Cosmetic Field
@@ -45,4 +41,4 @@ Adds a stored cosmetic value to the `identity_equipped_cosmetics` table and ever
 
 ## Related
 
-- [[add-storage-backend|Add a Storage Backend]]
+- [Add a Storage Backend](../add-storage-backend/SKILL.md)
