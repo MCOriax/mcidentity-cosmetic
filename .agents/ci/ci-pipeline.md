@@ -5,7 +5,7 @@ tags:
   - agents/domain
   - area/ci
 related:
-  - "[[publish-release]]"
+  - "[Publish a Release](../skills/publish-release/SKILL.md)"
 source-paths:
   - .github/workflows/
 updated: 2026-12-05
@@ -16,7 +16,7 @@ updated: 2026-12-05
 ## What GitHub runs
 
 `.github/workflows/` holds only `publish.yml` and `release.yml`, both callers of the shared
-`MCEngine/actions` workflows ([[publish-release]]).
+`MCEngine/actions` workflows ([Publish a Release](../skills/publish-release/SKILL.md)).
 No workflow builds or tests a pull request, so the gates below are run locally.
 
 ## Gates
@@ -33,7 +33,7 @@ No workflow builds or tests a pull request, so the gates below are run locally.
    - reads fall back to a neutral value on failure while schema initialization does not ([[safe-degradation]]).
 4. **Shading.** The engine jar carries a single `plugin.yml` and none of the compile-only
    dependencies ([[engine-jar-export]]).
-5. **Docs.** The affected `wiki/` page and any `.agents/` file the change makes inaccurate are updated ([[maintain-agent-docs]]).
+5. **Docs.** The affected `wiki/` page and any `.agents/` file the change makes inaccurate are updated ([Maintain Agent Docs](../skills/maintain-agent-docs/SKILL.md)).
 
 Only SQLite has a round-trip test (`SQLiteCosmeticRoundTripTest`, against a real database
 file); the central backend is covered by `MCIdentityCosmeticCentralServerTest`.
