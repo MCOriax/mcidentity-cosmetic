@@ -1,14 +1,10 @@
 ---
-name: Implement a Feature
+name: feature-implementation-steps
 description: Build a feature in MCIdentityCosmetic bottom-up through api, common, bukkit and the platform modules. Use for any change that adds behaviour.
-tags:
-  - agents/skill
-  - area/features
-related:
-  - "[[module-isolation]]"
-  - "[[schema-migrations]]"
-  - "[[documentation-placement]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/features
+  related: "module-isolation schema-migrations documentation-placement"
+  updated: "2026-12-14"
 ---
 
 # Implement a Feature
@@ -30,7 +26,7 @@ Adds behaviour layer by layer so each layer is testable before the next depends 
 3. Schema: read [[schema-migrations]] before touching a column.
 4. Platform wiring in `bukkit`: GUI, listeners, commands (one `CosmeticSubcommand` per subcommand), events and the MCAgents bridge. Follow [[folia-threading-model]].
 5. Entry points in `platforms:*`: only if the feature needs new registration or a `plugin.yml` entry. Keep every `plugin.yml` in step.
-6. Docs: update the wiki page named in [[documentation-placement]] and any `.agents/` file the change makes inaccurate ([[maintain-agent-docs]]).
+6. Docs: update the wiki page named in [[documentation-placement]] and any `.agents/` file the change makes inaccurate ([Maintain Agent Docs](../maintain-agent-docs/SKILL.md)).
 
 ## Verification
 
@@ -40,4 +36,4 @@ Adds behaviour layer by layer so each layer is testable before the next depends 
 
 ## Related
 
-- [[build-and-test|Build and Test]]
+- [Build and Test](../build-and-test/SKILL.md)

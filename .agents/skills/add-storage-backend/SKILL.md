@@ -1,13 +1,10 @@
 ---
-name: Add a Storage Backend
+name: add-storage-backend
 description: Add a new database type behind IMCIdentityCosmeticDB and make database.type select it. Use when a new persistence backend is required.
-tags:
-  - agents/skill
-  - area/storage
-related:
-  - "[[storage-abstraction]]"
-  - "[[sql-injection-prevention]]"
-updated: 2026-12-05
+metadata:
+  tags: agents/skill area/storage
+  related: "storage-abstraction sql-injection-prevention"
+  updated: "2026-12-14"
 ---
 
 # Add a Storage Backend
@@ -39,4 +36,4 @@ Adds a backend that satisfies the persistence contract and is selectable through
 
 ## Related
 
-- [[add-cosmetic-field|Add a Cosmetic Field]]
+- [Add a Cosmetic Field](../add-cosmetic-field/SKILL.md)
