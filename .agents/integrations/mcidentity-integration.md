@@ -10,12 +10,12 @@ source-paths:
   - bukkit/
   - common/
   - gradle.properties
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # MCIdentity Integration
 
-MCIdentity is the core plugin and a hard dependency (`depend: [MCIdentity]` in every
+MCIdentity is the core plugin and a hard dependency (`depend: [MCIdentity]` in 
 `plugin.yml`). It owns professions, stats and the worn profession. This add-on reads one
 thing from it at runtime: which profession the player currently wears.
 
@@ -41,7 +41,7 @@ they wear. The worn profession only gates whether the player may use cosmetics n
 ## Compile-time artifacts
 
 `common` compiles against `io.github.mcoriax:mcidentity-common` (for `CentralHttpClient`,
-used by the central backend) and `bukkit` and the platform modules against
+used by the central backend) and `bukkit` and `platforms:engine` against
 `io.github.mcoriax:mcidentity-bukkit` (the scheduler types). Both are `compileOnly`,
 `transitive = false`, never shaded, at the version in `mcidentity-core-version` in
 `gradle.properties`. Version floor and enable checks:

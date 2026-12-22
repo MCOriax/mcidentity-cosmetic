@@ -8,7 +8,7 @@ related:
   - "[Publish a Release](../skills/publish-release/SKILL.md)"
 source-paths:
   - .github/workflows/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Verification Gates
@@ -22,7 +22,7 @@ No workflow builds or tests a pull request, so the gates below are run locally.
 ## Gates
 
 1. **Build.** `./gradlew build` succeeds, including the engine's shaded jar.
-2. **Tests.** The suites in `api`, `common`, `tools`, `bukkit` and the platform modules
+2. **Tests.** The suites in `api`, `common`, `tools`, `bukkit` and `platforms:engine`
    pass. A storage change ships with a test that fails without it.
 3. **Backend parity.** A schema or query change is covered for every backend, not only
    SQLite. Check that:

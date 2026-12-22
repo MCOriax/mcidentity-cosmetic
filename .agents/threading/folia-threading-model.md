@@ -10,7 +10,7 @@ source-paths:
   - bukkit/
   - common/
   - platforms/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Threading and Async Work
@@ -36,9 +36,9 @@ main thread, so every rule below is written for Folia and holds on Spigot and Pa
   schedules through `PlatformScheduler`.
 * `PlatformScheduler`, `PlatformTask` and `BukkitPlatformScheduler` come from the core
   plugin's `mcidentity-bukkit` artifact (`compileOnly`, provided at runtime).
-  `platforms:foliamc` supplies `FoliaPlatformScheduler`; Spigot and Paper share the core's
-  `BukkitPlatformScheduler`. `platforms:engine` (`EngineSchedulers`) detects the server at
-  enable time and installs the right one.
+  `platforms:engine` holds `FoliaPlatformScheduler`; Spigot and Paper share the core's
+  `BukkitPlatformScheduler`. `EngineSchedulers` detects the server at enable time and
+  installs the right one.
 * `bukkit/scheduler/Schedulers` is this plugin's own registry, bound to its own `Plugin`
   instance so tasks are cancelled with this plugin. Never schedule through the core
   plugin's `Schedulers`. `SharedSchedulerTest` covers this.

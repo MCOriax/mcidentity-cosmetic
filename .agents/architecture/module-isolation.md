@@ -11,7 +11,7 @@ source-paths:
   - common/
   - tools/
   - bukkit/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Module Isolation
@@ -21,7 +21,7 @@ updated: 2026-12-05
 * `api`, `common` and `tools` are **pure Java**. They never import a Bukkit, Paper, Spigot
   or Folia type, and `api` never names an MCIdentity type.
 * Minecraft-specific code (GUI, listeners, commands, scheduling, the MCAgents bridge) lives
-  in `bukkit` and the `platforms:*` entry points.
+  in `bukkit` and `platforms:engine`.
 
 ## Why
 

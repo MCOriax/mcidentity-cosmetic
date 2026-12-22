@@ -9,7 +9,7 @@ related:
 source-paths:
   - settings.gradle
   - platforms/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Repository Map
@@ -24,9 +24,7 @@ Where each class lives, the runtime entry points and the tests. Human narrative:
 | `common` | `MCIdentityCosmeticManager` (backend factory), `MCIdentityCosmeticProvider`, the backends under `db/` (`SQLiteDB`, `MySQLDB`, `PostgreSQLDB`, `MongoDB`, over `AbstractSqlCosmeticDB`, `AbstractServerSqlCosmeticDB`, `DatabaseExecutor` and `CosmeticSchema`), and `central/MCIdentityCosmeticCentralServer`. |
 | `tools` | Pure-Java MCAgents AI tool `GetMyCosmeticsTool`, with `PluginTool`, `ToolCaller`, `CosmeticToolPort` and the reflective `MCAgentsToolAdapter`. Shaded, not published. |
 | `bukkit` | `AbstractMCIdentityCosmeticPlugin` (lifecycle, dependency checks), `MCIdentityCosmeticService`, `commands/` (`MCIdentityCosmeticCommand` dispatching to one `CosmeticSubcommand` each), `gui/`, `listeners/`, `event/MCIdentityCosmeticSetEvent`, `permission/Permissions`, `storage/CosmeticStorage`, `config/` (`AgentsSettings`, `DatabaseOptions`, `MCAgentsGlobal`), `scheduler/Schedulers`, `identity/MCIdentityProfessionSource`, `bridge/mcagents/`. |
-| `platforms:spigotmc`, `platforms:papermc` | `MCIdentityCosmeticPlugin` entry point. |
-| `platforms:foliamc` | Entry point plus `scheduler/FoliaPlatformScheduler`. |
-| `platforms:engine` | `MCIdentityCosmeticEnginePlugin` and `EngineSchedulers`: the universal jar that bundles everything above. |
+| `platforms:engine` | `MCIdentityCosmeticEnginePlugin`, `EngineSchedulers`, `FoliaPlatformScheduler`, `plugin.yml` and `config.yml`: the universal jar that bundles everything above. |
 
 Build and test commands are in [Build and Test MCIdentityCosmetic](../skills/build-and-test/SKILL.md). Every build needs `GITHUB_ACTOR` and `GITHUB_TOKEN` ([[gradle-multi-project-rules]]).
 
@@ -45,5 +43,4 @@ JUnit 5, run by `./gradlew build`: `api` (`CosmeticsTest`, `ActiveProfessionTest
 (`SQLiteCosmeticRoundTripTest`, `MCIdentityCosmeticManagerTest`,
 `MCIdentityCosmeticCentralServerTest`), `tools` (`GetMyCosmeticsToolTest`,
 `MCAgentsToolAdapterTest`, `ToolPermissionTest`), `bukkit` (command, permission, config and
-`SharedSchedulerTest`), a `MCIdentityCosmeticPluginStructureTest` per platform and
-`EnginePluginLinkingTest`. Human-facing test guide: `wiki/guides/testing.md`.
+`SharedSchedulerTest`) and `EnginePluginLinkingTest`. Human-facing test guide: `wiki/guides/testing.md`.

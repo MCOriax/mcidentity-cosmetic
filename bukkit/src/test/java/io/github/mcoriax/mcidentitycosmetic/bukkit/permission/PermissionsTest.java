@@ -19,15 +19,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 /**
- * Proves the permission nodes the code checks are the ones every
+ * Proves the permission nodes the code checks are the ones
  * {@code plugin.yml} declares, and that the legacy node is still honoured.
  */
 class PermissionsTest {
-
-    /**
-     * The four platform descriptors, relative to the {@code bukkit} module.
-     */
-    private static final List<String> DESCRIPTORS = List.of("engine", "spigotmc", "papermc", "foliamc");
 
     /**
      * Every node a handler, the tab completer, or the menu checks.
@@ -36,12 +31,11 @@ class PermissionsTest {
             Permissions.USE, Permissions.INFO, Permissions.SKIN, Permissions.AURA);
 
     /**
-     * Loads one platform's {@code permissions} section.
-     * @param platform The platform module name.
+     * Loads the {@code permissions} section of the distributed jar's descriptor.
      * @return The section.
      */
-    private static ConfigurationSection permissions(String platform) {
-        File file = new File("../platforms/" + platform + "/src/main/resources/plugin.yml");
+    private static ConfigurationSection permissions() {
+        File file = new File("../platforms/engine/src/main/resources/plugin.yml");
         assertTrue(file.isFile(), "missing " + file);
         // Node names contain dots, so paths are separated by '/' instead.
         YamlConfiguration yaml = new YamlConfiguration();
@@ -52,38 +46,34 @@ class PermissionsTest {
             throw new AssertionError("unreadable " + file, e);
         }
         ConfigurationSection section = yaml.getConfigurationSection("permissions");
-        assertNotNull(section, platform + " declares no permissions");
+        assertNotNull(section, "plugin.yml declares no permissions");
         return section;
     }
 
     @Test
-    void everyCheckedNodeIsDeclaredWithItsDefaultOnEveryPlatform() {
-        for (String platform : DESCRIPTORS) {
-            ConfigurationSection section = permissions(platform);
-            for (String node : CHECKED) {
-                ConfigurationSection declared = section.getConfigurationSection(node);
-                assertNotNull(declared, platform + " does not declare " + node);
-                assertFalse(declared.getString("description", "").isBlank(), node + " has no description");
-            }
-            assertEquals("true", section.getString(Permissions.USE + "/default"), platform);
-            assertEquals("true", section.getString(Permissions.INFO + "/default"), platform);
-            assertEquals("op", section.getString(Permissions.SKIN + "/default"), platform);
-            assertEquals("op", section.getString(Permissions.AURA + "/default"), platform);
+    void everyCheckedNodeIsDeclaredWithItsDefault() {
+        ConfigurationSection section = permissions();
+        for (String node : CHECKED) {
+            ConfigurationSection declared = section.getConfigurationSection(node);
+            assertNotNull(declared, "plugin.yml does not declare " + node);
+            assertFalse(declared.getString("description", "").isBlank(), node + " has no description");
         }
+        assertEquals("true", section.getString(Permissions.USE + "/default"));
+        assertEquals("true", section.getString(Permissions.INFO + "/default"));
+        assertEquals("op", section.getString(Permissions.SKIN + "/default"));
+        assertEquals("op", section.getString(Permissions.AURA + "/default"));
     }
 
     @Test
-    void parentsListEveryChildOnEveryPlatform() {
-        for (String platform : DESCRIPTORS) {
-            ConfigurationSection section = permissions(platform);
-            Set<String> all = section.getConfigurationSection(Permissions.ALL + "/children").getKeys(false);
-            assertTrue(all.containsAll(CHECKED), platform + " wildcard misses a node");
-            assertTrue(all.contains(Permissions.ADMIN), platform + " wildcard misses admin");
-            for (String parent : List.of(Permissions.ADMIN, Permissions.LEGACY_ADMIN)) {
-                Set<String> children = section.getConfigurationSection(parent + "/children").getKeys(false);
-                assertEquals(Set.of(Permissions.SKIN, Permissions.AURA), children, platform + " " + parent);
-                assertEquals("op", section.getString(parent + "/default"), platform + " " + parent);
-            }
+    void parentsListEveryChild() {
+        ConfigurationSection section = permissions();
+        Set<String> all = section.getConfigurationSection(Permissions.ALL + "/children").getKeys(false);
+        assertTrue(all.containsAll(CHECKED), "the wildcard misses a node");
+        assertTrue(all.contains(Permissions.ADMIN), "the wildcard misses admin");
+        for (String parent : List.of(Permissions.ADMIN, Permissions.LEGACY_ADMIN)) {
+            Set<String> children = section.getConfigurationSection(parent + "/children").getKeys(false);
+            assertEquals(Set.of(Permissions.SKIN, Permissions.AURA), children, parent);
+            assertEquals("op", section.getString(parent + "/default"), parent);
         }
     }
 

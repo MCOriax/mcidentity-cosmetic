@@ -1,10 +1,10 @@
 ---
 name: feature-implementation-steps
-description: Build a feature in MCIdentityCosmetic bottom-up through api, common, bukkit and the platform modules. Use for any change that adds behaviour.
+description: Build a feature in MCIdentityCosmetic bottom-up through api, common, bukkit and the engine module. Use for any change that adds behaviour.
 metadata:
   tags: agents/skill area/features
   related: "module-isolation schema-migrations documentation-placement"
-  updated: "2026-12-14"
+  updated: "2026-12-22"
 ---
 
 # Implement a Feature
@@ -25,7 +25,7 @@ Adds behaviour layer by layer so each layer is testable before the next depends 
 2. Persistence in `common`: extend `IMCIdentityCosmeticDB` and implement it in every backend in the same change ([[storage-abstraction]]).
 3. Schema: read [[schema-migrations]] before touching a column.
 4. Platform wiring in `bukkit`: GUI, listeners, commands (one `CosmeticSubcommand` per subcommand), events and the MCAgents bridge. Follow [[folia-threading-model]].
-5. Entry points in `platforms:*`: only if the feature needs new registration or a `plugin.yml` entry. Keep every `plugin.yml` in step.
+5. Descriptor in `platforms/engine`: only if the feature needs a `plugin.yml` or `config.yml` entry.
 6. Docs: update the wiki page named in [[documentation-placement]] and any `.agents/` file the change makes inaccurate ([Maintain Agent Docs](../maintain-agent-docs/SKILL.md)).
 
 ## Verification
