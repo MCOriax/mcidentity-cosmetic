@@ -6,6 +6,7 @@ dependencies {
     compileOnly 'org.jetbrains:annotations:26.1.0'
 
     testImplementation 'org.mockito:mockito-core:5.23.0'
+    testImplementation 'org.xerial:sqlite-jdbc:3.50.3.0'
 }
 
 test {
