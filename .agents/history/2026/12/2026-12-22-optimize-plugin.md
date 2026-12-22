@@ -1,0 +1,27 @@
+---
+name: 2026-12-22 Optimize Plugin
+description: Task record for building MCIdentityCosmetic from one platform module, taking its shared code from MCLibs and MCIdentity 6.0.0, and keeping queued writes on shutdown; closes with release 0.7.0.
+tags:
+  - agents/history
+  - area/architecture
+date: 2026-12-22
+---
+
+# Optimize Plugin
+
+**Status:** in progress
+
+## Goal
+
+Less code to maintain with the same behaviour: the build comes from the convention plugin, one platform module is left, code without a caller is gone, and code that MCLibs or the MCIdentity core already carries is used from there.
+
+## Tasks
+
+| # | Title | Branch | Scope |
+|---|---|---|---|
+| 1 | Build with the convention plugin only | `build/convention-plugin` | Gradle files, one `platforms/engine` module with the only resources |
+| 2 | Use MCLibs and MCIdentity 6.0.0 for shared code | `refactor/single-responsibility` | Scheduler, AI tool, messages, storage start-up, worn profession, unused API |
+| 3 | Keep queued writes on shutdown | `fix/shutdown-writes` | `common` storage backends |
+| 4 | Release 0.7.0 | `release/0.7.0` | Version, changelog, human docs, closing this record |
+
+## Progress
