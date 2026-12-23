@@ -21,7 +21,7 @@ Adds a backend that satisfies the persistence contract and is selectable through
 
 ## Steps
 
-1. Implement `IMCIdentityCosmeticDB` in `common/db/`. For SQL, extend `AbstractSqlCosmeticDB` (or `AbstractServerSqlCosmeticDB` for a networked server), supply only the dialect-specific statements, and run work on `DatabaseExecutor`.
+1. Implement `IMCIdentityCosmeticDB` in `common/db/`. For SQL, extend `AbstractSqlCosmeticDB` (or `AbstractServerSqlCosmeticDB` for a networked server), supply only the dialect-specific statements, and run work on the core's `DatabaseWorker`.
 2. Create the schema idempotently with the same shape `CosmeticSchema` defines ([[schema-migrations]]).
 3. Register the type in `MCIdentityCosmeticManager.createDatabase` so `database.type` selects it. Add its section to `config.yml` ; the core's `DatabaseOptions` reads it by the type's name.
 4. Declare the driver `compileOnly` and list it under `libraries` in `plugin.yml` so the server downloads it.

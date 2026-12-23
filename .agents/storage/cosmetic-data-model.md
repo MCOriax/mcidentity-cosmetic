@@ -9,7 +9,7 @@ related:
   - "[[schema-migrations]]"
 source-paths:
   - common/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Cosmetic Data Model
@@ -24,9 +24,10 @@ One table, owned by this plugin and nothing else. Its name and statements live o
 | `player_uuid` | `VARCHAR(36)`, primary key | The player's own UUID. |
 | `skin` | `TEXT`, nullable | Base64 profile-property head texture the player wears. |
 | `aura` | `VARCHAR(255)`, nullable | System code of the aura the player wears. |
-| `updated_at` | `TIMESTAMP`, defaults to now | Last write. |
+| `updated_at` | `TIMESTAMP`, defaults to now | When the row was created. No write changes it and nothing reads it. |
 
-MongoDB stores the same fields in a collection of the same name.
+MongoDB stores `skin` and `aura` in a collection of the same name, with the UUID as `_id` and no
+`updated_at`.
 
 ## Rules
 

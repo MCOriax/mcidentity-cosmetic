@@ -17,7 +17,7 @@ updated: 2026-12-22
 
 ## Reads and writes fail soft
 
-`common/db/DatabaseExecutor` owns these semantics for every backend:
+The core's `DatabaseWorker` and `CentralStorageClient` own these semantics:
 
 * A failed read resolves to its fallback and logs. The player sees an empty GUI, not an
   error.
@@ -29,6 +29,12 @@ updated: 2026-12-22
 Schema initialization is the exception: a server with no table cannot store anything. Its
 future fails, and `bukkit/storage/CosmeticStorage` has the core's
 `StorageRetry` report and repeat it.
+
+## Shutdown keeps queued writes
+
+`IMCIdentityCosmeticDB#shutdown` waits for the operations already queued before it closes the
+connections: at most 10 seconds for a database, and the request timeout plus 5 seconds for
+the central server. This is the one place that may block the server thread.
 
 ## Never show the wrong data
 

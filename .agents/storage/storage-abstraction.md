@@ -40,8 +40,8 @@ command, the listeners, the AI tool port) never see which backend is configured.
   connection and the statements whose syntax differs (DDL, insert-ignore, upserts).
 * Table and column names come from `CosmeticSchema`; every value is a bound parameter. See
   [[sql-injection-prevention]].
-* Every backend runs on `DatabaseExecutor`, which also owns the failure semantics described
-  in [[safe-degradation]].
+* Every SQL and MongoDB backend runs on the core's `DatabaseWorker`, which also owns the
+  failure and shutdown semantics described in [[safe-degradation]].
 * Never leak a JDBC or Mongo type out of the storage package, and never widen the contract
   for one backend's convenience.
 * A contract change lands in every backend, including the central server client, in the

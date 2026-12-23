@@ -23,7 +23,7 @@ updated: 2026-12-22
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | pass, 49 tests | 2026-12-22 |
+| Build and tests | `./gradlew build` | pass, 51 tests | 2026-12-22 |
 
 ## Versions and Environment
 

@@ -39,7 +39,7 @@ they wear. The worn profession only gates whether the player may use cosmetics n
 
 | Module | Artifact | Used |
 |---|---|---|
-| `common` | `io.github.mcoriax:mcidentity-common` | `CentralStorageClient` |
+| `common` | `io.github.mcoriax:mcidentity-common` | `DatabaseWorker`, `CentralStorageClient` |
 | `bukkit` | `io.github.mcoriax:mcidentity-bukkit` | `MCIdentityManager`, `DatabaseOptions`, `StorageRetry` |
 
 Both are `compileOnly` and never shaded, at the version in `mcidentity-core-version` in

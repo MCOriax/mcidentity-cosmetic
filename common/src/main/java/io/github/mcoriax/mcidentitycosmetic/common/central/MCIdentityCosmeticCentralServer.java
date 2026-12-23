@@ -79,10 +79,10 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
         return http.write("PUT", cosmeticsPath(playerUuid), body);
     }
 
-    /** {@inheritDoc} */
+    /** Waits for the running requests, then closes the connections. */
     @Override
     public void shutdown() {
-        // The pooled HttpClient owns only daemon threads and needs no explicit close.
+        http.close();
     }
 
     // --- Internal helpers ---
@@ -104,5 +104,4 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     private static String asStringOrNull(JsonElement element) {
         return element == null || element.isJsonNull() ? null : element.getAsString();
     }
-
 }

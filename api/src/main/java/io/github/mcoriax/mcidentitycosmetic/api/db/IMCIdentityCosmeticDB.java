@@ -27,7 +27,8 @@ public interface IMCIdentityCosmeticDB extends CosmeticProvider {
     CompletableFuture<Void> initializeSchema();
 
     /**
-     * Releases the backend's connections and worker threads.
+     * Waits a limited time for the operations already started, then releases the
+     * backend's connections and worker threads.
      */
     void shutdown();
 }
