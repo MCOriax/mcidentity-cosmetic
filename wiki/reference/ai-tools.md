@@ -1,6 +1,6 @@
 # AI Tools (MCAgents)
 
-When the [MCAgents](https://github.com/MCPaimon/mcagents) plugin is installed,
+When [MCAgents](https://github.com/MCPaimon/mcagents) 7.0.0 or newer is installed,
 MCIdentityCosmetic offers it an AI tool, so a player can ask the in-game AI what
 they are wearing.
 
@@ -9,8 +9,7 @@ they are wearing.
 * MCAgents is a `softdepend`, never a `depend`. Without it the plugin runs exactly
   as before and logs one line saying the tools are not offered.
 * With it, MCAgents enables first and the tools are registered when this plugin
-  enables. If the installed MCAgents is incompatible, one warning is logged and
-  the plugin carries on without the tools.
+  enables. An older MCAgents counts as not installed.
 * The tools are listed under the MCAgents category `cosmetics`, which is created
   if it does not exist yet.
 
@@ -37,10 +36,9 @@ blob, so it is never sent to the AI.
 
 ## Permissions
 
-Every tool has a permission node. MCAgents 6.9.0 and later only offer a player the
-tools they are OP for or hold the node of, so nobody spends tokens on a tool they cannot
-use, and they check the node again when the tool runs. The server caller is never
-restricted. Older MCAgents versions ignore the nodes.
+Every tool has a permission node. MCAgents only offers a player the tools they are OP
+for or hold the node of, so nobody spends tokens on a tool they cannot use, and it checks
+the node again when the tool runs. The server caller is never restricted.
 
 | Tool | Node | Default |
 |---|---|---|

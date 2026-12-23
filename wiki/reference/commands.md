@@ -8,10 +8,10 @@ the `/cosmetic help` text only offer what the sender may run.
 
 | Command | Description | Permission | Default |
 |---|---|---|---|
-| `/cosmetic` | Open the Cosmetic GUI for the identity you are currently wearing. | `mcoriax.mcidentity.cosmetic.command.use` | everyone |
-| `/cosmetic info` | Show the skin and aura your active identity wears. | `mcoriax.mcidentity.cosmetic.command.info` | everyone |
-| `/cosmetic skin <texture_base64\|clear>` | Set or clear your active identity's skin. | `mcoriax.mcidentity.cosmetic.command.skin` | `op` |
-| `/cosmetic aura <code\|clear>` | Set or clear your active identity's aura. | `mcoriax.mcidentity.cosmetic.command.aura` | `op` |
+| `/cosmetic` | Open the Cosmetic GUI with your skin and aura. | `mcoriax.mcidentity.cosmetic.command.use` | everyone |
+| `/cosmetic info` | Show the skin and aura you wear. | `mcoriax.mcidentity.cosmetic.command.info` | everyone |
+| `/cosmetic skin <texture_base64\|clear>` | Set or clear your skin. | `mcoriax.mcidentity.cosmetic.command.skin` | `op` |
+| `/cosmetic aura <code\|clear>` | Set or clear your aura. | `mcoriax.mcidentity.cosmetic.command.aura` | `op` |
 
 The Cosmetic GUI is display-only: it never changes a cosmetic. Clicking the skin or
 aura slot points at the matching command only when you hold that command's node.

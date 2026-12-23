@@ -9,9 +9,9 @@ Published to the GitHub Maven registry under the `io.github.mcoriax` group:
 
 | Artifact | Contents |
 |---|---|
-| `mcidentity-cosmetic-api` | Pure Java contracts: the cosmetic model and the persistence interface. |
+| `mcidentity-cosmetic-api` | Pure Java contracts: `CosmeticProvider`, the `Cosmetics` record and the persistence interface. |
 | `mcidentity-cosmetic-common` | The provider facade and the storage backends. |
-| `mcidentity-cosmetic-bukkit` | The Bukkit layer: GUI, listeners, and commands. |
+| `mcidentity-cosmetic-bukkit` | The Bukkit layer: plugin class, `MCIdentityCosmeticSetEvent`, GUI, listeners and commands. |
 
 Declare them `compileOnly` and add `MCIdentityCosmetic` to your `plugin.yml` `depend` or
 `softdepend` list; the server provides the classes at runtime.
@@ -33,6 +33,18 @@ dependencies {
 > `mcidentity-cosmetic-api-0.0.0.jar` resolves as
 > `io.github.mcoriax:mcidentity-cosmetic-api`.
 
+## Reading and saving cosmetics
+
+`MCIdentityCosmeticProvider.instance` is set once this plugin is enabled:
+
+```java
+MCIdentityCosmeticProvider.instance.getCosmetics(playerUuid)
+        .thenAccept(cosmetics -> /* cosmetics.skin(), cosmetics.aura(), off the game thread */);
+```
+
+`saveSkin` and `saveAura` each change one field and leave the other as it is. They skip
+the worn-profession check and `MCIdentityCosmeticSetEvent`, which only `/cosmetic` uses.
+
 ## Design guarantees
 
 * **Pure Java boundary.** Nothing in `api` imports a Bukkit or Folia type.
@@ -40,7 +52,7 @@ dependencies {
   5.0.0 a player has one character.
 * **Async by default.** Anything touching storage returns a `CompletableFuture`.
   Never block on one from a game thread.
-* **Optional over null.** Absent data is `Optional.empty()` or an empty map.
+* **No null result.** A player with nothing saved gets `Cosmetics.NONE`.
 
 ## What the API does not offer
 

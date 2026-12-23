@@ -24,15 +24,14 @@ and an aura (a system code). It stays the same whichever profession you wear.
 ./gradlew :platforms:engine:shadowJar      # build the universal shaded jar
 ```
 
-Drop the resulting jar into `plugins/` alongside MCIdentity 4.0.0 or newer and
-restart. The default SQLite backend needs no configuration.
+Drop the resulting jar into `plugins/` alongside MCLibs 0.1.0 and MCIdentity
+6.0.0 or newer, start the server once, set `enable: true` in
+`plugins/MCIdentityCosmetic/config.yml` and restart. The default SQLite backend needs
+no configuration.
 
 ## Documentation
 
-Full documentation lives in
-[`.agents/index/project-wiki-index.md`](.agents/index/project-wiki-index.md).
-
-Start here:
+Full documentation lives in [`wiki/`](wiki/information/overview.md). Start here:
 
 - [Project Overview](wiki/information/overview.md) — what the add-on owns and
   what it deliberately leaves to the core plugin.
@@ -45,8 +44,7 @@ The project website is <https://mcoriax.github.io/>.
 ## Working with agents
 
 Agents start at [`AGENTS.md`](AGENTS.md), which routes to this repository's own
-instructions and to the shared instruction set served by the `lxagents-agents-base`
-MCP connector.
+instructions.
 
 ## License
 
