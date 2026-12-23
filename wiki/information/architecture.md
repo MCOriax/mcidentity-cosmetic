@@ -17,7 +17,7 @@ packages sit under `io.github.mcoriax.mcidentitycosmetic`.
 ## Storage architecture
 
 This plugin **owns its own database**. That is a deliberate contrast with the
-[MCIdentitySkills](https://github.com/MCOriax/mcidentity-skill) add-on, where the item
+[MCIdentitySkills](https://github.com/MCOriax/mcidentity-skills) add-on, where the item
 carries the skill:
 
 * A skill *is* an item you hold, so the item can carry it.
