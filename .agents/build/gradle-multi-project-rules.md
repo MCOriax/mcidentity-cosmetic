@@ -10,49 +10,43 @@ source-paths:
   - build.gradle
   - settings.gradle
   - gradle.properties
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Gradle Build Rules
 
 ## Modules
 
-`settings.gradle` includes eight: `api`, `common`, `bukkit`, `tools`,
-`platforms:spigotmc`, `platforms:papermc`, `platforms:foliamc`, `platforms:engine`.
+`settings.gradle` includes five: `api`, `common`, `tools`, `bukkit` and `platforms:engine`.
 
 ## Build logic
 
 * The root `build.gradle` applies the `io.github.mcengine.build-logic` convention plugin
-  (group and version from `gradle.properties`, Java 25 toolchain, UTF-8, GitHub Packages
-  publishing, Shadow) and pins a newer `com.gradleup.shadow` (9.6.1) than the one the
-  convention plugin brings. The foojay resolver in `settings.gradle` downloads the JDK.
+  0.3.0 from the Gradle Plugin Portal. With `pluginName` set it supplies the group and
+  version from `gradle.properties`, the Java 25 toolchain, UTF-8, the SpigotMC and PaperMC
+  repositories, `spigot-api` for `bukkit`, `folia-api` for `platforms:engine`, JUnit
+  Jupiter, publishing, Shadow, the `plugin.yml` expansion and the links from `bukkit` and
+  `platforms:engine` to the other modules.
+* A module's `build.gradle` holds only what the plugin does not supply. `api` has none.
+* A `compileOnly` dependency is on the test classpath too.
+* The foojay resolver in `settings.gradle` downloads the JDK.
 * Configuration cache, parallel execution and build cache are on in `gradle.properties`.
-  Capture values at configuration time; `exportJar` in `platforms/engine/build.gradle`
-  shows the pattern.
 
 ## Repositories and credentials
 
-The convention plugin resolves from GitHub Packages (`MCEngine/gradle-plugin`), and the
-root build adds `MCOriax/mcidentity` restricted to `mcidentity-common` and
-`mcidentity-bukkit`. Both read `GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build needs
-them. Platform APIs come from the SpigotMC and PaperMC repositories.
+`packageRepositories` in `build.gradle` names the GitHub Packages registries the build
+reads. They need `GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build does.
 
 ## Scoping
 
-* Platform APIs are always `compileOnly`; the server provides them. `bukkit` and
-  `platforms:spigotmc` use `spigot-api`, `platforms:papermc` `paper-api`,
-  `platforms:foliamc` and `platforms:engine` `folia-api`.
+* Server APIs are always `compileOnly`; the server provides them.
 * Database drivers are `compileOnly` and listed under `libraries` in `plugin.yml` so the
-  server downloads them; never shade one.
-* `api`, `common`, `bukkit` and `tools` are `compileOnly` inside each `platforms:*` module
-  and are shaded exactly once, by `platforms:engine`.
-* The MCIdentity artifacts are `compileOnly`, `transitive = false`.
+  server downloads them; never shade one. Compile against the version listed there.
+* The MCIdentity artifacts are `compileOnly`, at `mcidentity-core-version`.
+* Files a test reads from another module are declared as inputs in `bukkit/build.gradle`,
+  or Gradle skips the test after a change to them.
 
 ## Shading
 
-* Only `platforms:engine` produces a distributable artifact, `MCIdentityCosmetic`. The
-  three platform modules disable their thin jar and write a shadow jar to its path.
-* `platforms:engine` declares `dependsOn` on each platform's `shadowJar` for both its
-  `compileJava` and its `shadowJar`; Gradle does not infer this, so keep those lines.
-* The engine keeps only its own `plugin.yml` and excludes every copy from a bundled jar.
-  A new bundled dependency that ships a `plugin.yml` reintroduces the collision.
+`platforms:engine` produces the only distributable artifact, `MCIdentityCosmetic`, with
+`api`, `common`, `tools` and `bukkit` inside.

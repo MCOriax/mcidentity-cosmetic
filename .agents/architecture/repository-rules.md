@@ -8,7 +8,7 @@ related:
   - "[[repository-map]]"
 source-paths:
   - gradle.properties
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Repository Rules
@@ -29,8 +29,8 @@ Orientation is in [[repository-map]].
 
 * Package root `io.github.mcoriax.mcidentitycosmetic`, then the module name.
 * Always the committed Gradle wrapper, never a system `gradle`.
-* Every `plugin.yml` uses `${name}` and `${version}` tokens filled at build time; never
-  hardcode a value into one.
+* `plugin.yml` uses `${name}` and `${version}` tokens filled at build time; never hardcode
+  a value into it.
 * `project-version` in `gradle.properties` is the only version carrier; never change it
   without the owner's approval. `mcidentity-core-version` beside it is the core version
   compiled against.

@@ -19,11 +19,11 @@ The root `build.gradle` carried build logic copied from sibling plugins.
 
 ## Decision
 
-The root `build.gradle` applies `io.github.mcengine.build-logic` and pins a newer `com.gradleup.shadow` than the one the plugin brings.
+The root `build.gradle` applies `io.github.mcengine.build-logic` 0.3.0 from the Gradle Plugin Portal and keeps only an `mcengineBuild { }` block for local differences. No module names a Shadow version.
 
 ## Consequences
 
-- Group, version, Java toolchain, publishing and Shadow wiring come from the plugin.
+- Group, version, Java toolchain, server APIs, JUnit, module wiring, publishing and Shadow come from the plugin.
 - Builds need `GITHUB_ACTOR` and `GITHUB_TOKEN`.
 
 ## Evidence

@@ -3,7 +3,6 @@ package io.github.mcoriax.mcidentitycosmetic.engine;
 import io.github.mcoriax.mcidentity.bukkit.scheduler.BukkitPlatformScheduler;
 import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentitycosmetic.engine.MCIdentityCosmeticEnginePlugin.ServerPlatform;
-import io.github.mcoriax.mcidentitycosmetic.foliamc.scheduler.FoliaPlatformScheduler;
 import org.bukkit.plugin.Plugin;
 
 /**

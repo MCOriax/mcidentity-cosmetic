@@ -1,6 +1,6 @@
 ---
 name: Engine Jar Export
-description: How the universal MCIdentityCosmetic jar is built and copied to a test server, and what to check before shipping it.
+description: How the universal MCIdentityCosmetic jar is built, and what to check before shipping it.
 tags:
   - agents/domain
   - area/build
@@ -8,28 +8,24 @@ related:
   - "[[gradle-multi-project-rules]]"
 source-paths:
   - platforms/engine/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Engine Jar Export
 
-The `MCIdentityCosmetic` jar built by `platforms:engine` is the only artifact server
-owners install. It carries the Folia scheduler and picks the right scheduler at enable
-time; the shared scheduler types and the Bukkit scheduler come from the core plugin.
+The `MCIdentityCosmetic-{version}.jar` built by `platforms:engine` is the only artifact
+server owners install.
 
 ## Procedure
 
-1. `./gradlew build`. The engine's `shadowJar` runs as part of `build`, and `exportJar`
-   runs after it.
-2. `exportJar` copies the jar into the root `build/` directory and, when
-   `ENGINE_PLUGIN_JAR_PATH` points at a plugins folder, into that folder, deleting older
-   jars of this project first.
-3. The target server needs MCIdentity 5.0.0 or newer
-   ([[hard-dependencies]]).
+1. `./gradlew build`. The engine's `shadowJar` runs as part of `build`.
+2. Take the jar from `platforms/engine/build/libs/`. Released jars are attached to the
+   GitHub release.
 
 ## Checks before shipping
 
-* The jar contains exactly one `plugin.yml`, the engine's.
+* The jar contains exactly one `plugin.yml`.
 * No Bukkit, Paper, Folia, MCIdentity or database driver classes are inside it.
-* `depend` still names MCIdentity, and `libraries` still lists the drivers downloaded at
-  runtime.
+* `depend` names every plugin whose classes are used, and `libraries` lists the drivers
+  downloaded at runtime.
+* The target server needs what [[hard-dependencies]] lists.

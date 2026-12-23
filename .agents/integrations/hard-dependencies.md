@@ -9,7 +9,7 @@ related:
 source-paths:
   - platforms/engine/src/main/resources/plugin.yml
   - bukkit/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Plugin Dependencies
@@ -18,7 +18,7 @@ updated: 2026-12-05
 
 | Plugin | Declared | Owns | Without it |
 |---|---|---|---|
-| `MCIdentity` | `depend` in every `plugin.yml` | The worn profession and the shared scheduler types | The plugin logs a severe message and disables itself. |
+| `MCIdentity` | `depend` in `plugin.yml` | The worn profession and the shared scheduler types | The plugin logs a severe message and disables itself. |
 
 * The minimum core is **5.0.0** (`MINIMUM_CORE_VERSION` in
   `AbstractMCIdentityCosmeticPlugin`), the first release with profession wearing. At
