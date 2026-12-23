@@ -7,6 +7,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -121,5 +125,22 @@ class SQLiteCosmeticRoundTripTest {
         database.saveSkin(IDENTITY, blob).join();
 
         assertEquals(blob, database.getCosmetics(IDENTITY).join().skin());
+    }
+
+    @Test
+    @DisplayName("Shutdown waits for the writes already queued")
+    void testShutdownKeepsQueuedWrites() throws SQLException {
+        for (int i = 0; i < 200; i++) {
+            database.saveSkin(new UUID(0, i), "skin-" + i);
+        }
+
+        database.shutdown();
+
+        try (Connection connection = database.openConnection();
+             Statement statement = connection.createStatement();
+             ResultSet rows = statement.executeQuery("SELECT COUNT(*) FROM identity_equipped_cosmetics")) {
+            rows.next();
+            assertEquals(200, rows.getInt(1));
+        }
     }
 }
