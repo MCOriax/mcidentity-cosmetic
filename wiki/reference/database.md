@@ -11,7 +11,7 @@ Selected with `database.type` in `config.yml`:
 - **Central server** — the MCIdentity central REST server, sharing one
   authenticated API across a whole network.
 
-See [`environment.md`](../environments/env.md) for the settings each one takes.
+See [Environment & Configuration](../environments/env.md) for the settings each one takes.
 
 ## Schema
 
@@ -33,6 +33,15 @@ UUID as an opaque key is what lets the two plugins upgrade independently.
 
 Uninstalling this plugin means dropping only its own tables; core player data
 is untouched.
+
+## Saving and stopping
+
+Saves run in the background. When the server stops, the plugin waits for the saves
+still queued: up to ten seconds for a database, and the request timeout plus five
+seconds for the central server.
+
+A save that fails is logged in the console. The player is still told that the change
+was made.
 
 ## Drivers
 

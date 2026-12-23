@@ -3,12 +3,8 @@
 ## Build and release environment variables
 
 ```text
-# Path to a test server's plugins folder. When set, `./gradlew build` copies the
-# universal jar there and removes older jars of this project first. Optional.
-ENGINE_PLUGIN_JAR_PATH=/path/to/server/plugins
-
-# Credentials for publishing the api, common, and bukkit jars to the GitHub
-# Maven registry. Required only when running the publish task.
+# Credentials for the GitHub Maven registry. Every build reads the MCLibs and
+# MCIdentity libraries from it, and publishing writes to it.
 GITHUB_ACTOR=your_github_username
 GITHUB_TOKEN=your_github_token
 ```
@@ -80,29 +76,22 @@ agents:
 ```
 
 The nine modality keys (`text`, `image`, `video`, `speech`, `decisions`, `embeddings`,
-`rerank`, `transcription`, `audio`) ship as `global`. Each is read on its own:
-`global` resolves the same key from MCAgents (6.3.0 or later; an older MCAgents
-resolves only the text model), and any other value is an OpenRouter model id. An
-`agents.model` left over from an older `config.yml` is read as the text model.
+`rerank`, `transcription`, `audio`) and `token` ship as `global`. Each is read on its own.
 
-- **`global`** (the shipped value of both) means "whatever MCAgents is configured
-  with". The value is read at runtime from `agents.model` / `agents.token` in
-  `plugins/MCAgents/config.yml`, through the public `getAgentsModel()` and
-  `getAgentsToken()` getters MCAgents 6.2.0 added on its plugin class, so the whole
-  server shares one model and key and a change in MCAgents applies without touching
-  this file.
+- **`global`** means "whatever MCAgents is configured with", from the same key in the
+  `agents` block of `plugins/MCAgents/config.yml`. It is read at runtime, so a change in
+  MCAgents applies without touching this file. It needs MCAgents 7.0.0 or newer; without
+  it the value is blank.
 - **Any other value** is used as written: an OpenRouter model id such as
-  `openrouter/free` for `model` (lower-cased on read), or an OpenRouter API key for
-  `token`. Use this to run MCIdentityCosmetic on its own model or key while the rest of the
-  server shares MCAgents'.
-- **Fallback.** A missing or blank value counts as `global`. An MCAgents older than
-  6.2.0 is asked through its provider's `getDefaultModel()` / `getServerApiKey()`,
-  which hold the same values. Without MCAgents a `global` value resolves blank.
+  `openrouter/free` for a modality (lower-cased on read), or an OpenRouter API key for
+  `token`.
+- **A missing or blank value** counts as `global`. The old `agents.model` key is not read;
+  use `text`.
 
-Other plugins read the resolved pair from `AbstractMCIdentityCosmeticPlugin#getAgentsModel()` and
-`#getAgentsToken()`; `#getAgentsSettings()` returns the block as configured. On enable
-the plugin logs `AI agent model: global (MCAgents)` or the explicit model. The key is
-never logged.
+Other plugins read the text model and the key from
+`MCIdentityCosmeticPlugin#getAgentsModel()` and `#getAgentsToken()`;
+`#getAgentsSettings()` returns the block as configured. On enable the plugin logs
+`AI agent model: global (MCAgents)` or the explicit model. The key is never logged.
 
 ## Notes
 

@@ -9,7 +9,7 @@ date: 2026-12-22
 
 # Optimize Plugin
 
-**Status:** in progress
+**Status:** done, ships in 0.7.0
 
 ## Goal
 
@@ -50,3 +50,8 @@ Less code to maintain with the same behaviour: the build comes from the conventi
 - The SQL and MongoDB backends now run on the core's `DatabaseWorker` and the central backend closes its `CentralStorageClient`; both wait a limited time. `DatabaseExecutor` is gone.
 - Limits found and left as they are: [[known-issues]].
 - `./gradlew build` passes with 51 tests.
+
+### Task 4: release/0.7.0
+
+- `project-version` is 0.7.0, with `wiki/logs/0/7/0/CHANGELOG.md`. The human docs describe the current modules, dependencies and settings again; they still named the removed platform modules, MCIdentity 4.0.0 and mocked database tests that do not exist.
+- Nobody ran the jar on a live server. MySQL, PostgreSQL and MongoDB were not exercised.

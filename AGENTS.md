@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in mcidentity-cosmetic. Summarizes the repository and links to detailed docs, skills, current state, and history.
 tags:
   - agents/entry
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 # Agent Entry File
@@ -18,7 +18,7 @@ updated: 2026-12-05
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.3.0, which also brings Shadow (`build.gradle`)
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
-- Version 0.6.1 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.7.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 

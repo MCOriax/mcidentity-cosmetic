@@ -3,24 +3,22 @@
 ## Module layout
 
 The build is a Gradle multi project. Pure Java modules never import a platform
-type; platform code lives in `bukkit` and the `platforms:*` entry points. All
+type; platform code lives in `bukkit`. All
 packages sit under `io.github.mcoriax.mcidentitycosmetic`.
 
 | Module | Role |
 |---|---|
 | `api` | Pure Java contracts: the cosmetic model and the persistence interface. |
 | `common` | Pure Java logic and the storage backends. |
-| `bukkit` | Shared Bukkit core: the Cosmetic GUI, listeners, one handler per `/cosmetic` subcommand, the storage bootstrap, and the scheduler registry. |
-| `tools` | Pure Java MCAgents AI tools and the reflective adapter that binds them to MCAgents; see [AI Tools](../reference/ai-tools.md). |
-| `platforms:spigotmc` | SpigotMC entry point. |
-| `platforms:papermc` | PaperMC entry point. |
-| `platforms:foliamc` | Folia entry point and its region-aware scheduler. |
-| `platforms:engine` | Universal entry point; detects the server at enable time and bundles the other three. The only distributed jar. |
+| `bukkit` | The plugin on every server: the plugin class, the Cosmetic GUI, listeners, one handler per `/cosmetic` subcommand and the storage start-up. |
+| `tools` | The AI tool, in pure Java on the MCLibs agent contract; see [AI Tools](../reference/ai-tools.md). |
+| `platforms:engine` | `plugin.yml` and `config.yml`, without code. Builds the only distributed jar. |
 
 ## Storage architecture
 
 This plugin **owns its own database**. That is a deliberate contrast with the
-skill add-on, which is storage free:
+[MCIdentitySkills](https://github.com/MCOriax/mcidentity-skill) add-on, where the item
+carries the skill:
 
 * A skill *is* an item you hold, so the item can carry it.
 * A cosmetic is the skin and aura a player has equipped. Equipped state has to survive a relog and follow the player, which
@@ -53,15 +51,17 @@ the player whichever profession they wear.
    worn profession                                           the player UUID
 ```
 
-MCIdentity is a **hard dependency**, verified at enable time. From it this plugin
-reads exactly one thing: the profession the player wears. It never reads or writes a
-core table.
+MCIdentity 6.0.0 is a **hard dependency**, verified at enable time. The only player data
+this plugin reads from it is the profession the player wears. It never reads or writes a
+core table. MCIdentity also supplies the code its add-ons share: the database worker, the
+central server client, and the connection retry.
+
+[MCLibs](https://github.com/MCEngine/plugin-libs) is the other hard dependency. It supplies
+the scheduler, the chat messages and the AI contract. Neither plugin is copied into the jar.
 
 ## Threading
 
-`bukkit` targets the plain spigot-api and schedules through the
-`PlatformScheduler` abstraction, which the core plugin supplies. Spigot and Paper
-share the core's classic Bukkit scheduler; Folia uses a region-aware
-implementation from this plugin. Database work runs on the
-plugin's own executor and hops back onto the owning thread before touching a
-player.
+`bukkit` targets the plain spigot-api and schedules through the MCLibs
+`PlatformScheduler`, which works on SpigotMC, PaperMC and Folia. Database work runs on
+the backend's own threads and hops back onto the thread that owns the player before
+touching them.
