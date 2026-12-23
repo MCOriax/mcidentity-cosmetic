@@ -41,3 +41,5 @@ Less code to maintain with the same behaviour: the build comes from the conventi
 - One plugin class, `MCIdentityCosmeticPlugin` in `bukkit`, replaces the abstract base, the engine entry point and both scheduler factories. `platforms/engine` holds only resources.
 - The scheduler, chat messages, `agents` settings and the agent contract come from MCLibs; the database settings reader, connection retry, central client and worn profession from MCIdentity 6.0.0: [[0005-shared-code-from-mclibs-and-mcidentity]]. The copies are gone, with the tests that covered only them.
 - `getCosmeticService`, which had no caller in any repository, is gone.
+- Public API without a caller is gone: `ProfessionSource`, `ActiveProfession`, `Cosmetics.withSkin`, `withAura` and `MAX_AURA_LENGTH`, and the provider's `hasDatabase`, `getDatabase` and `shutdown`. `IMCIdentityCosmeticDB` now extends `CosmeticProvider` instead of repeating it.
+- `./gradlew build` passes with 49 tests. The jar holds one `plugin.yml` and only this plugin's classes.

@@ -20,12 +20,6 @@ public record Cosmetics(String skin, String aura) {
     public static final Cosmetics NONE = new Cosmetics(null, null);
 
     /**
-     * Longest accepted aura code. The skin is deliberately unbounded here: a
-     * texture blob is legitimately long, and truncating one would corrupt it.
-     */
-    public static final int MAX_AURA_LENGTH = 255;
-
-    /**
      * Normalises the stored values, dropping blanks so an empty string and an
      * absent value mean the same thing.
      */
@@ -48,27 +42,6 @@ public record Cosmetics(String skin, String aura) {
      */
     public boolean hasAura() {
         return aura != null;
-    }
-
-    /**
-     * Returns a copy wearing the given skin, leaving the aura untouched.
-     *
-     * <p>The two fields are independent: changing one must never clear the
-     * other.</p>
-     * @param newSkin The new skin, or null to clear it.
-     * @return The derived cosmetics.
-     */
-    public Cosmetics withSkin(String newSkin) {
-        return new Cosmetics(newSkin, aura);
-    }
-
-    /**
-     * Returns a copy wearing the given aura, leaving the skin untouched.
-     * @param newAura The new aura, or null to clear it.
-     * @return The derived cosmetics.
-     */
-    public Cosmetics withAura(String newAura) {
-        return new Cosmetics(skin, newAura);
     }
 
     /**

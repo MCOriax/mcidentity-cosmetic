@@ -10,6 +10,10 @@ import java.util.concurrent.CompletableFuture;
  *
  * <p>Every method takes the player's own UUID: since MCIdentity 5.0.0 a player
  * has one character and their cosmetics belong to it.</p>
+ *
+ * <p>The skin and the aura are saved through separate methods on purpose:
+ * changing one must never clear the other, and a combined write would make that
+ * mistake easy to introduce.</p>
  */
 public interface CosmeticProvider {
 
