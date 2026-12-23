@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentitycosmetic.common.db;
 
+import io.github.mcoriax.mcidentity.common.db.DatabaseWorker;
 import io.github.mcoriax.mcidentitycosmetic.api.db.IMCIdentityCosmeticDB;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 
@@ -17,7 +18,7 @@ import java.util.logging.Logger;
  * <p>All query logic shared by the SQLite, MySQL, and PostgreSQL backends lives
  * here; concrete subclasses supply their connection and override a dialect hook
  * only where their syntax genuinely differs. Every operation runs asynchronously on a dedicated
- * {@link DatabaseExecutor} and opens a short-lived connection, so no external
+ * {@link DatabaseWorker} and opens a short-lived connection, so no external
  * connection pool is required and the game thread is never blocked.</p>
  *
  * <p>Failure semantics: reads resolve to {@link Cosmetics#NONE} after logging
@@ -27,23 +28,23 @@ import java.util.logging.Logger;
 public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
 
     /**
-     * Logger for a missing JDBC driver.
+     * Logger for a missing JDBC driver and failed reads and writes.
      */
     private static final Logger LOGGER = Logger.getLogger(AbstractSqlCosmeticDB.class.getName());
 
     /**
-     * Dedicated executor running every database operation off the game thread.
+     * Dedicated worker pool running every database operation off the game thread.
      */
-    private final DatabaseExecutor executor;
+    private final DatabaseWorker worker;
 
     /**
-     * Creates the backend with its own asynchronous executor.
+     * Creates the backend with its own worker pool.
      * @param poolSize The number of worker threads. SQLite must use 1 so file
      *                 writes never contend; client-server databases may use more.
      * @param poolName The base name given to the worker threads.
      */
     protected AbstractSqlCosmeticDB(int poolSize, String poolName) {
-        this.executor = new DatabaseExecutor(poolSize, poolName, SQLException.class);
+        this.worker = new DatabaseWorker(poolSize, poolName, LOGGER, SQLException.class);
     }
 
     /**
@@ -146,10 +147,10 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
         return saveColumn(playerUuid, CosmeticSchema.AURA, aura);
     }
 
-    /** {@inheritDoc} */
+    /** Waits for the operations already queued, then closes the worker pool. */
     @Override
     public void shutdown() {
-        executor.shutdown();
+        worker.shutdown();
     }
 
     // --- Internal helpers ---
@@ -182,7 +183,7 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
      * @return A future that completes once the write finishes.
      */
     protected CompletableFuture<Void> runAsync(SqlConsumer action) {
-        return executor.run(withConnection(action));
+        return worker.write(withConnection(action));
     }
 
     /**
@@ -193,7 +194,7 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
      * @return A future that completes once the write finishes.
      */
     protected CompletableFuture<Void> runAsyncOrThrow(SqlConsumer action, String failureMessage) {
-        return executor.runOrThrow(withConnection(action), failureMessage);
+        return worker.writeOrThrow(withConnection(action), failureMessage);
     }
 
     /**
@@ -207,7 +208,7 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
      */
     @SuppressWarnings("unchecked")
     protected <T> CompletableFuture<T> supplyAsync(Object fallback, SqlFunction<T> action) {
-        return executor.read((T) fallback, () -> {
+        return worker.read((T) fallback, () -> {
             try (Connection conn = openConnection()) {
                 return action.apply(conn);
             }
@@ -215,17 +216,16 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
     }
 
     /**
-     * Adapts a connection-scoped write to an executor operation that opens and
+     * Adapts a connection-scoped write to a worker task that opens and
      * closes its own connection.
      * @param action The write.
-     * @return The operation.
+     * @return The task.
      */
-    private DatabaseExecutor.Operation<Void> withConnection(SqlConsumer action) {
+    private DatabaseWorker.Task withConnection(SqlConsumer action) {
         return () -> {
             try (Connection conn = openConnection()) {
                 action.accept(conn);
             }
-            return null;
         };
     }
 

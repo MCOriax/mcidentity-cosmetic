@@ -20,7 +20,7 @@ main thread, so every rule below is written for Folia and holds on Spigot and Pa
 
 ## Database work
 
-* Every database call runs on the backend's own executor (`common/db/DatabaseExecutor`).
+* Every database call runs on the backend's own worker pool (the core's `DatabaseWorker`).
   Never issue one from a listener, a command or a GUI click handler directly.
 * Never `join()` or `get()` a future on a game or region thread. Chain a callback.
 * A result that touches a player, an inventory or the world hops back with
@@ -40,7 +40,7 @@ main thread, so every rule below is written for Folia and holds on Spigot and Pa
 
 ## Review checklist for a change touching storage, a GUI or scheduling
 
-1. Does it issue a database call off the plugin's executor?
+1. Does it issue a database call off the backend's worker pool?
 2. Does a database callback touch a `Player`, an `Inventory` or the world without
    `runForEntity`?
 3. Does anything block on a future from a listener, command or click handler?

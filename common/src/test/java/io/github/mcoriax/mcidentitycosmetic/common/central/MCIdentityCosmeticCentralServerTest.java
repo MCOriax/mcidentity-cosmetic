@@ -13,11 +13,13 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Exercises {@link MCIdentityCosmeticCentralServer} against a stub HTTP server,
@@ -45,6 +47,11 @@ class MCIdentityCosmeticCentralServerTest {
     private final ConcurrentLinkedQueue<CapturedRequest> requests = new ConcurrentLinkedQueue<>();
 
     /**
+     * How long the stub waits before it answers.
+     */
+    private volatile long responseDelayMillis;
+
+    /**
      * Client under test, pointed at the stub server.
      */
     private MCIdentityCosmeticCentralServer client;
@@ -60,6 +67,11 @@ class MCIdentityCosmeticCentralServerTest {
             String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
             String path = exchange.getRequestURI().getPath();
             requests.add(new CapturedRequest(exchange.getRequestMethod(), path, body));
+            try {
+                Thread.sleep(responseDelayMillis);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
             String response = respond(exchange.getRequestMethod(), path);
             int status = path.equals("/health") || !response.isEmpty() ? 200 : 204;
             byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
@@ -150,5 +162,19 @@ class MCIdentityCosmeticCentralServerTest {
         JsonObject json = JsonParser.parseString(first("PUT").body()).getAsJsonObject();
         assertEquals("flame", json.get("aura").getAsString());
         assertFalse(json.has("skin"));
+    }
+
+    /**
+     * Shutdown waits for a request that is still on its way.
+     */
+    @Test
+    void shutdownWaitsForARunningWrite() {
+        responseDelayMillis = 500;
+        CompletableFuture<Void> write = client.saveSkin(UUID.randomUUID(), "alex");
+
+        client.shutdown();
+
+        assertTrue(write.isDone());
+        assertEquals("PUT", first("PUT").method());
     }
 }

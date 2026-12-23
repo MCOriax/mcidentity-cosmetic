@@ -43,3 +43,10 @@ Less code to maintain with the same behaviour: the build comes from the conventi
 - `getCosmeticService`, which had no caller in any repository, is gone.
 - Public API without a caller is gone: `ProfessionSource`, `ActiveProfession`, `Cosmetics.withSkin`, `withAura` and `MAX_AURA_LENGTH`, and the provider's `hasDatabase`, `getDatabase` and `shutdown`. `IMCIdentityCosmeticDB` now extends `CosmeticProvider` instead of repeating it.
 - `./gradlew build` passes with 49 tests. The jar holds one `plugin.yml` and only this plugin's classes.
+
+### Task 3: fix/shutdown-writes
+
+- A stopping server lost the skin and aura changes that were still queued: the backends stopped their daemon threads without waiting. Two tests, one for SQLite and one for the central server, failed on the old code.
+- The SQL and MongoDB backends now run on the core's `DatabaseWorker` and the central backend closes its `CentralStorageClient`; both wait a limited time. `DatabaseExecutor` is gone.
+- Limits found and left as they are: [[known-issues]].
+- `./gradlew build` passes with 51 tests.
