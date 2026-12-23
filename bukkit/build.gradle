@@ -1,7 +1,8 @@
 import org.gradle.api.tasks.PathSensitivity
 
 dependencies {
-    compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
+    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.1.0'
+    compileOnly "io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}"
     // spigot-api does not expose the annotations it uses.
     compileOnly 'org.jetbrains:annotations:26.1.0'
 
@@ -10,7 +11,7 @@ dependencies {
 }
 
 test {
-    // PermissionsTest and SharedSchedulerTest read these files, which are not on this module's classpath.
-    inputs.files(fileTree("${rootDir}/platforms/engine/src/main"))
-        .withPropertyName('engineSources').withPathSensitivity(PathSensitivity.RELATIVE)
+    // PermissionsTest and PluginDescriptorTest read these files, which are not on this module's classpath.
+    inputs.files(fileTree("${rootDir}/platforms/engine/src/main/resources"))
+        .withPropertyName('pluginResources').withPathSensitivity(PathSensitivity.RELATIVE)
 }

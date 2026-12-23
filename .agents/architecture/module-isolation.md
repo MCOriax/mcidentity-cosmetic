@@ -19,9 +19,10 @@ updated: 2026-12-22
 ## Rule
 
 * `api`, `common` and `tools` are **pure Java**. They never import a Bukkit, Paper, Spigot
-  or Folia type, and `api` never names an MCIdentity type.
+  or Folia type. `api` names no MCIdentity or MCLibs type either; `common` uses the pure
+  Java storage helpers of `mcidentity-common`, and `tools` the MCLibs agent contract.
 * Minecraft-specific code (GUI, listeners, commands, scheduling, the MCAgents bridge) lives
-  in `bukkit` and `platforms:engine`.
+  in `bukkit`. `platforms:engine` holds resources only.
 
 ## Why
 
@@ -31,7 +32,7 @@ updated: 2026-12-22
 
 ## Enforcement
 
-If core logic seems to need a Minecraft or MCIdentity type, invert the dependency: expose
-a pure abstraction from `api` and implement it in `bukkit`. `ProfessionSource` (implemented
-by `bukkit/identity/MCIdentityProfessionSource`) is the reference example. Threading
-belongs to the scheduler abstraction in `bukkit`, not to `common`.
+If core logic seems to need a Minecraft type, invert the dependency: declare a small pure
+interface next to the code that needs it and implement it in `bukkit`. `CosmeticToolPort`
+in `tools` (implemented by `bukkit/bridge/mcagents/BukkitCosmeticToolPort`) is the
+reference example. Hopping to a player's thread belongs to `bukkit`, not to `common`.

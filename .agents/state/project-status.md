@@ -23,12 +23,12 @@ updated: 2026-12-22
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | pass, 62 tests | 2026-12-22 |
+| Build and tests | `./gradlew build` | pass, 57 tests | 2026-12-22 |
 
 ## Versions and Environment
 
 - Project version 0.6.1: `project-version` in `gradle.properties`.
-- Core plugin compiled against, 5.0.0: `mcidentity-core-version` in `gradle.properties`.
+- Core plugin compiled against, 6.0.0: `mcidentity-core-version` in `gradle.properties`.
 - Convention plugin `io.github.mcengine.build-logic` 0.3.0: `build.gradle` ([[gradle-multi-project-rules]]).
 - Java 25 toolchain through the convention plugin.
 

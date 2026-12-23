@@ -1,8 +1,8 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.gui;
 
+import io.github.mcengine.mclibs.bukkit.message.Messages;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -10,7 +10,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.plugin.Plugin;
 
 import java.util.List;
 
@@ -28,11 +27,10 @@ public final class OpenCosmeticGui {
     /**
      * Opens the cosmetic menu.
      *
-     * @param plugin  The owning plugin, used for scheduling.
      * @param service The runtime facade.
      * @param player  The player to open the menu for.
      */
-    public static void execute(Plugin plugin, MCIdentityCosmeticService service, Player player) {
+    public static void execute(MCIdentityCosmeticService service, Player player) {
         service.withActiveCosmetics(player, "You must be wearing a profession to manage cosmetics.",
                 cosmetics -> player.openInventory(build(cosmetics)));
     }
@@ -61,7 +59,7 @@ public final class OpenCosmeticGui {
 
         gui.setItem(CosmeticGuiLayout.AURA_SLOT, cosmetics.hasAura()
                 ? item(Material.NETHER_STAR, ChatColor.GREEN + "Aura",
-                        List.of(ChatColor.GRAY + Messages.sanitize(cosmetics.aura())))
+                        List.of(ChatColor.GRAY + Messages.plain(cosmetics.aura())))
                 : item(Material.NETHER_STAR, ChatColor.GRAY + "Aura",
                         List.of(ChatColor.DARK_GRAY + "None — no aura is worn.")));
 

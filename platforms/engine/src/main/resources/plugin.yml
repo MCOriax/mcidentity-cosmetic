@@ -1,6 +1,6 @@
 name: ${name}
 version: ${version}
-main: io.github.mcoriax.mcidentitycosmetic.engine.MCIdentityCosmeticEnginePlugin
+main: io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticPlugin
 commands:
   cosmetic:
     description: Manage your skin and aura
@@ -10,10 +10,11 @@ folia-supported: true
 author: MCOriax
 description: A universal cosmetic add-on plugin for SpigotMC, PaperMC, and Folia
 
-# MCIdentity is a hard dependency: it owns the worn profession and the shared
-# scheduler. MCIdentity 5.0.0 or newer is required: it is the first release with
-# profession wearing. An older core makes it disable itself.
+# MCLibs supplies the code MCEngine family plugins share. MCIdentity owns the worn
+# profession and the storage helpers. It must be 6.0.0 or newer: on an older one
+# this plugin disables itself.
 depend:
+  - MCLibs
   - MCIdentity
 
 # MCAgents is optional: when it is installed it enables first, and this plugin
@@ -26,7 +27,6 @@ softdepend:
   - MCRealm
 
 libraries:
-  - com.google.code.gson:gson:2.13.2
   - org.postgresql:postgresql:42.7.11
   - org.mongodb:mongodb-driver-sync:5.7.0
 

@@ -20,11 +20,11 @@ MCIdentity 5.0.0 gives each player one character keyed by their UUID, wearing on
 
 ## Decision
 
-`identity_equipped_cosmetics` is keyed by `player_uuid` on every backend. The add-on reads only `IdentityProvider#getActiveProfession(UUID)` through `ProfessionSource`. No migration and no legacy support were added.
+`identity_equipped_cosmetics` is keyed by `player_uuid` on every backend. The add-on reads only the worn profession from the core. No migration and no legacy support were added.
 
 ## Consequences
 
-- The minimum core version is 5.0.0 (`MINIMUM_CORE_VERSION`).
+- The core must have profession wearing, which came with 5.0.0. The current minimum is in [[hard-dependencies]].
 - Cosmetics follow the player whichever profession they wear. With no worn profession the plugin reads and saves nothing.
 
 ## Evidence

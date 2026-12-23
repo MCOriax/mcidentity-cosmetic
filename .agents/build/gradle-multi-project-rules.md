@@ -27,7 +27,8 @@ updated: 2026-12-22
   repositories, `spigot-api` for `bukkit`, `folia-api` for `platforms:engine`, JUnit
   Jupiter, publishing, Shadow, the `plugin.yml` expansion and the links from `bukkit` and
   `platforms:engine` to the other modules.
-* A module's `build.gradle` holds only what the plugin does not supply. `api` has none.
+* A module's `build.gradle` holds only what the plugin does not supply. `api` and `platforms/engine`
+  have none.
 * A `compileOnly` dependency is on the test classpath too.
 * The foojay resolver in `settings.gradle` downloads the JDK.
 * Configuration cache, parallel execution and build cache are on in `gradle.properties`.
@@ -42,7 +43,8 @@ reads. They need `GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build does.
 * Server APIs are always `compileOnly`; the server provides them.
 * Database drivers are `compileOnly` and listed under `libraries` in `plugin.yml` so the
   server downloads them; never shade one. Compile against the version listed there.
-* The MCIdentity artifacts are `compileOnly`, at `mcidentity-core-version`.
+* The MCLibs artifacts (`plugin-libs-*` 0.1.0) and the MCIdentity artifacts
+  (`mcidentity-core-version`) are `compileOnly`; the server has both plugins.
 * Files a test reads from another module are declared as inputs in `bukkit/build.gradle`,
   or Gradle skips the test after a change to them.
 

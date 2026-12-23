@@ -26,9 +26,9 @@ updated: 2026-12-05
 |------|---------|
 | `api/` | Pure Java contracts and records. Published. |
 | `common/` | Storage backends, central server client, provider. Published. |
-| `tools/` | MCAgents AI tool, bound reflectively. Bundled, not published. |
-| `bukkit/` | Shared plugin core: lifecycle, commands, GUI, scheduling, bridges. Published. |
-| `platforms/engine/` | Universal entry point, `plugin.yml`, `config.yml` and the only distributed jar. |
+| `tools/` | AI tool on the MCLibs agent contract. Bundled, not published. |
+| `bukkit/` | The plugin on every server: entry point, commands, GUI, listeners. Published. |
+| `platforms/engine/` | `plugin.yml`, `config.yml` and the only distributed jar. No Java. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `wiki/` | Human documentation and release logs. |
 
@@ -41,7 +41,8 @@ updated: 2026-12-05
 
 ## External Integrations
 
-- MCIdentity core, hard dependency (5.0.0 or newer); only the worn profession is read: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
+- MCLibs, hard dependency (0.1.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
+- MCIdentity core, hard dependency (6.0.0 or newer): the worn profession and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MCAgents, MCMultiverse and MCRealm, soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 
 ## Documentation

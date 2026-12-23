@@ -34,3 +34,10 @@ Less code to maintain with the same behaviour: the build comes from the conventi
 - `exportJar` and `ENGINE_PLUGIN_JAR_PATH` are gone; the GitHub release ships the jar.
 - The MongoDB driver is compiled against 5.7.0, the version `plugin.yml` downloads.
 - `./gradlew build` passes. The engine jar holds the same `plugin.yml`, `config.yml` and classes as before, apart from the removed entry points. The 3 structure tests of those entry points went with them.
+
+### Task 2: refactor/single-responsibility
+
+- The connection retry got a test first, which passed on the old code.
+- One plugin class, `MCIdentityCosmeticPlugin` in `bukkit`, replaces the abstract base, the engine entry point and both scheduler factories. `platforms/engine` holds only resources.
+- The scheduler, chat messages, `agents` settings and the agent contract come from MCLibs; the database settings reader, connection retry, central client and worn profession from MCIdentity 6.0.0: [[0005-shared-code-from-mclibs-and-mcidentity]]. The copies are gone, with the tests that covered only them.
+- `getCosmeticService`, which had no caller in any repository, is gone.

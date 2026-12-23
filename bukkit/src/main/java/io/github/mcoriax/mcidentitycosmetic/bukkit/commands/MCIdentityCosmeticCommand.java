@@ -1,16 +1,17 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.plugin.Plugin;
 
 import java.util.List;
 import java.util.Locale;
+
+import static io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.MESSAGES;
 
 /**
  * Executor for {@code /cosmetic}.
@@ -27,15 +28,15 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
     private final List<CosmeticSubcommand> subcommands;
 
     /**
-     * @param plugin  The owning plugin.
-     * @param service The runtime facade.
+     * @param scheduler Answers a player on their own thread.
+     * @param service   The runtime facade.
      */
-    public MCIdentityCosmeticCommand(Plugin plugin, MCIdentityCosmeticService service) {
+    public MCIdentityCosmeticCommand(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
         this.subcommands = List.of(
-                new OpenMenuSubcommand(plugin, service),
+                new OpenMenuSubcommand(service),
                 new InfoSubcommand(service),
-                SetCosmeticSubcommand.skin(service),
-                SetCosmeticSubcommand.aura(service));
+                SetCosmeticSubcommand.skin(scheduler, service),
+                SetCosmeticSubcommand.aura(scheduler, service));
     }
 
     /**
@@ -54,7 +55,7 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
                 if (Permissions.has(sender, subcommand.permission())) {
                     subcommand.execute(sender, args);
                 } else {
-                    Messages.error(sender, "You do not have permission to do that.");
+                    MESSAGES.error(sender, "You do not have permission to do that.");
                 }
                 return true;
             }
@@ -68,7 +69,7 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
      * @param sender The recipient.
      */
     private void sendHelp(CommandSender sender) {
-        Messages.info(sender, "Cosmetics belong to the identity you are wearing.");
+        MESSAGES.info(sender, "Cosmetics belong to the identity you are wearing.");
         for (CosmeticSubcommand subcommand : subcommands) {
             if (Permissions.has(sender, subcommand.permission())) {
                 sender.sendMessage(ChatColor.GRAY + "  " + subcommand.usage()

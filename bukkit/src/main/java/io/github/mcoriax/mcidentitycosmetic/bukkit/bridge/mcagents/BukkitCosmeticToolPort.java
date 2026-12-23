@@ -1,11 +1,9 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents;
 
-import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.AbstractMCIdentityCosmeticPlugin;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticPlugin;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.tools.CosmeticToolPort;
-import org.bukkit.entity.Player;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -22,32 +20,26 @@ import java.util.concurrent.CompletableFuture;
  */
 public final class BukkitCosmeticToolPort implements CosmeticToolPort {
 
-    private final AbstractMCIdentityCosmeticPlugin plugin;
+    private final MCIdentityCosmeticPlugin plugin;
     private final MCIdentityCosmeticService service;
 
     /**
      * @param plugin  This plugin, checked for being enabled and storage-ready on each call.
      * @param service The runtime facade the commands and the GUI also use.
      */
-    public BukkitCosmeticToolPort(AbstractMCIdentityCosmeticPlugin plugin, MCIdentityCosmeticService service) {
+    public BukkitCosmeticToolPort(MCIdentityCosmeticPlugin plugin, MCIdentityCosmeticService service) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
         this.service = Objects.requireNonNull(service, "service");
     }
 
     @Override
     public boolean isOnlinePlayer(UUID playerUuid) {
-        return playerUuid != null && plugin.isEnabled() && plugin.getServer().getPlayer(playerUuid) != null;
+        return plugin.isEnabled() && plugin.getServer().getPlayer(playerUuid) != null;
     }
 
     @Override
-    public Optional<ActiveProfession> activeProfession(UUID playerUuid) {
-        if (playerUuid == null || !plugin.isEnabled()) {
-            return Optional.empty();
-        }
-        // The service only reads the player's UUID, which is safe off the
-        // owning thread; the player itself comes from MCIdentity's cache.
-        Player player = plugin.getServer().getPlayer(playerUuid);
-        return service.activeProfession(player);
+    public Optional<String> wornProfession(UUID playerUuid) {
+        return service.wornProfession(playerUuid);
     }
 
     @Override

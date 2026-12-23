@@ -1,13 +1,14 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.entity.Player;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
+
+import static io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.MESSAGES;
 
 /**
  * {@code /cosmetic skin} and {@code /cosmetic aura}: each sets or clears one
@@ -33,43 +34,52 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      */
     private final BiFunction<Player, String, CompletableFuture<Boolean>> save;
 
+    private final PlatformScheduler scheduler;
+
     /**
      * @param article    The field's name with its article, e.g. "a skin".
      * @param field      The field's name, e.g. "skin".
      * @param permission The node guarding this subcommand.
      * @param valueName  The name of the value argument in the usage line.
+     * @param scheduler  Answers the player on their own thread.
      * @param save       Saves the value on the player the player wears.
      */
     private SetCosmeticSubcommand(String article, String field, String permission, String valueName,
+                                  PlatformScheduler scheduler,
                                   BiFunction<Player, String, CompletableFuture<Boolean>> save) {
         super(field, permission, "/cosmetic " + field + " <" + valueName + "|" + CLEAR + ">",
                 "set or clear the " + field, "Only a player can change " + article + ".");
         this.field = field;
+        this.scheduler = scheduler;
         this.save = save;
     }
 
     /**
      * Builds {@code /cosmetic skin}.
+     * @param scheduler Answers the player on their own thread.
      * @param service The runtime facade.
      * @return The subcommand.
      */
-    static SetCosmeticSubcommand skin(MCIdentityCosmeticService service) {
-        return new SetCosmeticSubcommand("a skin", "skin", Permissions.SKIN, "texture_base64", service::saveSkin);
+    static SetCosmeticSubcommand skin(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
+        return new SetCosmeticSubcommand("a skin", "skin", Permissions.SKIN, "texture_base64",
+                scheduler, service::saveSkin);
     }
 
     /**
      * Builds {@code /cosmetic aura}.
+     * @param scheduler Answers the player on their own thread.
      * @param service The runtime facade.
      * @return The subcommand.
      */
-    static SetCosmeticSubcommand aura(MCIdentityCosmeticService service) {
-        return new SetCosmeticSubcommand("an aura", "aura", Permissions.AURA, "code", service::saveAura);
+    static SetCosmeticSubcommand aura(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
+        return new SetCosmeticSubcommand("an aura", "aura", Permissions.AURA, "code",
+                scheduler, service::saveAura);
     }
 
     @Override
     void execute(Player player, String[] args) {
         if (args.length < 2) {
-            Messages.error(player, "Usage: " + usage());
+            MESSAGES.error(player, "Usage: " + usage());
             return;
         }
 
@@ -84,14 +94,14 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      * @param result The pending change.
      * @param successMessage The message shown when it saved.
      */
-    private static void report(Player player, CompletableFuture<Boolean> result, String successMessage) {
-        result.thenAccept(saved -> Schedulers.runForEntity(player, () -> {
+    private void report(Player player, CompletableFuture<Boolean> result, String successMessage) {
+        result.thenAccept(saved -> scheduler.runForEntity(player, () -> {
             if (saved) {
-                Messages.success(player, successMessage);
+                MESSAGES.success(player, successMessage);
             } else {
-                Messages.error(player, "That cosmetic change was refused. "
+                MESSAGES.error(player, "That cosmetic change was refused. "
                         + "You may not be wearing a profession.");
             }
-        }, null));
+        }));
     }
 }

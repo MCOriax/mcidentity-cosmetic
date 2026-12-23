@@ -1,8 +1,8 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.storage;
 
-import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformScheduler;
-import io.github.mcoriax.mcidentity.bukkit.scheduler.PlatformTask;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.scheduler.Schedulers;
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformTask;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,7 +11,6 @@ import org.mockito.ArgumentCaptor;
 
 import java.io.File;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
@@ -48,15 +47,14 @@ class CosmeticStorageTest {
 
     @BeforeEach
     void setUp() {
-        when(scheduler.runAsyncAtFixedRate(any(), anyLong(), anyLong())).thenReturn(ticker);
-        Schedulers.set(scheduler);
+        when(scheduler.runAsyncTimer(any(), anyLong(), anyLong())).thenReturn(ticker);
         logger.setUseParentHandlers(false);
         logger.addHandler(new Handler() {
             @Override public void publish(LogRecord entry) { messages.add(entry.getMessage()); }
             @Override public void flush() { }
             @Override public void close() { }
         });
-        storage = new CosmeticStorage(logger);
+        storage = new CosmeticStorage(scheduler, logger);
     }
 
     @AfterEach
@@ -65,12 +63,15 @@ class CosmeticStorageTest {
     }
 
     private boolean start(String type, String file) {
-        return storage.start(type, Map.of("file", new File(folder, file).getAbsolutePath()));
+        YamlConfiguration config = new YamlConfiguration();
+        config.set("database.type", type);
+        config.set("database.sqlite.file", file);
+        return storage.start(config, folder);
     }
 
     private Runnable tick() {
         ArgumentCaptor<Runnable> tick = ArgumentCaptor.forClass(Runnable.class);
-        verify(scheduler).runAsyncAtFixedRate(tick.capture(), anyLong(), anyLong());
+        verify(scheduler).runAsyncTimer(tick.capture(), anyLong(), anyLong());
         return tick.getValue();
     }
 
@@ -99,7 +100,11 @@ class CosmeticStorageTest {
         verify(ticker, never()).cancel();
 
         assertTrue(new File(folder, "later").mkdir());
-        tick().run();
+        long deadline = System.currentTimeMillis() + WAIT_MILLIS;
+        while (!storage.isInitialized() && System.currentTimeMillis() < deadline) {
+            tick().run();
+            Thread.sleep(10);
+        }
 
         verify(ticker, timeout(WAIT_MILLIS)).cancel();
         assertTrue(storage.isInitialized());
@@ -107,6 +112,14 @@ class CosmeticStorageTest {
 
         tick().run();
         assertEquals(2, messages.size(), "a connected storage is left alone");
+    }
+
+    @Test
+    void anEmptyConfigUsesTheDefaultSqliteFile() {
+        assertTrue(storage.start(new YamlConfiguration(), folder));
+
+        verify(ticker, timeout(WAIT_MILLIS)).cancel();
+        assertTrue(new File(folder, "mcidentitycosmetic.db").isFile());
     }
 
     @Test

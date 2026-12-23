@@ -10,7 +10,7 @@ related:
 source-paths:
   - common/
   - bukkit/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Safe Degradation
@@ -27,7 +27,8 @@ updated: 2026-12-05
 ## Schema setup fails loud
 
 Schema initialization is the exception: a server with no table cannot store anything. Its
-future fails, and `bukkit/storage/CosmeticStorage` reports and retries it.
+future fails, and `bukkit/storage/CosmeticStorage` has the core's
+`StorageRetry` report and repeat it.
 
 ## Never show the wrong data
 
@@ -36,5 +37,6 @@ to another key. An empty GUI is correct; someone else's data is not.
 
 ## Startup
 
-A missing MCIdentity, or one older than the minimum version, disables this plugin with a
-severe log message ([[hard-dependencies]]).
+The server does not load this plugin without MCLibs or MCIdentity. An MCIdentity older than
+the minimum version, an unknown `database.type` or a central server URL that is not http or
+https disables it with one severe log message ([[hard-dependencies]]).

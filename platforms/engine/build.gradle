@@ -1,3 +1,0 @@
-dependencies {
-    compileOnly("io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}") { transitive = false }
-}

@@ -1,8 +1,9 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
-import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+
+import static io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.MESSAGES;
 
 /**
  * A {@link CosmeticSubcommand} only a player can run, since every cosmetic
@@ -69,7 +70,7 @@ abstract class PlayerSubcommand implements CosmeticSubcommand {
         if (sender instanceof Player player) {
             execute(player, args);
         } else {
-            Messages.error(sender, playerOnlyMessage);
+            MESSAGES.error(sender, playerOnlyMessage);
         }
     }
 }

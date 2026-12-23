@@ -2,7 +2,7 @@ package io.github.mcoriax.mcidentitycosmetic.common.central;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import io.github.mcoriax.mcidentity.common.central.CentralHttpClient;
+import io.github.mcoriax.mcidentity.common.central.CentralStorageClient;
 import io.github.mcoriax.mcidentitycosmetic.api.db.IMCIdentityCosmeticDB;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 
@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
  *
  * <p>Instead of opening a database connection, every operation is a JSON call to
  * the MCIdentity central REST server, which owns cosmetic data for the whole
- * network. A single pooled {@link CentralHttpClient} with keep-alive connections is
+ * network. A single pooled {@link CentralStorageClient} with keep-alive connections is
  * reused for all requests, and every call stays fully asynchronous, so the game
  * thread is never blocked.</p>
  *
@@ -36,7 +36,7 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     /**
      * Transport shared with the core plugin and the other add-ons.
      */
-    private final CentralHttpClient http;
+    private final CentralStorageClient http;
 
     /**
      * Creates a client for the given central server.
@@ -45,7 +45,7 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
      * @param timeoutSeconds The connect and request timeout in seconds.
      */
     public MCIdentityCosmeticCentralServer(String baseUrl, String token, int timeoutSeconds) {
-        this.http = new CentralHttpClient(baseUrl, token, timeoutSeconds);
+        this.http = new CentralStorageClient(baseUrl, token, timeoutSeconds);
     }
 
     /** {@inheritDoc} */
