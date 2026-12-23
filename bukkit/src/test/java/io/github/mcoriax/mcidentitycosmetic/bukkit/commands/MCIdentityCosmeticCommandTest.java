@@ -1,10 +1,10 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
+import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import org.bukkit.command.Command;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +28,7 @@ class MCIdentityCosmeticCommandTest {
     @BeforeEach
     void setUp() {
         service = mock(MCIdentityCosmeticService.class);
-        executor = new MCIdentityCosmeticCommand(mock(Plugin.class), service);
+        executor = new MCIdentityCosmeticCommand(mock(PlatformScheduler.class), service);
         // A mocked player holds no node at all.
         player = mock(Player.class);
     }

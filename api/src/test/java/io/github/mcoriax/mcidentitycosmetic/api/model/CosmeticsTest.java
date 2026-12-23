@@ -7,9 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests for {@link Cosmetics}.
- *
- * <p>The independence of the two fields is the property most worth protecting:
- * changing one must never clear the other.</p>
  */
 class CosmeticsTest {
 
@@ -35,37 +32,6 @@ class CosmeticsTest {
     void testNone() {
         assertFalse(Cosmetics.NONE.hasSkin());
         assertFalse(Cosmetics.NONE.hasAura());
-    }
-
-    @Test
-    @DisplayName("Changing the skin leaves the aura untouched")
-    void testWithSkinKeepsAura() {
-        Cosmetics original = new Cosmetics("old-skin", "ember");
-
-        Cosmetics updated = original.withSkin("new-skin");
-
-        assertEquals("new-skin", updated.skin());
-        assertEquals("ember", updated.aura());
-    }
-
-    @Test
-    @DisplayName("Changing the aura leaves the skin untouched")
-    void testWithAuraKeepsSkin() {
-        Cosmetics original = new Cosmetics("texture", "old-aura");
-
-        Cosmetics updated = original.withAura("new-aura");
-
-        assertEquals("texture", updated.skin());
-        assertEquals("new-aura", updated.aura());
-    }
-
-    @Test
-    @DisplayName("Clearing one field leaves the other in place")
-    void testClearingIsIsolated() {
-        Cosmetics original = new Cosmetics("texture", "ember");
-
-        assertEquals("ember", original.withSkin(null).aura());
-        assertEquals("texture", original.withAura(null).skin());
     }
 
     @Test

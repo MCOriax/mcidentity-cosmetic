@@ -1,4 +1,4 @@
-package io.github.mcoriax.mcidentitycosmetic.engine;
+package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,32 +9,39 @@ import java.io.InputStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests that the universal entry point can be loaded on a core plugin that lacks
- * the shared scheduler types.
+ * Tests that the plugin class recognises an MCIdentity that is too old, and loads
+ * on one.
  *
  * <p>The enable-time check can only refuse an old core with a clear message if the
- * plugin class gets as far as {@code onEnable}. A class that names the core's
- * scheduler interface in a way the JVM has to resolve while verifying it fails
- * earlier, with a bare class-loading error. This test loads the entry point in
- * a loader that hides every core class and asserts it links.</p>
+ * plugin class gets as far as {@code onEnable}. A class that names a core type in
+ * a way the JVM has to resolve while verifying it fails earlier, with a bare
+ * class-loading error. This test loads the plugin class in a loader that hides
+ * every core class and asserts it links.</p>
  */
-class EnginePluginLinkingTest {
+class PluginLinkingTest {
 
     private static final String CORE_PREFIX = "io.github.mcoriax.mcidentity.";
     private static final String ADDON_PREFIX = "io.github.mcoriax.mcidentitycosmetic.";
 
     @Test
-    @DisplayName("The entry point links when the core has no shared scheduler")
-    void testEntryPointLinksWithoutTheCoreScheduler() {
+    @DisplayName("The plugin class links without the core, and the core is reported as too old")
+    void testPluginLinksWithoutTheCore() {
         ClassLoader loader = new CoreHidingLoader(getClass().getClassLoader());
 
         assertThrows(ClassNotFoundException.class, () -> Class.forName(
-                CORE_PREFIX + "bukkit.scheduler.PlatformScheduler", false, loader),
+                CORE_PREFIX + "bukkit.storage.StorageRetry", false, loader),
                 "the loader must really hide the core");
 
         Class<?> plugin = assertDoesNotThrow(() -> Class.forName(
-                ADDON_PREFIX + "engine.MCIdentityCosmeticEnginePlugin", true, loader));
+                ADDON_PREFIX + "bukkit.MCIdentityCosmeticPlugin", true, loader));
         assertSame(loader, plugin.getClassLoader());
+        assertFalse(MCIdentityCosmeticPlugin.supportedCore(loader));
+    }
+
+    @Test
+    @DisplayName("The core this add-on is built for is accepted")
+    void testCurrentCoreIsSupported() {
+        assertTrue(MCIdentityCosmeticPlugin.supportedCore(getClass().getClassLoader()));
     }
 
     /**

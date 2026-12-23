@@ -1,6 +1,6 @@
 ---
 name: Threading and Async Work
-description: How MCIdentityCosmetic keeps database work off game threads and hops back to the owning region thread through its own Schedulers registry.
+description: How MCIdentityCosmetic keeps database work off game threads and hops back to the owning region thread through the MCLibs scheduler.
 tags:
   - agents/domain
   - area/threading
@@ -24,29 +24,24 @@ main thread, so every rule below is written for Folia and holds on Spigot and Pa
   Never issue one from a listener, a command or a GUI click handler directly.
 * Never `join()` or `get()` a future on a game or region thread. Chain a callback.
 * A result that touches a player, an inventory or the world hops back with
-  `Schedulers.runForEntity(player, ...)` first.
+  `PlatformScheduler#runForEntity(player, ...)` first.
   `MCIdentityCosmeticService.withActiveCosmetics` is the reference pattern.
-* Repeating background work uses `Schedulers.runAsyncAtFixedRate`.
 * Never hold a lock across a database call, and never query inside a per-tick task or a
   movement handler.
 
 ## The scheduler abstraction
 
 * `bukkit` compiles against plain `spigot-api` and cannot reference Folia types, so it
-  schedules through `PlatformScheduler`.
-* `PlatformScheduler`, `PlatformTask` and `BukkitPlatformScheduler` come from the core
-  plugin's `mcidentity-bukkit` artifact (`compileOnly`, provided at runtime).
-  `platforms:engine` holds `FoliaPlatformScheduler`; Spigot and Paper share the core's
-  `BukkitPlatformScheduler`. `EngineSchedulers` detects the server at enable time and
-  installs the right one.
-* `bukkit/scheduler/Schedulers` is this plugin's own registry, bound to its own `Plugin`
-  instance so tasks are cancelled with this plugin. Never schedule through the core
-  plugin's `Schedulers`. `SharedSchedulerTest` covers this.
+  schedules through the MCLibs `PlatformScheduler`.
+* `MCIdentityCosmeticPlugin` creates one with `PlatformSchedulers.create(this)`, which picks
+  the Folia or the Bukkit one, and hands it to every class that schedules. Its tasks belong
+  to this plugin and are cancelled with it.
+* A task for a player who has left does not run, on every server type.
 
 ## Review checklist for a change touching storage, a GUI or scheduling
 
 1. Does it issue a database call off the plugin's executor?
 2. Does a database callback touch a `Player`, an `Inventory` or the world without
-   `Schedulers.runForEntity`?
+   `runForEntity`?
 3. Does anything block on a future from a listener, command or click handler?
-4. Does anything call `Bukkit.getScheduler()` directly instead of `Schedulers`?
+4. Does anything call `Bukkit.getScheduler()` directly instead of the `PlatformScheduler`?

@@ -1,6 +1,5 @@
 package io.github.mcoriax.mcidentitycosmetic.tools;
 
-import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveProfession;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 
 import java.util.Optional;
@@ -26,20 +25,17 @@ public interface CosmeticToolPort {
     boolean isOnlinePlayer(UUID playerUuid);
 
     /**
-     * The player the player is currently wearing.
-     *
-     * <p>Empty means "show nothing": the tools never fall back to a
-     * player-keyed lookup.</p>
+     * The profession a player wears.
      *
      * @param playerUuid The player UUID.
-     * @return The worn profession, or empty when there is none.
+     * @return The profession's code, or empty when there is none to show.
      */
-    Optional<ActiveProfession> activeProfession(UUID playerUuid);
+    Optional<String> wornProfession(UUID playerUuid);
 
     /**
      * The cosmetics a player wears, read asynchronously from storage.
      *
-     * @param playerUuid The player UUID, never a player UUID.
+     * @param playerUuid The player UUID.
      * @return A future holding the cosmetics; it completes exceptionally when
      *         storage cannot be read.
      */

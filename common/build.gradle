@@ -2,7 +2,8 @@
 // libraries the other drivers and MCIdentity its own classes, so nothing is shaded.
 dependencies {
     api project(':api')
-    compileOnly("io.github.mcoriax:mcidentity-common:${project.property('mcidentity-core-version')}") { transitive = false }
+    compileOnly "io.github.mcoriax:mcidentity-common:${project.property('mcidentity-core-version')}"
+    compileOnly 'io.github.mcengine:plugin-libs-common:0.1.0'
     compileOnly 'com.google.code.gson:gson:2.13.1'
     compileOnly 'org.mongodb:mongodb-driver-sync:5.7.0'
 

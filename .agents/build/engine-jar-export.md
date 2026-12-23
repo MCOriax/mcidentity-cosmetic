@@ -25,7 +25,7 @@ server owners install.
 ## Checks before shipping
 
 * The jar contains exactly one `plugin.yml`.
-* No Bukkit, Paper, Folia, MCIdentity or database driver classes are inside it.
+* No Bukkit, Paper, Folia, MCLibs, MCIdentity or database driver classes are inside it.
 * `depend` names every plugin whose classes are used, and `libraries` lists the drivers
   downloaded at runtime.
 * The target server needs what [[hard-dependencies]] lists.

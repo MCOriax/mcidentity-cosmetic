@@ -20,8 +20,9 @@ Orientation is in [[repository-map]].
 | Touch only `identity_equipped_cosmetics`, never another plugin's table. | [[storage-ownership]] |
 | Key every row by the player UUID; the worn profession only gates access. | [[cosmetic-data-model]] |
 | Keep `api`, `common` and `tools` pure Java. | [[module-isolation]] |
-| Never block a game or region thread; schedule through `Schedulers`. | [[folia-threading-model]] |
+| Never block a game or region thread; schedule through the MCLibs `PlatformScheduler`. | [[folia-threading-model]] |
 | Bind every SQL value; take column names from `CosmeticSchema`. | [[sql-injection-prevention]] |
+| Take shared code from MCLibs and MCIdentity; never copy or shade it. | [[0005-shared-code-from-mclibs-and-mcidentity]] |
 | Keep the build scopes and shading intact. | [[gradle-multi-project-rules]] |
 | Update the wiki page that describes a change in the same commit. | [[documentation-placement]] |
 

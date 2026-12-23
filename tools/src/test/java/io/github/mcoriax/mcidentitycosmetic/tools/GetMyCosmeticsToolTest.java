@@ -1,6 +1,6 @@
 package io.github.mcoriax.mcidentitycosmetic.tools;
 
-import io.github.mcoriax.mcidentitycosmetic.api.model.ActiveProfession;
+import io.github.mcengine.mclibs.api.agent.ToolCaller;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -21,14 +21,14 @@ class GetMyCosmeticsToolTest {
 
     /**
      * A port with one online player wearing one profession.
-     * @param worn      What the player wears, or null for none.
+     * @param worn      The profession the player wears, or null for none.
      * @param cosmetics What the player wears.
      * @return The port.
      */
-    private static CosmeticToolPort port(ActiveProfession worn, CompletableFuture<Cosmetics> cosmetics) {
+    private static CosmeticToolPort port(String worn, CompletableFuture<Cosmetics> cosmetics) {
         return new CosmeticToolPort() {
             @Override public boolean isOnlinePlayer(UUID playerUuid) { return PLAYER.equals(playerUuid); }
-            @Override public Optional<ActiveProfession> activeProfession(UUID playerUuid) {
+            @Override public Optional<String> wornProfession(UUID playerUuid) {
                 return PLAYER.equals(playerUuid) ? Optional.ofNullable(worn) : Optional.empty();
             }
             @Override public CompletableFuture<Cosmetics> cosmetics(UUID playerUuid) {
@@ -45,7 +45,7 @@ class GetMyCosmeticsToolTest {
     @Test
     @DisplayName("Reports the player's skin and aura")
     void testReportsCosmetics() {
-        CosmeticToolPort port = port(new ActiveProfession(PLAYER, "Mage"),
+        CosmeticToolPort port = port("mage",
                 CompletableFuture.completedFuture(new Cosmetics("texture", "&cflame")));
 
         String result = run(port, new ToolCaller("player", PLAYER.toString()));
@@ -59,7 +59,7 @@ class GetMyCosmeticsToolTest {
     @Test
     @DisplayName("Rejects a caller that is not an online player")
     void testRejectsNonPlayer() {
-        CosmeticToolPort port = port(new ActiveProfession(PLAYER, "mage"),
+        CosmeticToolPort port = port("mage",
                 CompletableFuture.completedFuture(Cosmetics.NONE));
 
         for (ToolCaller caller : new ToolCaller[] {
@@ -78,9 +78,16 @@ class GetMyCosmeticsToolTest {
 
         assertTrue(run(port(null, CompletableFuture.completedFuture(Cosmetics.NONE)), caller)
                 .startsWith("Error: You are not wearing a profession"));
-        assertTrue(run(port(new ActiveProfession(PLAYER, null),
+        assertTrue(run(port("mage",
                 CompletableFuture.failedFuture(new IllegalStateException("down"))), caller)
                 .startsWith("Error: Your cosmetics could not be read"));
+    }
+
+    @Test
+    @DisplayName("The permission node is the one servers already grant or deny")
+    void testPermission() {
+        assertEquals("mcoriax.mcidentity.cosmetic.tool.get_my_cosmetics",
+                new GetMyCosmeticsTool(port(null, null)).getPermission());
     }
 
     @Test

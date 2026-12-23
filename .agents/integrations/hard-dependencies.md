@@ -1,6 +1,6 @@
 ---
 name: Plugin Dependencies
-description: The plugins MCIdentityCosmetic depends on at runtime, the minimum MCIdentity version, and what happens when one is missing.
+description: The plugins MCIdentityCosmetic depends on at runtime, the minimum versions, and what happens when one is missing.
 tags:
   - agents/domain
   - area/integrations
@@ -16,24 +16,22 @@ updated: 2026-12-22
 
 ## Hard
 
-| Plugin | Declared | Owns | Without it |
-|---|---|---|---|
-| `MCIdentity` | `depend` in `plugin.yml` | The worn profession and the shared scheduler types | The plugin logs a severe message and disables itself. |
+| Plugin | Declared | Supplies |
+|---|---|---|
+| `MCLibs` 0.1.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
+| `MCIdentity` 6.0.0 or newer | `depend` in `plugin.yml` | The worn profession and the storage helpers |
 
-* The minimum core is **5.0.0** (`MINIMUM_CORE_VERSION` in
-  `AbstractMCIdentityCosmeticPlugin`), the first release with profession wearing. At
-  enable time the plugin probes the core's `PlatformScheduler` and `ProfessionWearing`
-  classes; on an older core it logs a severe message and disables itself rather than
-  failing with a class-loading error.
-* The `central` database type uses the core's `CentralHttpClient`; without it the backend
-  refuses with a clear message.
-* MCIdentity is never bundled or shaded. Compile-time artifacts:
-  [[mcidentity-integration]].
-* Do not add a second hard dependency without an explicit decision from the owner.
+* The server refuses to load this plugin when one is missing.
+* `MINIMUM_CORE_VERSION` in `MCIdentityCosmeticPlugin` is the MCIdentity floor. At enable
+  time the plugin looks for the core class `StorageRetry`, new in 6.0.0; without it the
+  plugin logs a severe message and disables itself.
+* Neither plugin is ever bundled or shaded. Compile-time artifacts:
+  [[mcidentity-integration]]. The reason is in [[0005-shared-code-from-mclibs-and-mcidentity]].
+* Do not add another hard dependency without an explicit decision from the owner.
 
 ## Soft
 
-`softdepend: [MCAgents, MCMultiverse, MCRealm]`. MCAgents, when installed, receives the
-read-only `get_my_cosmetics` AI tool through `bukkit/bridge/mcagents/MCAgentsToolRegistrar`;
-`bukkit/config/MCAgentsGlobal` resolves `global` values in the `agents` config block from
-MCAgents. MCMultiverse and MCRealm are listed only so they enable first when installed.
+`softdepend: [MCAgents, MCMultiverse, MCRealm]`. MCAgents 7.0.0 or newer receives the
+read-only `get_my_cosmetics` AI tool through the MCLibs `AgentServices`, which also
+resolves `global` values in the `agents` config block. An older MCAgents is ignored.
+MCMultiverse and MCRealm are listed only so they enable first when installed.

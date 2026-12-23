@@ -1,12 +1,14 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
+import io.github.mcengine.mclibs.bukkit.message.Messages;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
-import io.github.mcoriax.mcidentitycosmetic.bukkit.util.Messages;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
 import java.util.Objects;
+
+import static io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.MESSAGES;
 
 /**
  * {@code /cosmetic info}: reports the skin and aura the player is currently wearing.
@@ -27,11 +29,11 @@ final class InfoSubcommand extends PlayerSubcommand {
     @Override
     void execute(Player player, String[] args) {
         service.withActiveCosmetics(player, "You must be wearing a profession to inspect cosmetics.", cosmetics -> {
-            Messages.info(player, "Your cosmetics:");
+            MESSAGES.info(player, "Your cosmetics:");
             player.sendMessage(ChatColor.GRAY + "  Skin: " + ChatColor.WHITE
                     + (cosmetics.hasSkin() ? "equipped" : "none"));
             player.sendMessage(ChatColor.GRAY + "  Aura: " + ChatColor.WHITE
-                    + (cosmetics.hasAura() ? Messages.sanitize(cosmetics.aura()) : "none"));
+                    + (cosmetics.hasAura() ? Messages.plain(cosmetics.aura()) : "none"));
         });
     }
 }

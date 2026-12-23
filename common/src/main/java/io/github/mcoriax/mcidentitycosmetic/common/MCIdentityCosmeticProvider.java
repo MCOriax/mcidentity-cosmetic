@@ -15,10 +15,7 @@ import java.util.concurrent.CompletableFuture;
  * <p>It delegates to whichever backend the server configured, so nothing above
  * it ever sees SQL, Mongo, or HTTP.</p>
  *
- * <p>Every method takes an <strong>identity</strong> UUID. There is deliberately
- * no player-keyed overload: cosmetics belong to players, and offering a
- * convenience method keyed by player would make the most damaging mistake in
- * this plugin the easiest one to write.</p>
+ * <p>Every method takes the player's own UUID.</p>
  */
 public class MCIdentityCosmeticProvider implements CosmeticProvider {
 
@@ -41,21 +38,6 @@ public class MCIdentityCosmeticProvider implements CosmeticProvider {
         instance = this;
     }
 
-    /**
-     * Whether a provider with a backend has been created.
-     * @return True once the plugin has wired its storage.
-     */
-    public static boolean hasDatabase() {
-        return instance != null && instance.database != null;
-    }
-
-    /**
-     * @return The configured storage backend.
-     */
-    public IMCIdentityCosmeticDB getDatabase() {
-        return database;
-    }
-
     /** {@inheritDoc} */
     @Override
     public CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid) {
@@ -72,12 +54,5 @@ public class MCIdentityCosmeticProvider implements CosmeticProvider {
     @Override
     public CompletableFuture<Void> saveAura(UUID playerUuid, String aura) {
         return database.saveAura(playerUuid, aura);
-    }
-
-    /**
-     * Releases the backend's resources.
-     */
-    public void shutdown() {
-        database.shutdown();
     }
 }

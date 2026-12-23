@@ -10,7 +10,7 @@ related:
 source-paths:
   - api/
   - common/
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 # Storage Abstraction
@@ -22,7 +22,8 @@ command, the listeners, the AI tool port) never see which backend is configured.
 
 `database.type` in `config.yml` selects one, through
 `MCIdentityCosmeticManager.createDatabase` in `common` and `bukkit/storage/CosmeticStorage`
-(creation and schema retry):
+(settings and schema retry, with the core's
+`DatabaseOptions` and `StorageRetry`):
 
 | Type | Class |
 |---|---|
@@ -30,7 +31,7 @@ command, the listeners, the AI tool port) never see which backend is configured.
 | `mysql` | `common/db/MySQLDB` |
 | `postgresql` | `common/db/PostgreSQLDB` |
 | `mongodb` | `common/db/MongoDB` |
-| `central` | `common/central/MCIdentityCosmeticCentralServer`, over the core's `CentralHttpClient` |
+| `central` | `common/central/MCIdentityCosmeticCentralServer`, over the core's `CentralStorageClient` |
 
 ## Rules
 
