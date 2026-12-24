@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the mcidentity-cosmetic repository, including implemented capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Project Status
@@ -13,6 +13,7 @@ updated: 2026-12-23
 
 ## Implemented Capabilities
 
+- `MCIdentityCosmeticProvider`, the one API file, from the services manager: complete, see [[provider-contract]]
 - Skin and aura storage keyed by player UUID: complete, see [[cosmetic-data-model]]
 - Storage on SQLite, MySQL, PostgreSQL, MongoDB and the central server: complete, see [[storage-abstraction]]
 - `/cosmetic` command with `info`, `skin`, `aura` and the menu, one permission node per subcommand: complete, see [[repository-map]]
@@ -23,16 +24,16 @@ updated: 2026-12-23
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | pass, 51 tests | 2026-12-23 |
+| Build and tests | `./gradlew build` | pass, 52 tests | 2026-12-24 |
 
 ## Versions and Environment
 
 - Project version 0.7.1: `project-version` in `gradle.properties`.
 - MCLibs compiled against, 0.1.0: the module `build.gradle` files.
-- Core plugin compiled against, 6.0.0: `mcidentity-core-version` in `gradle.properties`.
+- Core plugin compiled against, 7.0.0: `mcidentity-core-version` in `gradle.properties`.
 - Convention plugin `io.github.mcengine.build-logic` 0.3.0: `build.gradle` ([[gradle-multi-project-rules]]).
 - Java 25 toolchain through the convention plugin.
 
 ## Last Change
 
-- [[2026-12-23-package-info|Package Descriptions]]
+- [[2026-12-24-provider-api|Provider API]]

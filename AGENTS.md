@@ -25,7 +25,7 @@ updated: 2026-12-23
 | Path | Purpose |
 |------|---------|
 | `api/` | Pure Java contracts and records. Published. |
-| `common/` | Storage backends, central server client, provider. Published. |
+| `common/` | `MCIdentityCosmeticProvider` (the one API file), storage backends, central server client. Published. |
 | `tools/` | AI tool on the MCLibs agent contract. Bundled, not published. |
 | `bukkit/` | The plugin on every server: entry point, commands, GUI, listeners. Published. |
 | `platforms/engine/` | `plugin.yml`, `config.yml` and the only distributed jar. No Java. |
@@ -34,6 +34,7 @@ updated: 2026-12-23
 
 ## Key Boundaries
 
+- `MCIdentityCosmeticProvider` is the whole API and only delegates; commands, menus and tools go through it. See [Decision 0006](.agents/decisions/0006-one-api-file.md).
 - Touch only `identity_equipped_cosmetics`, keyed by the player UUID. See [Storage Ownership](.agents/storage/storage-ownership.md) and [Cosmetic Data Model](.agents/storage/cosmetic-data-model.md).
 - `api`, `common` and `tools` never import a platform type. See [Module Isolation](.agents/architecture/module-isolation.md).
 - Nothing blocks a game or region thread. See [Threading and Async Work](.agents/threading/folia-threading-model.md).
@@ -42,7 +43,7 @@ updated: 2026-12-23
 ## External Integrations
 
 - MCLibs, hard dependency (0.1.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
-- MCIdentity core, hard dependency (6.0.0 or newer): the worn profession and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
+- MCIdentity core, hard dependency (7.0.0 or newer): the worn profession and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MCAgents, MCMultiverse and MCRealm, soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 
 ## Documentation
@@ -53,7 +54,7 @@ updated: 2026-12-23
 - [Repository Rules](.agents/architecture/repository-rules.md): standing rules and conventions
 - [Module Isolation](.agents/architecture/module-isolation.md): pure Java layers
 - [Safe Degradation](.agents/architecture/safe-degradation.md): failure handling
-- [Provider Contract](.agents/api/provider-contract.md): the published `api` surface
+- [Provider Contract](.agents/api/provider-contract.md): the API file and the published `api` module
 
 ### Storage
 

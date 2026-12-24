@@ -9,8 +9,8 @@ Published to the GitHub Maven registry under the `io.github.mcoriax` group:
 
 | Artifact | Contents |
 |---|---|
-| `mcidentity-cosmetic-api` | Pure Java contracts: `CosmeticProvider`, the `Cosmetics` record and the persistence interface. |
-| `mcidentity-cosmetic-common` | The provider facade and the storage backends. |
+| `mcidentity-cosmetic-api` | Pure Java contracts: the `Cosmetics` record and the persistence interface. |
+| `mcidentity-cosmetic-common` | `MCIdentityCosmeticProvider`, the whole API, and the storage backends. |
 | `mcidentity-cosmetic-bukkit` | The Bukkit layer: plugin class, `MCIdentityCosmeticSetEvent`, GUI, listeners and commands. |
 
 Declare them `compileOnly` and add `MCIdentityCosmetic` to your `plugin.yml` `depend` or
@@ -35,15 +35,19 @@ dependencies {
 
 ## Reading and saving cosmetics
 
-`MCIdentityCosmeticProvider.instance` is set once this plugin is enabled:
+`MCIdentityCosmeticProvider` is the whole API. Get it from Bukkit's services manager once
+MCIdentityCosmetic is enabled; `load` gives null otherwise:
 
 ```java
-MCIdentityCosmeticProvider.instance.getCosmetics(playerUuid)
-        .thenAccept(cosmetics -> /* cosmetics.skin(), cosmetics.aura(), off the game thread */);
+MCIdentityCosmeticProvider cosmetics =
+        getServer().getServicesManager().load(MCIdentityCosmeticProvider.class);
+cosmetics.getCosmetics(playerUuid)
+        .thenAccept(worn -> /* worn.skin(), worn.aura(), off the game thread */);
 ```
 
-`saveSkin` and `saveAura` each change one field and leave the other as it is. They skip
-the worn-profession check and `MCIdentityCosmeticSetEvent`, which only `/cosmetic` uses.
+It offers `getCosmetics`, `saveSkin` and `saveAura`. Each save changes one field and leaves
+the other as it is. They skip the worn-profession check and `MCIdentityCosmeticSetEvent`,
+which only `/cosmetic` uses. An aura is only a stored code: this plugin draws nothing for it.
 
 ## Design guarantees
 

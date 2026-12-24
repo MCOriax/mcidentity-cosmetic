@@ -6,6 +6,7 @@ import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
 import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
+import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents.BukkitCosmeticToolPort;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.commands.MCIdentityCosmeticCommand;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.listeners.CosmeticGuiListener;
@@ -14,6 +15,7 @@ import io.github.mcoriax.mcidentitycosmetic.bukkit.tabcompleter.MCIdentityCosmet
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
 import io.github.mcoriax.mcidentitycosmetic.tools.GetMyCosmeticsTool;
 import org.bukkit.command.PluginCommand;
+import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
@@ -30,13 +32,13 @@ public class MCIdentityCosmeticPlugin extends JavaPlugin {
     /**
      * Lowest MCIdentity version this add-on runs on.
      */
-    static final String MINIMUM_CORE_VERSION = "6.0.0";
+    static final String MINIMUM_CORE_VERSION = "7.0.0";
 
     /**
      * An MCIdentity class that appeared in {@link #MINIMUM_CORE_VERSION}. Held as
      * a string so naming it never loads it.
      */
-    private static final String CORE_CLASS = "io.github.mcoriax.mcidentity.bukkit.storage.StorageRetry";
+    private static final String CORE_CLASS = "io.github.mcoriax.mcidentity.common.IdentityServer";
 
     private volatile CosmeticStorage storage;
 
@@ -65,6 +67,12 @@ public class MCIdentityCosmeticPlugin extends JavaPlugin {
         getLogger().info("AI agent model: " + (agentsSettings.globalModel(Modality.TEXT)
                 ? "global (MCAgents)" : agentsSettings.model(Modality.TEXT)));
 
+        MCIdentityProvider identity = getServer().getServicesManager().load(MCIdentityProvider.class);
+        if (identity == null) {
+            getLogger().severe("MCIdentity is not enabled. Disabling...");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         PlatformScheduler scheduler = PlatformSchedulers.create(this);
         storage = new CosmeticStorage(scheduler, getLogger());
         if (!storage.start(getConfig(), getDataFolder())) {
@@ -72,8 +80,9 @@ public class MCIdentityCosmeticPlugin extends JavaPlugin {
             return;
         }
 
+        MCIdentityCosmeticProvider provider = storage.provider();
         MCIdentityCosmeticService service =
-                new MCIdentityCosmeticService(this, scheduler, MCIdentityCosmeticProvider.instance);
+                new MCIdentityCosmeticService(this, scheduler, identity, provider);
         MCIdentityCosmeticCommand executor = new MCIdentityCosmeticCommand(scheduler, service);
         PluginCommand command = getCommand("cosmetic");
         command.setExecutor(executor);
@@ -82,13 +91,17 @@ public class MCIdentityCosmeticPlugin extends JavaPlugin {
 
         AgentServices.find(this).ifPresent(agents ->
                 agents.registerCategory(GetMyCosmeticsTool.CATEGORY, GetMyCosmeticsTool.CATEGORY_DESCRIPTION));
-        AgentServices.register(this, List.of(new GetMyCosmeticsTool(new BukkitCosmeticToolPort(this, service))));
+        AgentServices.register(this, List.of(new GetMyCosmeticsTool(new BukkitCosmeticToolPort(this, service, provider))));
+
+        getServer().getServicesManager().register(
+                MCIdentityCosmeticProvider.class, provider, this, ServicePriority.Normal);
 
         getLogger().info("MCIdentityCosmeticPlugin has been enabled!");
     }
 
     @Override
     public void onDisable() {
+        getServer().getServicesManager().unregisterAll(this);
         if (storage != null) {
             storage.stop();
         }

@@ -9,7 +9,7 @@ related:
 source-paths:
   - platforms/engine/src/main/resources/plugin.yml
   - bukkit/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Plugin Dependencies
@@ -19,11 +19,11 @@ updated: 2026-12-22
 | Plugin | Declared | Supplies |
 |---|---|---|
 | `MCLibs` 0.1.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
-| `MCIdentity` 6.0.0 or newer | `depend` in `plugin.yml` | The worn profession and the storage helpers |
+| `MCIdentity` 7.0.0 or newer | `depend` in `plugin.yml` | The worn profession and the storage helpers |
 
 * The server refuses to load this plugin when one is missing.
 * `MINIMUM_CORE_VERSION` in `MCIdentityCosmeticPlugin` is the MCIdentity floor. At enable
-  time the plugin looks for the core class `StorageRetry`, new in 6.0.0; without it the
+  time the plugin looks for the core class `IdentityServer`, new in 7.0.0; without it the
   plugin logs a severe message and disables itself.
 * Neither plugin is ever bundled or shaded. Compile-time artifacts:
   [[mcidentity-integration]]. The reason is in [[0005-shared-code-from-mclibs-and-mcidentity]].

@@ -2,9 +2,9 @@ package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcengine.mclibs.bukkit.message.Messages;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
-import io.github.mcoriax.mcidentity.common.MCIdentityManager;
-import io.github.mcoriax.mcidentitycosmetic.api.CosmeticProvider;
+import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
+import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.event.MCIdentityCosmeticSetEvent;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -32,24 +32,20 @@ public final class MCIdentityCosmeticService {
 
     private final Plugin plugin;
     private final PlatformScheduler scheduler;
-    private final CosmeticProvider provider;
+    private final MCIdentityProvider identity;
+    private final MCIdentityCosmeticProvider provider;
 
     /**
      * @param plugin         The owning plugin, used to fire events.
      * @param scheduler      Runs work on the thread that owns a player.
      * @param provider       The storage facade.
      */
-    public MCIdentityCosmeticService(Plugin plugin, PlatformScheduler scheduler, CosmeticProvider provider) {
+    public MCIdentityCosmeticService(Plugin plugin, PlatformScheduler scheduler,
+                                     MCIdentityProvider identity, MCIdentityCosmeticProvider provider) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
+        this.identity = Objects.requireNonNull(identity, "identity");
         this.provider = Objects.requireNonNull(provider, "provider");
-    }
-
-    /**
-     * @return The storage facade.
-     */
-    public CosmeticProvider provider() {
-        return provider;
     }
 
     /**
@@ -81,7 +77,7 @@ public final class MCIdentityCosmeticService {
      * @return The worn profession's code, or empty when there is none.
      */
     public Optional<String> wornProfession(UUID playerUuid) {
-        return MCIdentityManager.getActiveProfession(playerUuid);
+        return identity.getActiveProfession(playerUuid);
     }
 
     /**

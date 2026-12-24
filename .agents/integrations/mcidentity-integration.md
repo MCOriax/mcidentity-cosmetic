@@ -10,7 +10,7 @@ source-paths:
   - bukkit/
   - common/
   - gradle.properties
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # MCIdentity Integration
@@ -22,7 +22,7 @@ thing from it at runtime: which profession the player currently wears.
 ## The lookup
 
 * `MCIdentityCosmeticService#wornProfession(UUID)` in `bukkit` calls the core's
-  `MCIdentityManager.getActiveProfession(UUID)`, a RAM-only lookup, safe on any thread. No
+  `MCIdentityProvider.getActiveProfession(UUID)`, loaded from the services manager, a RAM-only lookup, safe on any thread. No
   other class asks the core.
 * Empty means "show nothing". `MCIdentityCosmeticService` refuses to read or save when the
   player wears no profession; it never falls back to another key.
@@ -40,7 +40,7 @@ they wear. The worn profession only gates whether the player may use cosmetics n
 | Module | Artifact | Used |
 |---|---|---|
 | `common` | `io.github.mcoriax:mcidentity-common` | `DatabaseWorker`, `CentralStorageClient` |
-| `bukkit` | `io.github.mcoriax:mcidentity-bukkit` | `MCIdentityManager`, `DatabaseOptions`, `StorageRetry` |
+| `bukkit` | `io.github.mcoriax:mcidentity-bukkit` | `MCIdentityProvider` (in `mcidentity-common`), `DatabaseOptions`, `StorageRetry` |
 
 Both are `compileOnly` and never shaded, at the version in `mcidentity-core-version` in
 `gradle.properties`. Version floor and enable checks: [[hard-dependencies]].

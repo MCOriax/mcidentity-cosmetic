@@ -10,13 +10,13 @@ related:
 source-paths:
   - api/
   - common/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Storage Abstraction
 
-All persistence goes through `api/db/IMCIdentityCosmeticDB`. Callers (the GUI, the
-command, the listeners, the AI tool port) never see which backend is configured.
+All persistence goes through `api/db/IMCIdentityCosmeticDB`. Callers go through
+`MCIdentityCosmeticProvider` and never see which backend is configured.
 
 ## Backends
 

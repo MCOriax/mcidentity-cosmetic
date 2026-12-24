@@ -1,8 +1,8 @@
 package io.github.mcoriax.mcidentitycosmetic.api.db;
 
-import io.github.mcoriax.mcidentitycosmetic.api.CosmeticProvider;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -15,7 +15,30 @@ import java.util.concurrent.CompletableFuture;
  * completes normally; both are logged. Only {@link #initializeSchema()} reports
  * its failure.</p>
  */
-public interface IMCIdentityCosmeticDB extends CosmeticProvider {
+public interface IMCIdentityCosmeticDB {
+
+    /**
+     * Reads the cosmetics of a player.
+     * @param playerUuid The player's UUID.
+     * @return A future with the cosmetics, never a null value.
+     */
+    CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid);
+
+    /**
+     * Saves the skin and leaves the aura as it is. There is no combined write, so one can never clear the other.
+     * @param playerUuid The player's UUID.
+     * @param skin The Base64 head texture, or null to clear it.
+     * @return A future that completes when the write ran.
+     */
+    CompletableFuture<Void> saveSkin(UUID playerUuid, String skin);
+
+    /**
+     * Saves the aura and leaves the skin as it is.
+     * @param playerUuid The player's UUID.
+     * @param aura The aura code, or null to clear it.
+     * @return A future that completes when the write ran.
+     */
+    CompletableFuture<Void> saveAura(UUID playerUuid, String aura);
 
     /**
      * Creates this plugin's table if it does not exist.

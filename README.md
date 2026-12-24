@@ -15,6 +15,8 @@ and an aura (a system code). It stays the same whichever profession you wear.
 - Selectable storage: SQLite (default), MySQL, PostgreSQL, MongoDB, or the
   MCIdentity central REST server.
 - Fully asynchronous persistence.
+- One API class for other plugins, `MCIdentityCosmeticProvider` — see
+  [Developer API](wiki/reference/api.md).
 - Optional read-only AI tools for MCAgents — see [AI Tools](wiki/reference/ai-tools.md).
 
 ## Quick start
@@ -25,7 +27,7 @@ and an aura (a system code). It stays the same whichever profession you wear.
 ```
 
 Drop the resulting jar into `plugins/` alongside MCLibs 0.1.0 and MCIdentity
-6.0.0 or newer, start the server once, set `enable: true` in
+7.0.0 or newer, start the server once, set `enable: true` in
 `plugins/MCIdentityCosmetic/config.yml` and restart. The default SQLite backend needs
 no configuration.
 
