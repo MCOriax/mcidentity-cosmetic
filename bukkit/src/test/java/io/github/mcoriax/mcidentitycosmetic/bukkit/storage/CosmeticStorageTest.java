@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.storage;
 
+import io.github.mcengine.mclibs.api.agent.AgentAccess;
+import io.github.mcengine.mclibs.api.agent.AgentsSettings;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformTask;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -11,6 +13,7 @@ import org.mockito.ArgumentCaptor;
 
 import java.io.File;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
@@ -33,6 +36,8 @@ import static org.mockito.Mockito.when;
  * real SQLite file whose folder is missing at first.
  */
 class CosmeticStorageTest {
+
+    private static final AgentAccess AGENTS = new AgentAccess(new AgentsSettings(null, null), Optional::empty);
 
     private static final long WAIT_MILLIS = 10_000L;
 
@@ -66,7 +71,7 @@ class CosmeticStorageTest {
         YamlConfiguration config = new YamlConfiguration();
         config.set("database.type", type);
         config.set("database.sqlite.file", file);
-        return storage.start(config, folder);
+        return storage.start(config, folder, AGENTS);
     }
 
     private Runnable tick() {
@@ -116,7 +121,7 @@ class CosmeticStorageTest {
 
     @Test
     void anEmptyConfigUsesTheDefaultSqliteFile() {
-        assertTrue(storage.start(new YamlConfiguration(), folder));
+        assertTrue(storage.start(new YamlConfiguration(), folder, AGENTS));
 
         verify(ticker, timeout(WAIT_MILLIS)).cancel();
         assertTrue(new File(folder, "mcidentitycosmetic.db").isFile());

@@ -26,7 +26,7 @@ and an aura (a system code). It stays the same whichever profession you wear.
 ./gradlew :platforms:engine:shadowJar      # build the universal shaded jar
 ```
 
-Drop the resulting jar into `plugins/` alongside MCLibs 0.4.0 and MCIdentity
+Drop the resulting jar into `plugins/` alongside MCLibs 0.5.0 and MCIdentity
 7.0.0 or newer, start the server once, set `enable: true` in
 `plugins/MCIdentityCosmetic/config.yml` and restart. The default SQLite backend needs
 no configuration.

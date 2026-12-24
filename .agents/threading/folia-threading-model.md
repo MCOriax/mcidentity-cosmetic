@@ -33,7 +33,7 @@ main thread, so every rule below is written for Folia and holds on Spigot and Pa
 
 * `bukkit` compiles against plain `spigot-api` and cannot reference Folia types, so it
   schedules through the MCLibs `PlatformScheduler`.
-* `MCIdentityCosmeticPlugin` creates one with `PlatformSchedulers.create(this)`, which picks
+* `MCIdentityCosmeticLifecycle` creates one with `PlatformSchedulers.create(plugin)`, which picks
   the Folia or the Bukkit one, and hands it to every class that schedules. Its tasks belong
   to this plugin and are cancelled with it.
 * A task for a player who has left does not run, on every server type.

@@ -89,7 +89,7 @@ The nine modality keys (`text`, `image`, `video`, `speech`, `decisions`, `embedd
   use `text`.
 
 Other plugins read the text model and the key from
-`MCIdentityCosmeticPlugin#getAgentsModel()` and `#getAgentsToken()`;
+`MCIdentityCosmeticProvider#getAgentsModel()` and `#getAgentsToken()`;
 `#getAgentsSettings()` returns the block as configured. On enable the plugin logs
 `AI agent model: global (MCAgents)` or the explicit model. The key is never logged.
 

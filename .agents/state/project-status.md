@@ -30,11 +30,11 @@ updated: 2026-12-24
 ## Versions and Environment
 
 - Project version 0.9.0: `project-version` in `gradle.properties`.
-- MCLibs compiled against, 0.4.0: the module `build.gradle` files.
+- MCLibs compiled against, 0.5.0: the module `build.gradle` files.
 - Core plugin compiled against, 7.0.0: `mcidentity-core-version` in `gradle.properties`.
 - Convention plugin `io.github.mcengine.build-logic` 0.4.1: `build.gradle` ([[gradle-multi-project-rules]]).
 - Java 25 toolchain through the convention plugin.
 
 ## Last Change
 
-- [[2026-12-24-minecraft-26-4|Minecraft 26.4]]
+- [[2026-12-24-version-check|Plugin Class and Version Check]]
