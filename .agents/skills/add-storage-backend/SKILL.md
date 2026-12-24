@@ -21,7 +21,7 @@ Adds a backend that satisfies `api/db/IMCIdentityCosmeticDB` and is selectable t
 2. Keep the failure rules: a failed read gives `Cosmetics.NONE`, a failed write is logged and completes, only `initializeSchema()` fails its future. `shutdown()` finishes queued writes first.
 3. Create the schema idempotently with the shape of `CosmeticSchema`: `player_uuid`, `skin`, `aura`, `updated_at`. Bind every value.
 4. Register the type in `common/MCIdentityCosmeticManager.createDatabase` and add its section to `platforms/engine/src/main/resources/config.yml`; MCIdentity's `DatabaseOptions` reads it by the type name.
-5. Declare the driver `compileOnly` and list it under `libraries` in `plugin.yml`. Never shade it.
+5. A driver that MCLibs does not list yet goes into the `plugin.yml` of MCLibs (`MCEngine/plugin-libs`) first, and MCLibs is released. Then declare it `compileOnly` in `common/build.gradle`, at the version MCLibs lists. Never add a `libraries` block here and never shade a driver.
 6. Test every operation. A driver that cannot run offline is covered over mocks.
 7. Document it in `wiki/reference/database.md` and `wiki/environments/env.md`.
 

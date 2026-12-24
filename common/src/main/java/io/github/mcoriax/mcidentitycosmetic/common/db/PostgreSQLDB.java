@@ -5,8 +5,8 @@ import java.sql.SQLException;
 /**
  * PostgreSQL implementation of the cosmetic persistence contract.
  *
- * <p>For networks that prefer PostgreSQL. The driver is downloaded at runtime
- * through the plugin.yml libraries section rather than shaded. Only the
+ * <p>For networks that prefer PostgreSQL. MCLibs provides
+ * the driver, so it is not shaded. Only the
  * connection URL and the schema-error rule live here; every query is inherited
  * from {@link AbstractSqlCosmeticDB}.</p>
  */
