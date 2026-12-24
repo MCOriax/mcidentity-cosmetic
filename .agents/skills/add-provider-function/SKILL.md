@@ -34,7 +34,7 @@ Not for something only one internal class uses.
    }
    ```
 3. **Document it there and nowhere else**: what it does, the parameters and whether they may be null, what the future holds, when it fails, and the thread if it differs from the class comment.
-4. **Use it** from commands, menus and tools. They get the provider by constructor from `MCIdentityCosmeticPlugin`.
+4. **Use it** from commands, menus and tools. They get the provider by constructor from `MCIdentityCosmeticLifecycle`.
 5. **Test the class that does the work** in the test folder of its module. `MCIdentityCosmeticProviderTest` fails when work is put in the provider.
 6. **Update the user skill** in the same commit: `skills/{skill-id}/SKILL.md` with the exact signature, or a new `skills/mcidentitycosmetic-{verb}-{noun}/SKILL.md` for a new job. The website publishes these files, so write only what a caller needs and compile each Java example.
 7. **Update** `wiki/reference/api.md`. A changed or removed function breaks other plugins: say so in the history entry.

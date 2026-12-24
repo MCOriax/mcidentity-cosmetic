@@ -16,8 +16,8 @@ updated: 2026-12-24
 # Provider Contract
 
 `common/.../MCIdentityCosmeticProvider` is the whole API. Other plugins load it from
-Bukkit's services manager; `MCIdentityCosmeticPlugin` registers it in `onEnable` and
-unregisters it in `onDisable` before storage stops. The `api` module
+Bukkit's services manager; `MCIdentityCosmeticLifecycle` registers it in `start` and
+unregisters it in `stop` before storage stops. The `api` module
 (`io.github.mcoriax:mcidentity-cosmetic-api`) holds the model and the storage contract.
 
 ## The API file

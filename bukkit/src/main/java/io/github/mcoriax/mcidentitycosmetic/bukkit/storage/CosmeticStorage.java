@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.storage;
 
+import io.github.mcengine.mclibs.api.agent.AgentAccess;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentity.bukkit.config.DatabaseOptions;
 import io.github.mcoriax.mcidentity.bukkit.storage.StorageRetry;
@@ -36,9 +37,10 @@ public final class CosmeticStorage {
      * Creates the backend and starts connecting, until an attempt succeeds.
      * @param config     The root of config.yml.
      * @param dataFolder The plugin's data folder, which holds the SQLite file.
+     * @param agents     What the agent work of the plugin runs on.
      * @return False when config.yml names no usable backend.
      */
-    public boolean start(ConfigurationSection config, File dataFolder) {
+    public boolean start(ConfigurationSection config, File dataFolder, AgentAccess agents) {
         String type = config.getString("database.type", "sqlite");
         try {
             database = MCIdentityCosmeticManager.createDatabase(type,
@@ -48,7 +50,7 @@ public final class CosmeticStorage {
                     + " (supported: sqlite, mysql, postgresql, mongodb, central). Disabling...");
             return false;
         }
-        provider = new MCIdentityCosmeticProvider(database);
+        provider = new MCIdentityCosmeticProvider(database, agents);
         connection = new StorageRetry(scheduler, logger, type, "created the cosmetic schema",
                 database::initializeSchema);
         connection.start();

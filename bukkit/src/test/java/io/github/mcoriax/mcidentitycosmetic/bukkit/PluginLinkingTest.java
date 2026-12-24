@@ -34,14 +34,15 @@ class PluginLinkingTest {
 
         Class<?> plugin = assertDoesNotThrow(() -> Class.forName(
                 ADDON_PREFIX + "bukkit.MCIdentityCosmeticPlugin", true, loader));
+        assertDoesNotThrow(() -> Class.forName(ADDON_PREFIX + "bukkit.MCIdentityCosmeticLifecycle", true, loader));
         assertSame(loader, plugin.getClassLoader());
-        assertFalse(MCIdentityCosmeticPlugin.supportedCore(loader));
+        assertFalse(MCIdentityCosmeticLifecycle.supportedCore(loader));
     }
 
     @Test
     @DisplayName("The core this add-on is built for is accepted")
     void testCurrentCoreIsSupported() {
-        assertTrue(MCIdentityCosmeticPlugin.supportedCore(getClass().getClassLoader()));
+        assertTrue(MCIdentityCosmeticLifecycle.supportedCore(getClass().getClassLoader()));
     }
 
     /**

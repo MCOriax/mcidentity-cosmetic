@@ -18,11 +18,11 @@ updated: 2026-12-24
 
 | Plugin | Declared | Supplies |
 |---|---|---|
-| `MCLibs` 0.4.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
+| `MCLibs` 0.5.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
 | `MCIdentity` 7.0.0 or newer | `depend` in `plugin.yml` | The worn profession and the storage helpers |
 
 * The server refuses to load this plugin when one is missing.
-* `MINIMUM_CORE_VERSION` in `MCIdentityCosmeticPlugin` is the MCIdentity floor. At enable
+* `MINIMUM_CORE_VERSION` in `MCIdentityCosmeticLifecycle` is the MCIdentity floor. At enable
   time the plugin looks for the core class `IdentityServer`, new in 7.0.0; without it the
   plugin logs a severe message and disables itself.
 * Neither plugin is ever bundled or shaded. Compile-time artifacts:

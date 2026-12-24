@@ -36,6 +36,7 @@ updated: 2026-12-23
 ## Key Boundaries
 
 - `MCIdentityCosmeticProvider` is the whole API and only delegates; commands, menus and tools go through it. See [Decision 0006](.agents/decisions/0006-one-api-file.md).
+- `MCIdentityCosmeticPlugin` holds only what the server calls and hands it to `MCIdentityCosmeticLifecycle`. Put API in `MCIdentityCosmeticProvider`, never in the plugin class.
 - Touch only `identity_equipped_cosmetics`, keyed by the player UUID. See [Storage Ownership](.agents/storage/storage-ownership.md) and [Cosmetic Data Model](.agents/storage/cosmetic-data-model.md).
 - `api`, `common` and `tools` never import a platform type. See [Module Isolation](.agents/architecture/module-isolation.md).
 - Nothing blocks a game or region thread. See [Threading and Async Work](.agents/threading/folia-threading-model.md).
@@ -43,7 +44,7 @@ updated: 2026-12-23
 
 ## External Integrations
 
-- MCLibs, hard dependency (0.4.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
+- MCLibs, hard dependency (0.5.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
 - MCIdentity core, hard dependency (7.0.0 or newer): the worn profession and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MCAgents, MCMultiverse and MCRealm, soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 
