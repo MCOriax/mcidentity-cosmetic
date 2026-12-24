@@ -76,5 +76,9 @@ public final class MCIdentityCosmeticCommand implements CommandExecutor {
                         + ChatColor.DARK_GRAY + " — " + subcommand.description());
             }
         }
+        if (Permissions.has(sender, Permissions.VERSION)) {
+            sender.sendMessage(ChatColor.GRAY + "  /cosmetic version check"
+                    + ChatColor.DARK_GRAY + " — check for a newer version");
+        }
     }
 }

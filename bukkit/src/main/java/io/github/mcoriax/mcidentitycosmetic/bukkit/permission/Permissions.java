@@ -58,6 +58,11 @@ public final class Permissions {
     public static final String AURA = ROOT + ".command.aura";
 
     /**
+     * Check for a newer version.
+     */
+    public static final String VERSION = ROOT + ".command.version";
+
+    /**
      * The administrative node this plugin checked before the namespaced nodes
      * existed. Still accepted for {@link #SKIN} and {@link #AURA}, and declared in
      * {@code plugin.yml} with both as children, so a server that granted it keeps
