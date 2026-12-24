@@ -8,7 +8,7 @@ related:
   - "[Publish a Release](../skills/publish-release/SKILL.md)"
 source-paths:
   - .github/workflows/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Verification Gates
@@ -21,8 +21,8 @@ No workflow builds or tests a pull request, so the gates below are run locally.
 
 ## Gates
 
-1. **Build.** `./gradlew build` succeeds, including the engine's shaded jar.
-2. **Tests.** The suites in `api`, `common`, `tools`, `bukkit` and `platforms:engine`
+1. **Build.** `./gradlew build` succeeds, including the server jar.
+2. **Tests.** The suites in `api`, `common`, `tools` and `bukkit`
    pass. A storage change ships with a test that fails without it.
 3. **Backend parity.** A schema or query change is covered for every backend, not only
    SQLite. Check that:
@@ -31,8 +31,8 @@ No workflow builds or tests a pull request, so the gates below are run locally.
    - no SQL names a table other than `identity_equipped_cosmetics` and none joins onto another plugin's table ([[storage-ownership]]);
    - every value is a bound parameter and every identifier comes from `CosmeticSchema` ([[sql-injection-prevention]]);
    - reads fall back to a neutral value on failure while schema initialization does not ([[safe-degradation]]).
-4. **Shading.** The engine jar carries a single `plugin.yml` and none of the compile-only
-   dependencies ([[engine-jar-export]]).
+4. **Shading.** The server jar carries a single `plugin.yml` and none of the compile-only
+   dependencies ([[server-jar-export]]).
 5. **Docs.** The affected `wiki/` page and any `.agents/` file the change makes inaccurate are updated ([Maintain Agent Docs](../skills/maintain-agent-docs/SKILL.md)).
 
 Only SQLite has a round-trip test (`SQLiteCosmeticRoundTripTest`, against a real database

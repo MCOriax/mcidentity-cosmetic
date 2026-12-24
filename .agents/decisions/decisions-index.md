@@ -14,3 +14,4 @@ updated: 2026-12-24
 - 0004: [[0004-adopt-the-shared-gradle-convention-plugin|Adopt the Shared Gradle Convention Plugin]] (accepted)
 - 0005: [[0005-shared-code-from-mclibs-and-mcidentity|Shared Code from MCLibs and MCIdentity]] (accepted)
 - 0006: [[0006-one-api-file|One API File]] (accepted)
+- 0007: [[0007-server-jar-in-bukkit|Server Jar in bukkit]] (accepted)

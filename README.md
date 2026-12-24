@@ -23,7 +23,7 @@ and an aura (a system code). It stays the same whichever profession you wear.
 
 ```bash
 ./gradlew build                            # compile every module and run tests
-./gradlew :platforms:engine:shadowJar      # build the universal shaded jar
+./gradlew :bukkit:shadowJar      # build the universal shaded jar
 ```
 
 Drop the resulting jar into `plugins/` alongside MCLibs 0.5.0 and MCIdentity

@@ -36,8 +36,8 @@ The server refuses to load the plugin and names the missing one.
 ```
 
 The Gradle toolchain downloads its own JDK 25, so no local Java 25 install is
-needed. The universal jar is produced by the `platforms:engine` module in
-`platforms/engine/build/libs/`.
+needed. The universal jar is produced by the `bukkit` module in
+`build/libs/`.
 
 The build compiles against the published MCLibs and MCIdentity libraries from GitHub
 Packages, which needs `GITHUB_ACTOR` and `GITHUB_TOKEN` in the environment (a token

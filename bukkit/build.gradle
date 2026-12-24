@@ -1,5 +1,3 @@
-import org.gradle.api.tasks.PathSensitivity
-
 dependencies {
     compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.5.0'
     compileOnly "io.github.mcoriax:mcidentity-bukkit:${project.property('mcidentity-core-version')}"
@@ -8,10 +6,4 @@ dependencies {
 
     testImplementation 'org.mockito:mockito-core:5.25.0'
     testImplementation 'org.xerial:sqlite-jdbc:3.55.0.0'
-}
-
-test {
-    // PermissionsTest and PluginDescriptorTest read these files, which are not on this module's classpath.
-    inputs.files(fileTree("${rootDir}/platforms/engine/src/main/resources"))
-        .withPropertyName('pluginResources').withPathSensitivity(PathSensitivity.RELATIVE)
 }

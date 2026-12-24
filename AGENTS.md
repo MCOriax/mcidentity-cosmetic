@@ -3,7 +3,7 @@ name: Agent Entry File
 description: Entry point for AI agents working in mcidentity-cosmetic. Summarizes the repository and links to detailed docs, skills, current state, and history.
 tags:
   - agents/entry
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Agent Entry File
@@ -16,7 +16,7 @@ updated: 2026-12-23
 ## Tech Stack
 
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
-- Shared build logic from `io.github.mcengine.build-logic` 0.4.1, which also brings Shadow (`build.gradle`)
+- Shared build logic from `io.github.mcengine.build-logic` 0.5.0, which also brings Shadow (`build.gradle`)
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
 - Version 0.10.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
@@ -27,8 +27,7 @@ updated: 2026-12-23
 | `api/` | Pure Java contracts and records. Published. |
 | `common/` | `MCIdentityCosmeticProvider` (the one API file), storage backends, central server client. Published. |
 | `tools/` | AI tool on the MCLibs agent contract. Bundled, not published. |
-| `bukkit/` | The plugin on every server: entry point, commands, GUI, listeners. Published. |
-| `platforms/engine/` | `plugin.yml`, `config.yml` and the only distributed jar. No Java. |
+| `bukkit/` | The plugin on every server: entry point, commands, GUI, listeners. Published. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `skills/` | Published skills for developers of other plugins, one job per folder. |
 | `wiki/` | Human documentation and release logs. |
@@ -75,7 +74,7 @@ updated: 2026-12-23
 ### Build, CI, Security and Wiki
 
 - [Gradle Build Rules](.agents/build/gradle-multi-project-rules.md): modules, scoping, shading
-- [Engine Jar Export](.agents/build/engine-jar-export.md): the distributed jar
+- [Server Jar Export](.agents/build/server-jar-export.md): the distributed jar
 - [Verification Gates](.agents/ci/ci-pipeline.md): workflows and local gates
 - [Secret Management](.agents/security/secret-management.md): credentials
 - [Documentation Placement](.agents/wiki/documentation-placement.md): which wiki page to update

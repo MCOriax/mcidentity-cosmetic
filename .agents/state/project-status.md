@@ -33,9 +33,9 @@ updated: 2026-12-24
 - Project version 0.10.0: `project-version` in `gradle.properties`.
 - MCLibs compiled against, 0.5.0: the module `build.gradle` files.
 - Core plugin compiled against, 7.0.0: `mcidentity-core-version` in `gradle.properties`.
-- Convention plugin `io.github.mcengine.build-logic` 0.4.1: `build.gradle` ([[gradle-multi-project-rules]]).
+- Convention plugin `io.github.mcengine.build-logic` 0.5.0: `build.gradle` ([[gradle-multi-project-rules]]).
 - Java 25 toolchain through the convention plugin.
 
 ## Last Change
 
-- [[2026-12-24-version-check|Plugin Class and Version Check]]
+- [[2026-12-24-server-jar-in-bukkit|Server Jar in bukkit]]

@@ -1,5 +1,5 @@
 ---
-name: Engine Jar Export
+name: Server Jar Export
 description: How the universal MCIdentityCosmetic jar is built, and what to check before shipping it.
 tags:
   - agents/domain
@@ -7,19 +7,19 @@ tags:
 related:
   - "[[gradle-multi-project-rules]]"
 source-paths:
-  - platforms/engine/
-updated: 2026-12-22
+  - bukkit/
+updated: 2026-12-24
 ---
 
-# Engine Jar Export
+# Server Jar Export
 
-The `MCIdentityCosmetic-{version}.jar` built by `platforms:engine` is the only artifact
+The `MCIdentityCosmetic-{version}.jar` built by `bukkit` is the only artifact
 server owners install.
 
 ## Procedure
 
-1. `./gradlew build`. The engine's `shadowJar` runs as part of `build`.
-2. Take the jar from `platforms/engine/build/libs/`. Released jars are attached to the
+1. `./gradlew build`. The `shadowJar` of `bukkit` runs as part of `build`.
+2. Take the jar from `build/libs/`. Released jars are attached to the
    GitHub release.
 
 ## Checks before shipping

@@ -9,8 +9,7 @@ related:
 source-paths:
   - bukkit/
   - common/
-  - platforms/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Threading and Async Work
