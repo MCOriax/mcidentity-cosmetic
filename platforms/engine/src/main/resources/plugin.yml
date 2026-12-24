@@ -8,6 +8,7 @@ commands:
 api-version: '1.20'
 folia-supported: true
 author: MCOriax
+website: https://github.com/MCOriax/mcidentity-cosmetic
 description: A universal cosmetic add-on plugin for SpigotMC, PaperMC, and Folia
 
 # MCLibs supplies the code MCEngine family plugins share. MCIdentity owns the worn
@@ -45,6 +46,7 @@ permissions:
       mcoriax.mcidentity.cosmetic.command.skin: true
       mcoriax.mcidentity.cosmetic.command.aura: true
       mcoriax.mcidentity.cosmetic.admin: true
+      mcoriax.mcidentity.cosmetic.command.version: true
 
   mcoriax.mcidentity.cosmetic.admin:
     description: Grants every administrative cosmetic command
@@ -52,6 +54,7 @@ permissions:
     children:
       mcoriax.mcidentity.cosmetic.command.skin: true
       mcoriax.mcidentity.cosmetic.command.aura: true
+      mcoriax.mcidentity.cosmetic.command.version: true
 
   # Legacy node from before the namespaced nodes; still honoured so existing
   # permission setups keep working. Prefer mcoriax.mcidentity.cosmetic.admin.
@@ -76,4 +79,8 @@ permissions:
 
   mcoriax.mcidentity.cosmetic.command.aura:
     description: Set or clear the aura with /cosmetic aura
+    default: op
+
+  mcoriax.mcidentity.cosmetic.command.version:
+    description: Check for a newer version with /cosmetic version check
     default: op

@@ -12,6 +12,7 @@ the `/cosmetic help` text only offer what the sender may run.
 | `/cosmetic info` | Show the skin and aura you wear. | `mcoriax.mcidentity.cosmetic.command.info` | everyone |
 | `/cosmetic skin <texture_base64\|clear>` | Set or clear your skin. | `mcoriax.mcidentity.cosmetic.command.skin` | `op` |
 | `/cosmetic aura <code\|clear>` | Set or clear your aura. | `mcoriax.mcidentity.cosmetic.command.aura` | `op` |
+| `/cosmetic version check` | Checks for a newer version, see [Version check](#version-check). | `mcoriax.mcidentity.cosmetic.command.version` | `op` |
 
 The Cosmetic GUI is display-only: it never changes a cosmetic. Clicking the skin or
 aura slot points at the matching command only when you hold that command's node.
@@ -21,15 +22,26 @@ aura slot points at the matching command only when you hold that command's node.
 | Node | Default | Grants |
 |---|---|---|
 | `mcoriax.mcidentity.cosmetic.*` | `op` | Every node below |
-| `mcoriax.mcidentity.cosmetic.admin` | `op` | `command.skin` and `command.aura` |
+| `mcoriax.mcidentity.cosmetic.admin` | `op` | `command.skin`, `command.aura` and `command.version` |
 | `mcoriax.mcidentity.cosmetic.command.use` | `true` | `/cosmetic` |
 | `mcoriax.mcidentity.cosmetic.command.info` | `true` | `/cosmetic info` |
 | `mcoriax.mcidentity.cosmetic.command.skin` | `op` | `/cosmetic skin` |
 | `mcoriax.mcidentity.cosmetic.command.aura` | `op` | `/cosmetic aura` |
-| `mcidentitycosmetic.admin` | `op` | Legacy alias of `mcoriax.mcidentity.cosmetic.admin`, still honoured so older permission setups keep working |
+| `mcoriax.mcidentity.cosmetic.command.version` | `op` | `/cosmetic version check` |
+| `mcidentitycosmetic.admin` | `op` | Older name for `command.skin` and `command.aura`, still honoured so older permission setups keep working |
 
 ## Requires a worn profession
 
 `/cosmetic` acts on your own cosmetics, keyed by your player UUID. Until MCIdentity
 reports the profession you wear (it loads it when you join), the command reports
 that and does nothing.
+
+## Version check
+
+`/cosmetic version check` compares the running version with the newest `v{version}` tag of
+[MCOriax/mcidentity-cosmetic](https://github.com/MCOriax/mcidentity-cosmetic) and tells you the result. The plugin does the same
+once after every server start, and writes the result to the server log. A `/reload` does not
+repeat it. The command needs `mcoriax.mcidentity.cosmetic.command.version`, which operators have by default.
+
+The repository is private, so the check needs a GitHub token that may read it. Put it in
+`version_check.token` of `config.yml`, or in the environment variable `GITHUB_TOKEN`.

@@ -20,6 +20,7 @@ updated: 2026-12-24
 - MCAgents AI tool `get_my_cosmetics` with its own permission node: complete, see [[hard-dependencies]]
 - Self-contained skills: five under `skills/`, and the repository skills: complete
 - Publish and Release workflows: complete, see [Publish a Release](../skills/publish-release/SKILL.md)
+- `/cosmetic version check` and one check after every server start, through `PluginVersions` of MCLibs.
 
 ## Build and Test Health
 

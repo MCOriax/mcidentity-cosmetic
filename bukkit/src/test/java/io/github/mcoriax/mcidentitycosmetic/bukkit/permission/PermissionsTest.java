@@ -28,7 +28,7 @@ class PermissionsTest {
      * Every node a handler, the tab completer, or the menu checks.
      */
     private static final List<String> CHECKED = List.of(
-            Permissions.USE, Permissions.INFO, Permissions.SKIN, Permissions.AURA);
+            Permissions.USE, Permissions.INFO, Permissions.SKIN, Permissions.AURA, Permissions.VERSION);
 
     /**
      * Loads the {@code permissions} section of the distributed jar's descriptor.
@@ -62,6 +62,7 @@ class PermissionsTest {
         assertEquals("true", section.getString(Permissions.INFO + "/default"));
         assertEquals("op", section.getString(Permissions.SKIN + "/default"));
         assertEquals("op", section.getString(Permissions.AURA + "/default"));
+        assertEquals("op", section.getString(Permissions.VERSION + "/default"));
     }
 
     @Test
@@ -72,7 +73,8 @@ class PermissionsTest {
         assertTrue(all.contains(Permissions.ADMIN), "the wildcard misses admin");
         for (String parent : List.of(Permissions.ADMIN, Permissions.LEGACY_ADMIN)) {
             Set<String> children = section.getConfigurationSection(parent + "/children").getKeys(false);
-            assertEquals(Set.of(Permissions.SKIN, Permissions.AURA), children, parent);
+            assertTrue(children.containsAll(Set.of(Permissions.SKIN, Permissions.AURA)), parent);
+            assertEquals(parent.equals(Permissions.ADMIN), children.contains(Permissions.VERSION), parent);
             assertEquals("op", section.getString(parent + "/default"), parent);
         }
     }
