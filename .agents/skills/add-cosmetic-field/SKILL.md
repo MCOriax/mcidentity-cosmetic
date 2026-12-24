@@ -3,42 +3,33 @@ name: add-cosmetic-field
 description: Add a column or document field for a new cosmetic to every storage backend without breaking existing rows. Use when a new cosmetic kind must be stored.
 metadata:
   tags: agents/skill area/storage
-  related: "cosmetic-data-model schema-migrations provider-contract"
-  updated: "2026-12-14"
+  related: "cosmetic-data-model schema-migrations"
+  updated: "2026-12-24"
 ---
 
 # Add a Cosmetic Field
 
-Adds a stored cosmetic value to the `identity_equipped_cosmetics` table and every backend in one change.
+Adds a stored cosmetic value to the `identity_equipped_cosmetics` table (one row per player UUID, columns `skin TEXT`, `aura VARCHAR(255)`, `updated_at`) in every backend.
 
 ## When to Use
 
 - A new cosmetic kind, besides `skin` and `aura`, must be persisted.
 
-## Prerequisites
-
-- Read [[cosmetic-data-model]] and [[schema-migrations]].
-
 ## Steps
 
-1. Justify the field. It must describe a cosmetic. Anything about the character or profession belongs to the core plugin.
-2. Make it nullable with a sensible default, because rows written by earlier versions do not have it.
-3. Add it to `CosmeticSchema` (the `CREATE_TABLE` statement and, if it is upserted by name, `COLUMNS`). Then add it to every backend in one change: the three SQL dialects, the MongoDB document shape and the central server client.
-4. Extend the model `api/model/Cosmetics`. A record component rename breaks integrators ([[provider-contract]]).
-5. Test the round trip by extending `SQLiteCosmeticRoundTripTest`, plus the absent-value fallback and a malformed value.
-6. Document it in `wiki/reference/database.md` and [[cosmetic-data-model]].
+1. Justify the field. It must describe a cosmetic. Anything about the character or profession belongs to MCIdentity.
+2. Make it nullable: rows written by earlier versions do not have it. Never drop, rename or repurpose a column, never add `NOT NULL` without a default, and never touch another plugin's table.
+3. In `common/db/CosmeticSchema`, add it to `CREATE_TABLE` (idempotent, `CREATE TABLE IF NOT EXISTS`) and to `COLUMNS`, the only identifiers that may reach SQL. Every value stays a bound parameter. Existing tables need an idempotent `ALTER TABLE` from `schemaStatements()` with `isIgnorableSchemaError`.
+4. Change every backend in one go: `AbstractSqlCosmeticDB` and its dialects, the `MongoDB` document and `common/central/MCIdentityCosmeticCentralServer`.
+5. Extend the record `api/model/Cosmetics`. Its components are a public contract.
+6. Add the read and write to `MCIdentityCosmeticProvider` (one call each) and `IMCIdentityCosmeticDB`, then update `skills/`.
+7. Extend `SQLiteCosmeticRoundTripTest`, including an absent and a blank value.
+8. Update `wiki/reference/database.md` and `wiki/reference/api.md`.
 
 ## Verification
 
-```bash
-./gradlew :common:test
-```
-
-## Troubleshooting
-
-> [!warning] Never rename or repurpose an existing column
-> Never add a `NOT NULL` column without a default.
+- `./gradlew build` ends with `BUILD SUCCESSFUL`. It needs `GITHUB_ACTOR` and `GITHUB_TOKEN` (read:packages), because MCLibs and MCIdentity come from GitHub Packages.
 
 ## Related
 
-- [Add a Storage Backend](../add-storage-backend/SKILL.md)
+- [Add a Provider Function](../add-provider-function/SKILL.md)

@@ -18,6 +18,7 @@ updated: 2026-12-24
 - Storage on SQLite, MySQL, PostgreSQL, MongoDB and the central server: complete, see [[storage-abstraction]]
 - `/cosmetic` command with `info`, `skin`, `aura` and the menu, one permission node per subcommand: complete, see [[repository-map]]
 - MCAgents AI tool `get_my_cosmetics` with its own permission node: complete, see [[hard-dependencies]]
+- Self-contained skills: five under `skills/`, and the repository skills: complete
 - Publish and Release workflows: complete, see [Publish a Release](../skills/publish-release/SKILL.md)
 
 ## Build and Test Health

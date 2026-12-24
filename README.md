@@ -43,6 +43,11 @@ Full documentation lives in [`wiki/`](wiki/information/overview.md). Start here:
 
 The project website is <https://mcoriax.github.io/>.
 
+## Skills
+
+[`skills/`](skills/) holds one self-contained guide for each job another plugin has with this
+one: reading and setting cosmetics, refusing a change and drawing an aura.
+
 ## Working with agents
 
 Agents start at [`AGENTS.md`](AGENTS.md), which routes to this repository's own

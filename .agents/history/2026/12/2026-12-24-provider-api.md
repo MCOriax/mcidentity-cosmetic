@@ -17,4 +17,7 @@ status: completed
 - **Breaking:** MCIdentity 7.0.0 or newer is required.
 - Commands, permissions, config keys, the table and the central routes did not change.
 
+- Added root `skills/` for other plugins and `add-provider-function`; repository skills now
+  stand alone.
+
 See [[0006-one-api-file]].
