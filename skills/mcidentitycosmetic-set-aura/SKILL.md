@@ -41,8 +41,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.9.0'
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.9.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.10.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.10.0'
 }
 ```
 
