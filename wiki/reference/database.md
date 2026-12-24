@@ -46,6 +46,6 @@ was made.
 ## Drivers
 
 The SQLite and MySQL JDBC drivers ship with SpigotMC, PaperMC, and Folia. The
-PostgreSQL driver and the MongoDB client are downloaded at runtime through the
-`plugin.yml` `libraries` section rather than bundled, so no backend requires a
-manual download and no driver is shaded into the jar.
+PostgreSQL driver and the MongoDB client come with MCLibs: the server downloads
+them on the first start. No backend requires a manual download, and no driver is
+shaded into the jar.

@@ -41,9 +41,9 @@ reads. They need `GITHUB_ACTOR` and `GITHUB_TOKEN`, so every build does.
 ## Scoping
 
 * Server APIs are always `compileOnly`; the server provides them.
-* Database drivers are `compileOnly` and listed under `libraries` in `plugin.yml` so the
-  server downloads them; never shade one. Compile against the version listed there.
-* The MCLibs artifacts (`plugin-libs-*` 0.1.0) and the MCIdentity artifacts
+* Database drivers are `compileOnly`, at the version the `plugin.yml` of MCLibs lists: MCLibs
+  provides them. Never shade one and never add a `libraries` block here.
+* The MCLibs artifacts (`plugin-libs-*` 0.4.0) and the MCIdentity artifacts
   (`mcidentity-core-version`) are `compileOnly`; the server has both plugins.
 * Files a test reads from another module are declared as inputs in `bukkit/build.gradle`,
   or Gradle skips the test after a change to them.
