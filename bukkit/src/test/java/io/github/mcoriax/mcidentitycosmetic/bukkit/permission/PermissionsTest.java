@@ -35,7 +35,7 @@ class PermissionsTest {
      * @return The section.
      */
     private static ConfigurationSection permissions() {
-        File file = new File("../platforms/engine/src/main/resources/plugin.yml");
+        File file = new File("src/main/resources/plugin.yml");
         assertTrue(file.isFile(), "missing " + file);
         // Node names contain dots, so paths are separated by '/' instead.
         YamlConfiguration yaml = new YamlConfiguration();

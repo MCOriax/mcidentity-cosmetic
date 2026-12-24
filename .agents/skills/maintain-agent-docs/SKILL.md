@@ -33,7 +33,7 @@ Keeps `AGENTS.md` and `.agents/**` accurate whenever this repository changes.
 | `.agents/storage/` | Storage abstraction, table ownership, data model, migrations, SQL safety. |
 | `.agents/integrations/` | MCIdentity integration and plugin dependencies. |
 | `.agents/threading/` | Folia threading model. |
-| `.agents/build/`, `.agents/ci/` | Gradle rules, engine jar, verification gates. |
+| `.agents/build/`, `.agents/ci/` | Gradle rules, server jar, verification gates. |
 | `.agents/security/`, `.agents/wiki/` | Secret handling, wiki placement. |
 | `.agents/skills/{skill-name}/SKILL.md` | Procedures, one folder per skill. |
 | `.agents/state/` | `project-status.md`, `open-work.md`, `known-issues.md`. |

@@ -10,9 +10,8 @@ packages sit under `io.github.mcoriax.mcidentitycosmetic`.
 |---|---|
 | `api` | Pure Java contracts: the cosmetic model and the persistence interface. |
 | `common` | `MCIdentityCosmeticProvider`, the API, and the storage backends. |
-| `bukkit` | The plugin on every server: the plugin class, the Cosmetic GUI, listeners, one handler per `/cosmetic` subcommand and the storage start-up. |
+| `bukkit` | The plugin on every server: the plugin class, the Cosmetic GUI, listeners, one handler per `/cosmetic` subcommand and the storage start-up. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
 | `tools` | The AI tool, in pure Java on the MCLibs agent contract; see [AI Tools](../reference/ai-tools.md). |
-| `platforms:engine` | `plugin.yml` and `config.yml`, without code. Builds the only distributed jar. |
 
 ## Storage architecture
 

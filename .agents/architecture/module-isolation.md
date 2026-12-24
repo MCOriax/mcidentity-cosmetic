@@ -11,7 +11,7 @@ source-paths:
   - common/
   - tools/
   - bukkit/
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 # Module Isolation
@@ -22,7 +22,7 @@ updated: 2026-12-22
   or Folia type. `api` names no MCIdentity or MCLibs type either; `common` uses the pure
   Java storage helpers of `mcidentity-common`, and `tools` the MCLibs agent contract.
 * Minecraft-specific code (GUI, listeners, commands, scheduling, the MCAgents bridge) lives
-  in `bukkit`. `platforms:engine` holds resources only.
+  in `bukkit`, which also holds the resources.
 
 ## Why
 
