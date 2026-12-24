@@ -156,7 +156,7 @@ getServer().getPluginManager().registerEvents(new AuraPainter(this), this);
 3. Know what you get:
 
    - `CompletableFuture<Cosmetics> getCosmetics(UUID playerUuid)` on `MCIdentityCosmeticProvider`, loaded from
-     Bukkit's services manager. It is `null` while MCIdentityCosmetic is disabled (`enable: false` is its default).
+     Bukkit's services manager. It is `null` while MCIdentityCosmetic is disabled.
    - `Cosmetics(String skin, String aura)` with `hasAura()`. Nothing stored or failing storage gives no aura.
    - The future completes on a storage thread, so the example goes back through `runForEntity`.
    - The aura stays stored when the player wears no profession.

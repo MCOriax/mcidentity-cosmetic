@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * Proves the {@code plugin.yml} and {@code config.yml} of the distributed jar fit the plugin class.
+ * Proves the {@code plugin.yml} of the distributed jar fits the plugin class.
  */
 class PluginDescriptorTest {
 
@@ -25,10 +25,5 @@ class PluginDescriptorTest {
         assertEquals(MCIdentityCosmeticPlugin.class.getName(), descriptor.getString("main"));
         assertNotNull(descriptor.getConfigurationSection("commands.cosmetic"));
         assertEquals(List.of("MCLibs", "MCIdentity"), descriptor.getStringList("depend"));
-    }
-
-    @Test
-    void thePluginShipsDisabled() {
-        assertEquals(Boolean.FALSE, resource("config.yml").get("enable"));
     }
 }
