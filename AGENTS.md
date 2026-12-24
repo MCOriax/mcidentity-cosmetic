@@ -30,6 +30,7 @@ updated: 2026-12-23
 | `bukkit/` | The plugin on every server: entry point, commands, GUI, listeners. Published. |
 | `platforms/engine/` | `plugin.yml`, `config.yml` and the only distributed jar. No Java. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
+| `skills/` | Published skills for developers of other plugins, one job per folder. |
 | `wiki/` | Human documentation and release logs. |
 
 ## Key Boundaries
@@ -80,12 +81,23 @@ updated: 2026-12-23
 
 ## Skills
 
+For changing this repository:
+
+- [Add a Provider Function](.agents/skills/add-provider-function/SKILL.md): add one function to the API
 - [Build and Test MCIdentityCosmetic](.agents/skills/build-and-test/SKILL.md): build, test, jar
 - [Implement a Feature](.agents/skills/feature-implementation-steps/SKILL.md): layer by layer
 - [Add a Cosmetic Field](.agents/skills/add-cosmetic-field/SKILL.md): extend the table
 - [Add a Storage Backend](.agents/skills/add-storage-backend/SKILL.md): new database type
 - [Publish a Release](.agents/skills/publish-release/SKILL.md): release branch and publishing
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keep these docs current
+
+For using the plugin from another one (published, public contract only):
+
+- [mcidentitycosmetic-read-cosmetics](skills/mcidentitycosmetic-read-cosmetics/SKILL.md): read what a player wears
+- [mcidentitycosmetic-set-skin](skills/mcidentitycosmetic-set-skin/SKILL.md): set or clear a skin
+- [mcidentitycosmetic-set-aura](skills/mcidentitycosmetic-set-aura/SKILL.md): set or clear an aura
+- [mcidentitycosmetic-guard-cosmetic-change](skills/mcidentitycosmetic-guard-cosmetic-change/SKILL.md): refuse a change made by command
+- [mcidentitycosmetic-draw-aura](skills/mcidentitycosmetic-draw-aura/SKILL.md): draw an aura
 
 ## State and History
 

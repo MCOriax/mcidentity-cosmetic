@@ -4,36 +4,27 @@ description: Add a new database type behind IMCIdentityCosmeticDB and make datab
 metadata:
   tags: agents/skill area/storage
   related: "storage-abstraction sql-injection-prevention"
-  updated: "2026-12-22"
+  updated: "2026-12-24"
 ---
 
 # Add a Storage Backend
 
-Adds a backend that satisfies the persistence contract and is selectable through `database.type`.
+Adds a backend that satisfies `api/db/IMCIdentityCosmeticDB` and is selectable through `database.type`.
 
 ## When to Use
 
 - A new database type must store cosmetics.
 
-## Prerequisites
-
-- Read [[storage-abstraction]] for the contract and failure rules.
-
 ## Steps
 
-1. Implement `IMCIdentityCosmeticDB` in `common/db/`. For SQL, extend `AbstractSqlCosmeticDB` (or `AbstractServerSqlCosmeticDB` for a networked server), supply only the dialect-specific statements, and run work on the core's `DatabaseWorker`.
-2. Create the schema idempotently with the same shape `CosmeticSchema` defines ([[schema-migrations]]).
-3. Register the type in `MCIdentityCosmeticManager.createDatabase` so `database.type` selects it. Add its section to `config.yml` ; the core's `DatabaseOptions` reads it by the type's name.
-4. Declare the driver `compileOnly` and list it under `libraries` in `plugin.yml` so the server downloads it.
-5. Test every operation. A driver that cannot run in CI is covered over mocks.
-6. Document it in `wiki/reference/database.md` and `wiki/environments/env.md`.
+1. Implement `IMCIdentityCosmeticDB` in `common/db/`. For SQL, extend `AbstractSqlCosmeticDB` (or `AbstractServerSqlCosmeticDB` for a networked server), supply only the dialect statements, and run work on MCIdentity's `DatabaseWorker`.
+2. Keep the failure rules: a failed read gives `Cosmetics.NONE`, a failed write is logged and completes, only `initializeSchema()` fails its future. `shutdown()` finishes queued writes first.
+3. Create the schema idempotently with the shape of `CosmeticSchema`: `player_uuid`, `skin`, `aura`, `updated_at`. Bind every value.
+4. Register the type in `common/MCIdentityCosmeticManager.createDatabase` and add its section to `platforms/engine/src/main/resources/config.yml`; MCIdentity's `DatabaseOptions` reads it by the type name.
+5. Declare the driver `compileOnly` and list it under `libraries` in `plugin.yml`. Never shade it.
+6. Test every operation. A driver that cannot run offline is covered over mocks.
+7. Document it in `wiki/reference/database.md` and `wiki/environments/env.md`.
 
 ## Verification
 
-```bash
-./gradlew :common:test
-```
-
-## Related
-
-- [Add a Cosmetic Field](../add-cosmetic-field/SKILL.md)
+- `./gradlew build` ends with `BUILD SUCCESSFUL`. It needs `GITHUB_ACTOR` and `GITHUB_TOKEN` (read:packages), because MCLibs and MCIdentity come from GitHub Packages.
