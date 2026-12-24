@@ -20,6 +20,7 @@ public final class CosmeticStorage {
     private final PlatformScheduler scheduler;
     private final Logger logger;
     private IMCIdentityCosmeticDB database;
+    private MCIdentityCosmeticProvider provider;
     private volatile StorageRetry connection;
 
     /**
@@ -47,11 +48,19 @@ public final class CosmeticStorage {
                     + " (supported: sqlite, mysql, postgresql, mongodb, central). Disabling...");
             return false;
         }
-        new MCIdentityCosmeticProvider(database);
+        provider = new MCIdentityCosmeticProvider(database);
         connection = new StorageRetry(scheduler, logger, type, "created the cosmetic schema",
                 database::initializeSchema);
         connection.start();
         return true;
+    }
+
+    /**
+     * The API over the started storage.
+     * @return The provider, or null before {@code start} succeeded.
+     */
+    public MCIdentityCosmeticProvider provider() {
+        return provider;
     }
 
     /** {@return whether the storage has connected and created its table} */

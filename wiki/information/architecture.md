@@ -9,7 +9,7 @@ packages sit under `io.github.mcoriax.mcidentitycosmetic`.
 | Module | Role |
 |---|---|
 | `api` | Pure Java contracts: the cosmetic model and the persistence interface. |
-| `common` | Pure Java logic and the storage backends. |
+| `common` | `MCIdentityCosmeticProvider`, the API, and the storage backends. |
 | `bukkit` | The plugin on every server: the plugin class, the Cosmetic GUI, listeners, one handler per `/cosmetic` subcommand and the storage start-up. |
 | `tools` | The AI tool, in pure Java on the MCLibs agent contract; see [AI Tools](../reference/ai-tools.md). |
 | `platforms:engine` | `plugin.yml` and `config.yml`, without code. Builds the only distributed jar. |
@@ -31,7 +31,7 @@ across SQLite, MySQL, PostgreSQL, MongoDB, and the central REST server.
    bukkit (GUI, commands, listeners)
         │
         ▼
-   provider facade  ──▶  SQLite | MySQL | PostgreSQL | MongoDB | central server
+   MCIdentityCosmeticProvider  ──▶  SQLite | MySQL | PostgreSQL | MongoDB | central server
         │
         ▼
    identity_equipped_cosmetics
@@ -51,7 +51,7 @@ the player whichever profession they wear.
    worn profession                                           the player UUID
 ```
 
-MCIdentity 6.0.0 is a **hard dependency**, verified at enable time. The only player data
+MCIdentity 7.0.0 is a **hard dependency**, verified at enable time. The only player data
 this plugin reads from it is the profession the player wears. It never reads or writes a
 core table. MCIdentity also supplies the code its add-ons share: the database worker, the
 central server client, and the connection retry.

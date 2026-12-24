@@ -1,6 +1,6 @@
 ---
 name: Provider Contract
-description: Design standards for the published MCIdentityCosmetic api module, CosmeticProvider and IMCIdentityCosmeticDB.
+description: Design standards for MCIdentityCosmeticProvider, the one API file, and the published api module.
 tags:
   - agents/domain
   - area/api
@@ -9,21 +9,31 @@ related:
   - "[[cosmetic-data-model]]"
 source-paths:
   - api/
-updated: 2026-12-22
+  - common/
+updated: 2026-12-24
 ---
 
 # Provider Contract
 
-The `api` module is what integrating plugins compile against
-(`io.github.mcoriax:mcidentity-cosmetic-api`). Treat it as a published surface.
+`common/.../MCIdentityCosmeticProvider` is the whole API. Other plugins load it from
+Bukkit's services manager; `MCIdentityCosmeticPlugin` registers it in `onEnable` and
+unregisters it in `onDisable` before storage stops. The `api` module
+(`io.github.mcoriax:mcidentity-cosmetic-api`) holds the model and the storage contract.
+
+## The API file
+
+* Each function has at most one guard and one call, and returns. No loop, stream, cache,
+  log or file access. `MCIdentityCosmeticProviderTest` reads the source and enforces it.
+* The Javadoc there is the only description of a function.
+* Functions: `getCosmetics`, `saveSkin`, `saveAura`. A null UUID throws
+  `NullPointerException`.
 
 ## Standards
 
-* **Pure Java.** No Bukkit, Folia or MCIdentity type crosses this boundary
+* **Pure Java.** No Bukkit, Folia or MCIdentity type crosses the `api` boundary
   ([[module-isolation]]).
-* **Async.** `CosmeticProvider` returns a `CompletableFuture` for every operation
-  (`getCosmetics`, `saveSkin`, `saveAura`). `IMCIdentityCosmeticDB` extends it for the
-  storage backends with `initializeSchema` and `shutdown`.
+* **Async.** Every function returns a `CompletableFuture`. `IMCIdentityCosmeticDB` declares
+  the same three operations for the backends, with `initializeSchema` and `shutdown`.
 * **One write per field.** There is no combined save, so saving a skin cannot clear an aura.
 * **Player-keyed.** Every method takes the player's own UUID
   ([[cosmetic-data-model]]).

@@ -11,7 +11,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * In-memory state and the storage backend factory.
+ * The storage backend factory.
  *
  * <p>Pure Java: it takes the connection settings as a plain map so the bukkit
  * layer can read them from {@code config.yml} without this module ever seeing a

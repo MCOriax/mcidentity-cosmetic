@@ -1,16 +1,14 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
-import io.github.mcoriax.mcidentity.api.model.ActiveProfessionSession;
-import io.github.mcoriax.mcidentity.common.MCIdentityManager;
-import io.github.mcoriax.mcidentitycosmetic.api.CosmeticProvider;
+import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
+import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
@@ -34,7 +32,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 /**
- * Proves the worn profession in MCIdentity's memory gates every read and write,
+ * Proves the worn profession in MCIdentity gates every read and write,
  * and that a change saves only the field it names.
  */
 class MCIdentityCosmeticServiceTest {
@@ -43,9 +41,10 @@ class MCIdentityCosmeticServiceTest {
 
     private final Plugin plugin = mock(Plugin.class);
     private final Player player = mock(Player.class);
-    private final CosmeticProvider provider = mock(CosmeticProvider.class);
+    private final MCIdentityCosmeticProvider provider = mock(MCIdentityCosmeticProvider.class);
+    private final MCIdentityProvider identity = mock(MCIdentityProvider.class);
     private final PlatformScheduler scheduler = mock(PlatformScheduler.class);
-    private final MCIdentityCosmeticService service = new MCIdentityCosmeticService(plugin, scheduler, provider);
+    private final MCIdentityCosmeticService service = new MCIdentityCosmeticService(plugin, scheduler, identity, provider);
 
     @BeforeEach
     void setUp() {
@@ -59,13 +58,8 @@ class MCIdentityCosmeticServiceTest {
         }).when(scheduler).runForEntity(eq(player), any());
     }
 
-    @AfterEach
-    void tearDown() {
-        MCIdentityManager.removeSession(PLAYER);
-    }
-
-    private static void wear(String profession) {
-        MCIdentityManager.cacheSession(new ActiveProfessionSession(PLAYER, profession, null, null, 20, 20, 20));
+    private void wear(String profession) {
+        when(identity.getActiveProfession(PLAYER)).thenReturn(java.util.Optional.of(profession));
     }
 
     @Test

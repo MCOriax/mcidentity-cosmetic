@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents;
 
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
+import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticPlugin;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.tools.CosmeticToolPort;
@@ -22,14 +23,17 @@ public final class BukkitCosmeticToolPort implements CosmeticToolPort {
 
     private final MCIdentityCosmeticPlugin plugin;
     private final MCIdentityCosmeticService service;
+    private final MCIdentityCosmeticProvider provider;
 
     /**
      * @param plugin  This plugin, checked for being enabled and storage-ready on each call.
      * @param service The runtime facade the commands and the GUI also use.
      */
-    public BukkitCosmeticToolPort(MCIdentityCosmeticPlugin plugin, MCIdentityCosmeticService service) {
+    public BukkitCosmeticToolPort(MCIdentityCosmeticPlugin plugin, MCIdentityCosmeticService service,
+                                  MCIdentityCosmeticProvider provider) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
         this.service = Objects.requireNonNull(service, "service");
+        this.provider = Objects.requireNonNull(provider, "provider");
     }
 
     @Override
@@ -48,6 +52,6 @@ public final class BukkitCosmeticToolPort implements CosmeticToolPort {
             return CompletableFuture.failedFuture(
                     new IllegalStateException("MCIdentityCosmetic storage is not ready"));
         }
-        return service.provider().getCosmetics(playerUuid);
+        return provider.getCosmetics(playerUuid);
     }
 }
