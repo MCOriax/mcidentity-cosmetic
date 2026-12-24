@@ -17,10 +17,6 @@ commit them.
 Written to `plugins/MCIdentityCosmetic/config.yml` on first start.
 
 ```yaml
-# Master switch. The plugin generates no data files and registers nothing
-# until this is turned on.
-enable: false
-
 # Storage backend for cosmetics.
 # type: sqlite (default, zero configuration local file), mysql, postgresql,
 # mongodb, or central (the MCIdentity central REST server configured below).

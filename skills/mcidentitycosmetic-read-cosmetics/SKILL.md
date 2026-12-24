@@ -98,8 +98,7 @@ if (getServer().getPluginManager().isPluginEnabled("MCIdentityCosmetic")) {
 
 ## Without MCIdentityCosmetic
 
-The class is never created, so your plugin runs as before. `load` gives `null` while MCIdentityCosmetic is not enabled. Its `config.yml` ships with `enable: false`, so
-that is the default.
+The class is never created, so your plugin runs as before. `load` gives `null` while MCIdentityCosmetic is not enabled.
 
 ## Verification
 
