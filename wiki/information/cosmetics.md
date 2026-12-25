@@ -32,8 +32,8 @@ appearance.
 
 ## About the skin value
 
-* It is an opaque Base64 texture string owned by the client and Mojang's session
-  service. This plugin carries it; it does not parse or validate its contents.
+* It is a Base64 head texture. It must name a skin on `textures.minecraft.net`, the only
+  server the client loads skins from. Any other text is refused.
 * It is long, so it is stored in a `TEXT` column rather than a bounded `VARCHAR`,
   and is never logged in full.
 * An absent skin means "use the default", not "invalid".

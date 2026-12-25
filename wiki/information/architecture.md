@@ -55,7 +55,7 @@ this plugin reads from it is the profession the player wears. It never reads or 
 core table. MCIdentity also supplies the code its add-ons share: the database worker, the
 central server client, and the connection retry.
 
-[MCLibs](https://github.com/MCEngine/plugin-libs) is the other hard dependency. It supplies
+[MCLibs](https://github.com/MCEngine/mclibs) is the other hard dependency. It supplies
 the scheduler, the chat messages and the AI contract. Neither plugin is copied into the jar.
 
 ## Threading

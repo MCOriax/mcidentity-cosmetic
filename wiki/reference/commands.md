@@ -10,8 +10,8 @@ the `/cosmetic help` text only offer what the sender may run.
 |---|---|---|---|
 | `/cosmetic` | Open the Cosmetic GUI with your skin and aura. | `mcoriax.mcidentity.cosmetic.command.use` | everyone |
 | `/cosmetic info` | Show the skin and aura you wear. | `mcoriax.mcidentity.cosmetic.command.info` | everyone |
-| `/cosmetic skin <texture_base64\|clear>` | Set or clear your skin. | `mcoriax.mcidentity.cosmetic.command.skin` | `op` |
-| `/cosmetic aura <code\|clear>` | Set or clear your aura. | `mcoriax.mcidentity.cosmetic.command.aura` | `op` |
+| `/cosmetic skin <texture_base64\|clear>` | Set or clear your skin. Only a head texture of Mojang is accepted. | `mcoriax.mcidentity.cosmetic.command.skin` | `op` |
+| `/cosmetic aura <code\|clear>` | Set or clear your aura. A code has at most 255 letters, digits, `_`, `.`, `:` and `-`. | `mcoriax.mcidentity.cosmetic.command.aura` | `op` |
 | `/cosmetic version check` | Checks for a newer version, see [Version check](#version-check). | `mcoriax.mcidentity.cosmetic.command.version` | `op` |
 
 The Cosmetic GUI is display-only: it never changes a cosmetic. Clicking the skin or

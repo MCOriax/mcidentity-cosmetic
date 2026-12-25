@@ -41,7 +41,7 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     /**
      * Creates a client for the given central server.
      * @param baseUrl The base URL of the central server, e.g. {@code https://server.com}.
-     * @param token The bearer token matching the server's read-write credential.
+     * @param token An issued {@code mcc_} key, or the master key.
      * @param timeoutSeconds The connect and request timeout in seconds.
      */
     public MCIdentityCosmeticCentralServer(String baseUrl, String token, int timeoutSeconds) {
@@ -68,7 +68,7 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     public CompletableFuture<Void> saveSkin(UUID playerUuid, String skin) {
         JsonObject body = new JsonObject();
         body.addProperty("skin", skin);
-        return http.write("PUT", cosmeticsPath(playerUuid), body);
+        return save(playerUuid, body);
     }
 
     /** {@inheritDoc} */
@@ -76,7 +76,7 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     public CompletableFuture<Void> saveAura(UUID playerUuid, String aura) {
         JsonObject body = new JsonObject();
         body.addProperty("aura", aura);
-        return http.write("PUT", cosmeticsPath(playerUuid), body);
+        return save(playerUuid, body);
     }
 
     /** Waits for the running requests, then closes the connections. */
@@ -86,6 +86,20 @@ public class MCIdentityCosmeticCentralServer implements IMCIdentityCosmeticDB {
     }
 
     // --- Internal helpers ---
+
+    /**
+     * Sends a change and fails when the server did not make it.
+     * @param playerUuid The player's UUID.
+     * @param body The field that changes.
+     * @return A future that completes when saved.
+     */
+    private CompletableFuture<Void> save(UUID playerUuid, JsonObject body) {
+        return http.send("PUT", cosmeticsPath(playerUuid), body).thenAccept(response -> {
+            if (response.statusCode() / 100 != 2) {
+                throw new IllegalStateException("The central server answered HTTP " + response.statusCode());
+            }
+        });
+    }
 
     /**
      * Builds the path of a player's cosmetics resource.

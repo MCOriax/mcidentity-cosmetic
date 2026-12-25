@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit.listeners;
 
 import io.github.mcoriax.mcidentitycosmetic.bukkit.gui.CosmeticGuiLayout;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.gui.CosmeticMenu;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -8,6 +9,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.inventory.Inventory;
 
 import static io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.MESSAGES;
 
@@ -27,7 +29,7 @@ public final class CosmeticGuiListener implements Listener {
      */
     @EventHandler(priority = EventPriority.HIGH)
     public void onInventoryClick(InventoryClickEvent event) {
-        if (!isCosmeticGui(event.getView().getTitle())) {
+        if (!isCosmeticGui(event.getInventory())) {
             return;
         }
         event.setCancelled(true);
@@ -60,17 +62,12 @@ public final class CosmeticGuiListener implements Listener {
      */
     @EventHandler(priority = EventPriority.HIGH)
     public void onInventoryDrag(InventoryDragEvent event) {
-        if (isCosmeticGui(event.getView().getTitle())) {
+        if (isCosmeticGui(event.getInventory())) {
             event.setCancelled(true);
         }
     }
 
-    /**
-     * Whether an inventory title identifies the cosmetic menu.
-     * @param title The inventory title.
-     * @return True when this listener owns the menu.
-     */
-    private boolean isCosmeticGui(String title) {
-        return CosmeticGuiLayout.TITLE.equals(title);
+    private static boolean isCosmeticGui(Inventory inventory) {
+        return inventory.getHolder() instanceof CosmeticMenu;
     }
 }

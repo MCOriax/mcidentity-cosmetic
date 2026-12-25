@@ -14,11 +14,13 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -52,6 +54,11 @@ class MCIdentityCosmeticCentralServerTest {
     private volatile long responseDelayMillis;
 
     /**
+     * Whether the stub refuses every request.
+     */
+    private volatile boolean refuses;
+
+    /**
      * Client under test, pointed at the stub server.
      */
     private MCIdentityCosmeticCentralServer client;
@@ -73,7 +80,7 @@ class MCIdentityCosmeticCentralServerTest {
                 Thread.currentThread().interrupt();
             }
             String response = respond(exchange.getRequestMethod(), path);
-            int status = path.equals("/health") || !response.isEmpty() ? 200 : 204;
+            int status = refuses ? 500 : path.equals("/health") || !response.isEmpty() ? 200 : 204;
             byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
             exchange.sendResponseHeaders(status, status == 204 ? -1 : bytes.length);
             if (status != 204) {
@@ -162,6 +169,15 @@ class MCIdentityCosmeticCentralServerTest {
         JsonObject json = JsonParser.parseString(first("PUT").body()).getAsJsonObject();
         assertEquals("flame", json.get("aura").getAsString());
         assertFalse(json.has("skin"));
+    }
+
+    /**
+     * A write the server refused is not reported as done.
+     */
+    @Test
+    void aRefusedWriteFails() {
+        refuses = true;
+        assertThrows(CompletionException.class, () -> client.saveSkin(UUID.randomUUID(), "alex").join());
     }
 
     /**

@@ -96,11 +96,13 @@ if (getServer().getPluginManager().isPluginEnabled("MCIdentityCosmetic")) {
 
    - `CompletableFuture<Void> saveAura(UUID playerUuid, String aura)`. A null UUID throws `NullPointerException`.
    - `null` clears the aura. A blank text reads back as no aura. The skin is not changed.
-   - Any code is accepted; there is no list of auras. Keep it to 255 characters at most, because MySQL and PostgreSQL reject more.
-   - A failed write is logged as a warning and the future still completes. Read it back with
-     `getCosmetics(playerUuid)` (a future with `Cosmetics(String skin, String aura)`) when you must be sure.
+   - There is no list of auras. A code has at most 255 letters, digits and the characters `_ . : -`; any other value
+     throws `IllegalArgumentException`.
+   - The future fails when the storage failed. `getCosmetics(playerUuid)` gives a future with
+     `Cosmetics(String skin, String aura)`.
    - Call it from any thread. The future completes on a storage thread.
-   - Two writes of the same field for one player within milliseconds can be stored in either order.
+   - Two writes of the same field for one player within milliseconds can be stored in either order, so
+     wait for the first future.
 
 ## Without MCIdentityCosmetic
 

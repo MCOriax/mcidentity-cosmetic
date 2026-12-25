@@ -9,7 +9,7 @@ related:
   - "[[schema-migrations]]"
 source-paths:
   - common/
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Cosmetic Data Model
@@ -38,5 +38,7 @@ MongoDB stores `skin` and `aura` in a collection of the same name, with the UUID
 * **Absent means "none".** A missing row or a null column is the normal state for a fresh
   player; render the default.
 * **The skin is a long Base64 blob.** Keep it in a `TEXT` column and never log it in full.
-* **Do not validate the skin's contents.** It is an opaque texture string; this plugin only
-  carries it.
+* **Values are checked once, in `CosmeticValues`.** A skin names a texture on
+  `textures.minecraft.net`. An aura is at most 255 letters, digits, `_`, `.`, `:` or `-`.
+* **One change per player at a time.** `MCIdentityCosmeticService` answers `CHANGE_PENDING`
+  until the first change is stored, so two changes keep their order.

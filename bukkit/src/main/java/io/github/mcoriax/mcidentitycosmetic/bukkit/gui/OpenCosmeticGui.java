@@ -3,7 +3,6 @@ package io.github.mcoriax.mcidentitycosmetic.bukkit.gui;
 import io.github.mcengine.mclibs.bukkit.message.Messages;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -41,7 +40,7 @@ public final class OpenCosmeticGui {
      * @return The rendered inventory.
      */
     private static Inventory build(Cosmetics cosmetics) {
-        Inventory gui = Bukkit.createInventory(null, CosmeticGuiLayout.SIZE, CosmeticGuiLayout.TITLE);
+        Inventory gui = new CosmeticMenu().getInventory();
 
         ItemStack filler = item(Material.BLACK_STAINED_GLASS_PANE, "", null);
         for (int i = 0; i < CosmeticGuiLayout.SIZE; i++) {

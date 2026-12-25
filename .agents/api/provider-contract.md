@@ -10,7 +10,7 @@ related:
 source-paths:
   - api/
   - common/
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Provider Contract
@@ -26,7 +26,8 @@ unregisters it in `stop` before storage stops. The `api` module
   log or file access. `MCIdentityCosmeticProviderTest` reads the source and enforces it.
 * The Javadoc there is the only description of a function.
 * Functions: `getCosmetics`, `saveSkin`, `saveAura`. A null UUID throws
-  `NullPointerException`.
+  `NullPointerException`, and a skin or aura that `CosmeticValues` refuses throws
+  `IllegalArgumentException`.
 
 ## Standards
 

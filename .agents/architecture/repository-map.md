@@ -9,7 +9,7 @@ related:
 source-paths:
   - settings.gradle
   - bukkit/
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Repository Map
@@ -21,7 +21,7 @@ Where each class lives, the runtime entry points and the tests. Human narrative:
 | Module | Holds |
 |---|---|
 | `api` | `db/IMCIdentityCosmeticDB` (the storage contract) and the `Cosmetics` record. |
-| `common` | `MCIdentityCosmeticManager` (backend factory), `MCIdentityCosmeticProvider` (the one API file), the backends under `db/` (`SQLiteDB`, `MySQLDB`, `PostgreSQLDB`, `MongoDB`, over `AbstractSqlCosmeticDB`, `AbstractServerSqlCosmeticDB` and `CosmeticSchema`), and `central/MCIdentityCosmeticCentralServer`. |
+| `common` | `MCIdentityCosmeticManager` (backend factory), `MCIdentityCosmeticProvider` (the one API file), `CosmeticValues` (what a skin and an aura may be), the backends under `db/` (`SQLiteDB`, `MySQLDB`, `PostgreSQLDB`, `MongoDB`, over `AbstractSqlCosmeticDB`, `AbstractServerSqlCosmeticDB` and `CosmeticSchema`), and `central/MCIdentityCosmeticCentralServer`. |
 | `tools` | Pure-Java AI tool `GetMyCosmeticsTool` on the MCLibs agent contract, and `CosmeticToolPort`, what it needs from the server. Shaded, not published. |
 | `bukkit` | `MCIdentityCosmeticLifecycle` (dependency check, start and stop order), `MCIdentityCosmeticService` (worn-profession check, chat messages, saves), `commands/` (`MCIdentityCosmeticCommand` dispatching to one `CosmeticSubcommand` each), `gui/`, `listeners/`, `event/MCIdentityCosmeticSetEvent`, `permission/Permissions`, `storage/CosmeticStorage`, `bridge/mcagents/BukkitCosmeticToolPort`. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
 
@@ -40,6 +40,6 @@ Build and test commands are in [Build and Test MCIdentityCosmetic](../skills/bui
 
 JUnit 5, run by `./gradlew build`: `api` (`CosmeticsTest`), `common`
 (`SQLiteCosmeticRoundTripTest`, `MCIdentityCosmeticManagerTest`,
-`MCIdentityCosmeticCentralServerTest`, `MCIdentityCosmeticProviderTest`), `tools` (`GetMyCosmeticsToolTest`)
+`MCIdentityCosmeticCentralServerTest`, `MCIdentityCosmeticProviderTest`, `CosmeticValuesTest`), `tools` (`GetMyCosmeticsToolTest`)
 and `bukkit` (`MCIdentityCosmeticServiceTest`, `CosmeticStorageTest`, `PluginLinkingTest`,
 `PluginDescriptorTest`, and the command and permission tests). Human-facing test guide: `wiki/guides/testing.md`.

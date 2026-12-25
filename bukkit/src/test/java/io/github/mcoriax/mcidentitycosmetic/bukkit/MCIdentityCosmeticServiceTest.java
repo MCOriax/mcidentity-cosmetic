@@ -3,6 +3,7 @@ package io.github.mcoriax.mcidentitycosmetic.bukkit;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.SaveResult;
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
@@ -17,8 +18,6 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.contains;
@@ -65,8 +64,8 @@ class MCIdentityCosmeticServiceTest {
     @Test
     void withoutAWornProfessionNothingIsReadOrSaved() {
         service.withActiveCosmetics(player, "Wear a profession.", cosmetics -> fail("nothing to show"));
-        assertFalse(service.saveSkin(player, "texture").join());
-        assertFalse(service.saveAura(player, "ember").join());
+        assertEquals(SaveResult.REFUSED, service.saveSkin(player, "texture").join());
+        assertEquals(SaveResult.REFUSED, service.saveAura(player, "ember").join());
 
         verify(player).sendMessage(contains("Wear a profession."));
         verifyNoInteractions(provider);
@@ -93,13 +92,31 @@ class MCIdentityCosmeticServiceTest {
         try (MockedStatic<Bukkit> bukkit = mockStatic(Bukkit.class)) {
             bukkit.when(Bukkit::isPrimaryThread).thenReturn(true);
 
-            assertTrue(service.saveSkin(player, "texture").join());
+            assertEquals(SaveResult.SAVED, service.saveSkin(player, "texture").join());
             verify(provider).saveSkin(PLAYER, "texture");
             verifyNoMoreInteractions(provider);
 
-            assertTrue(service.saveAura(player, null).join());
+            assertEquals(SaveResult.SAVED, service.saveAura(player, null).join());
             verify(provider).saveAura(PLAYER, null);
             verifyNoMoreInteractions(provider);
+        }
+    }
+
+    @Test
+    void aSecondChangeWaitsAndAFailedOneIsReported() {
+        wear("miner");
+        CompletableFuture<Void> write = new CompletableFuture<>();
+        when(provider.saveAura(PLAYER, "ember")).thenReturn(write);
+
+        try (MockedStatic<Bukkit> bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(Bukkit::isPrimaryThread).thenReturn(true);
+
+            CompletableFuture<SaveResult> first = service.saveAura(player, "ember");
+            assertEquals(SaveResult.CHANGE_PENDING, service.saveAura(player, "ember").join());
+
+            write.completeExceptionally(new IllegalStateException("down"));
+            assertEquals(SaveResult.STORAGE_FAILED, first.join());
+            assertEquals(SaveResult.STORAGE_FAILED, service.saveAura(player, "ember").join());
         }
     }
 }
