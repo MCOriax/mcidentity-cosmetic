@@ -14,7 +14,7 @@ public final class CosmeticGuiLayout {
     public static final int SIZE = 9;
 
     /**
-     * The menu title, also used to recognise the menu on click.
+     * The menu title.
      */
     public static final String TITLE = "Cosmetic GUI";
 
