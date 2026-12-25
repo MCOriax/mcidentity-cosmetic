@@ -43,7 +43,7 @@ updated: 2026-12-24
 
 ## External Integrations
 
-- MCLibs, hard dependency (0.5.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
+- MCLibs, hard dependency (0.7.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
 - MCIdentity core, hard dependency (7.0.0 or newer): the worn profession and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MCAgents, MCMultiverse and MCRealm, soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 

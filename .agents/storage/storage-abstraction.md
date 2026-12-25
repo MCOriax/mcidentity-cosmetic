@@ -10,7 +10,7 @@ related:
 source-paths:
   - api/
   - common/
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Storage Abstraction
@@ -38,6 +38,8 @@ All persistence goes through `api/db/IMCIdentityCosmeticDB`. Callers go through
 * The three SQL backends share their query logic in `AbstractSqlCosmeticDB` (MySQL and
   PostgreSQL through `AbstractServerSqlCosmeticDB`). A subclass supplies only its
   connection and the statements whose syntax differs (DDL, insert-ignore, upserts).
+* The JDBC addresses come from `MCLibsProvider.mysqlUrl` and `postgresqlUrl`, which set the
+  time limits and TLS. MongoDB has a 30 second read limit, which the URI can change.
 * Table and column names come from `CosmeticSchema`; every value is a bound parameter. See
   [[sql-injection-prevention]].
 * Every SQL and MongoDB backend runs on the core's `DatabaseWorker`, which also owns the

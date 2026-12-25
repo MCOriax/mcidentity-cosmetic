@@ -40,8 +40,8 @@ Saves run in the background. When the server stops, the plugin waits for the sav
 still queued: up to ten seconds for a database, and the request timeout plus five
 seconds for the central server.
 
-A save that fails is logged in the console. The player is still told that the change
-was made.
+A save that fails is logged in the console, and the player is told that it was not saved.
+A player makes one change at a time: a second one waits until the first is stored.
 
 ## Drivers
 

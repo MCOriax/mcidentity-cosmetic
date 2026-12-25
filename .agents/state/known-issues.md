@@ -3,7 +3,7 @@ name: Known Issues
 description: Known bugs, limitations, and technical debt currently present in the mcidentity-cosmetic repository.
 tags:
   - agents/state
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Known Issues
@@ -22,23 +22,9 @@ updated: 2026-12-22
 - **Workaround:** Review backend parity by hand ([[ci-pipeline]]).
 - **Evidence:** [[ci-pipeline]]
 
-## A failed save is reported as saved ^failed-save-reported
+## Two writes of another plugin can be stored out of order ^same-field-race
 
-- **Where:** `bukkit/.../MCIdentityCosmeticService.java`, `common/` backends
-- **Symptom:** A write that fails is logged but completes normally, so the player still reads that the skin or aura was updated.
-- **Workaround:** Look for `Database write failed` in the console, or the central server's one-line warning.
-- **Evidence:** [[safe-degradation]]
-
-## Two quick changes of one field can be stored out of order ^same-field-race
-
-- **Where:** MySQL, PostgreSQL, MongoDB and `central`
-- **Symptom:** These backends run several writes at once. Two saves of the same field for the same player within milliseconds can be stored in either order. A skin and an aura never affect each other, and SQLite writes in order.
-- **Workaround:** Repeat the command.
+- **Where:** `MCIdentityCosmeticProvider#saveSkin` and `#saveAura` on MySQL, PostgreSQL, MongoDB and `central`
+- **Symptom:** These backends run several writes at once. A plugin that saves the same field of the same player twice within milliseconds can see either value stored. `/cosmetic` is not affected: `MCIdentityCosmeticService` allows one change per player at a time.
+- **Workaround:** Wait for the future of the first write. The Javadoc says so. An order inside the plugin would need its own queue for a case no caller has.
 - **Evidence:** `AbstractServerSqlCosmeticDB` (`POOL_SIZE`), `MongoDB`
-
-## The menu is recognised by its title ^menu-by-title
-
-- **Where:** `bukkit/.../listeners/CosmeticGuiListener.java`
-- **Symptom:** Clicks are blocked in every inventory titled `Cosmetic GUI`, so a chest a player renamed to that text is locked too.
-- **Workaround:** Rename the chest.
-- **Evidence:** `CosmeticGuiListener`

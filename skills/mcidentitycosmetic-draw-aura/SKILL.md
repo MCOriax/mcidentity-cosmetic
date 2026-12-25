@@ -50,7 +50,7 @@ repositories {
 dependencies {
     compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.11.0'
     compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.11.0'
-    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.5.0'
+    compileOnly 'io.github.mcengine:plugin-libs-bukkit:0.7.0'
 }
 ```
 
