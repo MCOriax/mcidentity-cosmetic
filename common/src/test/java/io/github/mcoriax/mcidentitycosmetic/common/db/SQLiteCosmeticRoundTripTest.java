@@ -12,6 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.UUID;
+import java.util.concurrent.CompletionException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -125,6 +126,15 @@ class SQLiteCosmeticRoundTripTest {
         database.saveSkin(IDENTITY, blob).join();
 
         assertEquals(blob, database.getCosmetics(IDENTITY).join().skin());
+    }
+
+    @Test
+    @DisplayName("A write that failed is not reported as done")
+    void testFailedWriteReachesTheCaller(@TempDir Path tempDir) {
+        SQLiteDB unreachable = new SQLiteDB(tempDir.resolve("missing/cosmetics.db").toString());
+
+        assertThrows(CompletionException.class, () -> unreachable.saveSkin(IDENTITY, "texture-blob").join());
+        assertThrows(CompletionException.class, () -> unreachable.saveAura(IDENTITY, null).join());
     }
 
     @Test

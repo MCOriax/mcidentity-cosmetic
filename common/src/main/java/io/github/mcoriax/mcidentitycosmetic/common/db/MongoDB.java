@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.common.db;
 
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
@@ -14,6 +16,7 @@ import org.bson.Document;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
 /**
@@ -24,8 +27,8 @@ import java.util.logging.Logger;
  * guarantee the SQL backends get from their single-column upsert.</p>
  *
  * <p>Failure semantics mirror the SQL backends: reads resolve to
- * {@link Cosmetics#NONE} and writes complete normally after logging, while
- * {@link #initializeSchema()} completes exceptionally.</p>
+ * {@link Cosmetics#NONE}, and writes and {@link #initializeSchema()} complete
+ * exceptionally.</p>
  */
 public class MongoDB implements IMCIdentityCosmeticDB {
 
@@ -51,7 +54,10 @@ public class MongoDB implements IMCIdentityCosmeticDB {
      * @param dbName The database name.
      */
     public MongoDB(String uri, String dbName) {
-        this(MongoClients.create(uri), dbName);
+        // A connection that stopped answering must not hold a worker thread. The URI may set its own limit.
+        this(MongoClients.create(MongoClientSettings.builder()
+                .applyToSocketSettings(socket -> socket.readTimeout(30, TimeUnit.SECONDS))
+                .applyConnectionString(new ConnectionString(uri)).build()), dbName);
     }
 
     /**
@@ -136,10 +142,10 @@ public class MongoDB implements IMCIdentityCosmeticDB {
      * @return A future that completes when saved.
      */
     private CompletableFuture<Void> saveField(UUID playerUuid, String field, String value) {
-        return worker.write(() -> collection().updateOne(
+        return worker.writeOrThrow(() -> collection().updateOne(
                 Filters.eq("_id", playerUuid.toString()),
                 value == null ? Updates.unset(field) : Updates.set(field, value),
-                new UpdateOptions().upsert(true)));
+                new UpdateOptions().upsert(true)), "The cosmetic could not be saved");
     }
 
     /**

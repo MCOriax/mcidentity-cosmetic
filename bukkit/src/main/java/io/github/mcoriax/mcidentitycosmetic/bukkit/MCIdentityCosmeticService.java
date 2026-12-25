@@ -12,9 +12,13 @@ import org.bukkit.plugin.Plugin;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * The runtime facade every listener and command goes through.
@@ -30,10 +34,15 @@ public final class MCIdentityCosmeticService {
      */
     public static final Messages MESSAGES = Messages.of(ChatColor.LIGHT_PURPLE, "Cosmetic");
 
+    private static final Logger LOGGER = Logger.getLogger(MCIdentityCosmeticService.class.getName());
+
     private final Plugin plugin;
     private final PlatformScheduler scheduler;
     private final MCIdentityProvider identity;
     private final MCIdentityCosmeticProvider provider;
+
+    /** Players whose change is on its way to storage, so two changes keep their order. */
+    private final Set<UUID> saving = ConcurrentHashMap.newKeySet();
 
     /**
      * @param plugin         The owning plugin, used to fire events.
@@ -87,9 +96,9 @@ public final class MCIdentityCosmeticService {
      *
      * @param player The player performing the change.
      * @param skin   The Base64 head texture, or null to clear it.
-     * @return A future completing with true when the change was saved.
+     * @return A future completing with the outcome. It never fails.
      */
-    public CompletableFuture<Boolean> saveSkin(Player player, String skin) {
+    public CompletableFuture<SaveResult> saveSkin(Player player, String skin) {
         return save(player, MCIdentityCosmeticSetEvent.Kind.SKIN, skin);
     }
 
@@ -100,9 +109,9 @@ public final class MCIdentityCosmeticService {
      *
      * @param player The player performing the change.
      * @param aura   The aura system code, or null to clear it.
-     * @return A future completing with true when the change was saved.
+     * @return A future completing with the outcome. It never fails.
      */
-    public CompletableFuture<Boolean> saveAura(Player player, String aura) {
+    public CompletableFuture<SaveResult> saveAura(Player player, String aura) {
         return save(player, MCIdentityCosmeticSetEvent.Kind.AURA, aura);
     }
 
@@ -111,25 +120,46 @@ public final class MCIdentityCosmeticService {
      * @param player The player performing the change.
      * @param kind Which field is changing.
      * @param value The new value, or null to clear.
-     * @return A future completing with true when the change was saved.
+     * @return A future completing with the outcome. It never fails.
      */
-    private CompletableFuture<Boolean> save(Player player,
-                                            MCIdentityCosmeticSetEvent.Kind kind, String value) {
+    private CompletableFuture<SaveResult> save(Player player,
+                                               MCIdentityCosmeticSetEvent.Kind kind, String value) {
         UUID playerUuid = player.getUniqueId();
         if (wornProfession(playerUuid).isEmpty()) {
-            return CompletableFuture.completedFuture(false);
+            return CompletableFuture.completedFuture(SaveResult.REFUSED);
         }
 
         MCIdentityCosmeticSetEvent event =
                 new MCIdentityCosmeticSetEvent(player, playerUuid, kind, value);
         plugin.getServer().getPluginManager().callEvent(event);
         if (event.isCancelled()) {
-            return CompletableFuture.completedFuture(false);
+            return CompletableFuture.completedFuture(SaveResult.REFUSED);
         }
 
-        CompletableFuture<Void> write = kind == MCIdentityCosmeticSetEvent.Kind.SKIN
-                ? provider.saveSkin(playerUuid, value)
-                : provider.saveAura(playerUuid, value);
-        return write.thenApply(ignored -> true);
+        if (!saving.add(playerUuid)) {
+            return CompletableFuture.completedFuture(SaveResult.CHANGE_PENDING);
+        }
+        return CompletableFuture.completedFuture(playerUuid)
+                .thenCompose(uuid -> kind == MCIdentityCosmeticSetEvent.Kind.SKIN
+                        ? provider.saveSkin(uuid, value)
+                        : provider.saveAura(uuid, value))
+                .thenApply(done -> SaveResult.SAVED)
+                .exceptionally(error -> {
+                    LOGGER.log(Level.WARNING, "A cosmetic could not be saved", error);
+                    return SaveResult.STORAGE_FAILED;
+                })
+                .whenComplete((result, error) -> saving.remove(playerUuid));
+    }
+
+    /** The outcome of a change. */
+    public enum SaveResult {
+        /** The change is stored. */
+        SAVED,
+        /** The player wears no profession, or a plugin cancelled the change. */
+        REFUSED,
+        /** The last change of the player is still being stored. */
+        CHANGE_PENDING,
+        /** Storage failed. */
+        STORAGE_FAILED
     }
 }

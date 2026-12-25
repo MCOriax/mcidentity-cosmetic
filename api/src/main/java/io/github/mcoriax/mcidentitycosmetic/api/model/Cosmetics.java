@@ -8,8 +8,7 @@ package io.github.mcoriax.mcidentitycosmetic.api.model;
  * never "invalid".</p>
  *
  * @param skin The Base64 profile-property head texture, or null when none is
- *             set. Opaque to this plugin: it is owned by the client and Mojang's
- *             session service, carried here and never parsed.
+ *             set. It names a skin on Mojang's texture server.
  * @param aura The aura system code, or null when none is set.
  */
 public record Cosmetics(String skin, String aura) {

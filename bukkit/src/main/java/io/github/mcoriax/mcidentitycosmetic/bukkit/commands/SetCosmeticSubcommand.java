@@ -2,11 +2,14 @@ package io.github.mcoriax.mcidentitycosmetic.bukkit.commands;
 
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
+import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.SaveResult;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
+import io.github.mcoriax.mcidentitycosmetic.common.CosmeticValues;
 import org.bukkit.entity.Player;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
+import java.util.function.UnaryOperator;
 
 import static io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.MESSAGES;
 
@@ -32,7 +35,12 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
     /**
      * Saves a new value, or null to clear, on the player the player wears.
      */
-    private final BiFunction<Player, String, CompletableFuture<Boolean>> save;
+    private final BiFunction<Player, String, CompletableFuture<SaveResult>> save;
+
+    /**
+     * Checks a value, and throws an {@link IllegalArgumentException} that says what is wrong.
+     */
+    private final UnaryOperator<String> check;
 
     private final PlatformScheduler scheduler;
 
@@ -42,15 +50,17 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      * @param permission The node guarding this subcommand.
      * @param valueName  The name of the value argument in the usage line.
      * @param scheduler  Answers the player on their own thread.
+     * @param check      Checks a value before it is saved.
      * @param save       Saves the value on the player the player wears.
      */
     private SetCosmeticSubcommand(String article, String field, String permission, String valueName,
-                                  PlatformScheduler scheduler,
-                                  BiFunction<Player, String, CompletableFuture<Boolean>> save) {
+                                  PlatformScheduler scheduler, UnaryOperator<String> check,
+                                  BiFunction<Player, String, CompletableFuture<SaveResult>> save) {
         super(field, permission, "/cosmetic " + field + " <" + valueName + "|" + CLEAR + ">",
                 "set or clear the " + field, "Only a player can change " + article + ".");
         this.field = field;
         this.scheduler = scheduler;
+        this.check = check;
         this.save = save;
     }
 
@@ -62,7 +72,7 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      */
     static SetCosmeticSubcommand skin(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
         return new SetCosmeticSubcommand("a skin", "skin", Permissions.SKIN, "texture_base64",
-                scheduler, service::saveSkin);
+                scheduler, CosmeticValues::skin, service::saveSkin);
     }
 
     /**
@@ -73,7 +83,7 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      */
     static SetCosmeticSubcommand aura(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
         return new SetCosmeticSubcommand("an aura", "aura", Permissions.AURA, "code",
-                scheduler, service::saveAura);
+                scheduler, CosmeticValues::aura, service::saveAura);
     }
 
     @Override
@@ -83,7 +93,13 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
             return;
         }
 
-        String value = CLEAR.equalsIgnoreCase(args[1]) ? null : args[1];
+        String value;
+        try {
+            value = CLEAR.equalsIgnoreCase(args[1]) ? null : check.apply(args[1]);
+        } catch (IllegalArgumentException e) {
+            MESSAGES.error(player, e.getMessage());
+            return;
+        }
         String successMessage = value == null ? "Cleared your " + field + "." : "Updated your " + field + ".";
         report(player, save.apply(player, value), successMessage);
     }
@@ -94,13 +110,16 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      * @param result The pending change.
      * @param successMessage The message shown when it saved.
      */
-    private void report(Player player, CompletableFuture<Boolean> result, String successMessage) {
-        result.thenAccept(saved -> scheduler.runForEntity(player, () -> {
-            if (saved) {
-                MESSAGES.success(player, successMessage);
-            } else {
-                MESSAGES.error(player, "That cosmetic change was refused. "
+    private void report(Player player, CompletableFuture<SaveResult> result, String successMessage) {
+        result.thenAccept(outcome -> scheduler.runForEntity(player, () -> {
+            switch (outcome) {
+                case SAVED -> MESSAGES.success(player, successMessage);
+                case REFUSED -> MESSAGES.error(player, "That cosmetic change was refused. "
                         + "You may not be wearing a profession.");
+                case CHANGE_PENDING -> MESSAGES.error(player,
+                        "Your last change is still being saved. Try again in a moment.");
+                case STORAGE_FAILED -> MESSAGES.error(player,
+                        "Your " + field + " could not be saved. Try again later.");
             }
         }));
     }

@@ -20,8 +20,9 @@ import java.util.concurrent.CompletableFuture;
  *
  * <p>Every function may be called on any thread and none blocks. A future
  * completes on a storage thread, so go back to the player's thread before you use
- * the server API. When storage fails, a warning is logged: a read then gives
- * {@link Cosmetics#NONE} and a write still completes.</p>
+ * the server API. When storage fails, a read gives {@link Cosmetics#NONE} and logs
+ * a warning, and the future of a write fails. Two writes of one field for one player
+ * may be stored in either order: wait for the first one.</p>
  *
  * <p>These functions check no permission and no worn profession, and fire no
  * event. Only the {@code /cosmetic} command does.</p>
@@ -54,24 +55,26 @@ public class MCIdentityCosmeticProvider {
     /**
      * Stores the skin of a player and leaves the aura as it is.
      * @param playerUuid The player's UUID, not null.
-     * @param skin The Base64 head texture, or null to clear it. A blank text reads back as null.
-     * @return A future that completes once the write ran.
+     * @param skin The Base64 head texture, or null or blank to clear it.
+     * @return A future that completes once the value is stored. Fails when storage fails.
      * @throws NullPointerException When {@code playerUuid} is null.
+     * @throws IllegalArgumentException When the value is not a valid one.
      */
     public CompletableFuture<Void> saveSkin(UUID playerUuid, String skin) {
-        return database.saveSkin(Objects.requireNonNull(playerUuid, "playerUuid"), skin);
+        return database.saveSkin(Objects.requireNonNull(playerUuid, "playerUuid"), CosmeticValues.skin(skin));
     }
 
     /**
      * Stores the aura of a player and leaves the skin as it is.
      * @param playerUuid The player's UUID, not null.
-     * @param aura The aura code, or null to clear it. Any text is stored, at most 255 characters
-     *             (MySQL and PostgreSQL reject more). A blank text reads back as null.
-     * @return A future that completes once the write ran.
+     * @param aura The aura code, or null or blank to clear it. At most 255 letters, digits and
+     *             the characters {@code _ . : -}.
+     * @return A future that completes once the value is stored. Fails when storage fails.
      * @throws NullPointerException When {@code playerUuid} is null.
+     * @throws IllegalArgumentException When the value is not a valid one.
      */
     public CompletableFuture<Void> saveAura(UUID playerUuid, String aura) {
-        return database.saveAura(Objects.requireNonNull(playerUuid, "playerUuid"), aura);
+        return database.saveAura(Objects.requireNonNull(playerUuid, "playerUuid"), CosmeticValues.aura(aura));
     }
 
     /**

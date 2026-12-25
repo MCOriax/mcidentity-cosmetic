@@ -11,9 +11,8 @@ import java.util.concurrent.CompletableFuture;
  * <p>Five backends satisfy it: SQLite, MySQL, PostgreSQL, MongoDB and the
  * MCIdentity central REST server. Callers never see which one is configured.</p>
  *
- * <p>A read that fails gives {@link Cosmetics#NONE} and a write that fails
- * completes normally; both are logged. Only {@link #initializeSchema()} reports
- * its failure.</p>
+ * <p>A read that fails gives {@link Cosmetics#NONE} and is logged. A write that
+ * fails completes exceptionally.</p>
  */
 public interface IMCIdentityCosmeticDB {
 
@@ -28,7 +27,7 @@ public interface IMCIdentityCosmeticDB {
      * Saves the skin and leaves the aura as it is. There is no combined write, so one can never clear the other.
      * @param playerUuid The player's UUID.
      * @param skin The Base64 head texture, or null to clear it.
-     * @return A future that completes when the write ran.
+     * @return A future that completes when the value is stored.
      */
     CompletableFuture<Void> saveSkin(UUID playerUuid, String skin);
 
@@ -36,7 +35,7 @@ public interface IMCIdentityCosmeticDB {
      * Saves the aura and leaves the skin as it is.
      * @param playerUuid The player's UUID.
      * @param aura The aura code, or null to clear it.
-     * @return A future that completes when the write ran.
+     * @return A future that completes when the value is stored.
      */
     CompletableFuture<Void> saveAura(UUID playerUuid, String aura);
 

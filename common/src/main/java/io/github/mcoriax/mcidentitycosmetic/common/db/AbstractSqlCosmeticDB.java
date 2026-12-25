@@ -22,8 +22,7 @@ import java.util.logging.Logger;
  * connection pool is required and the game thread is never blocked.</p>
  *
  * <p>Failure semantics: reads resolve to {@link Cosmetics#NONE} after logging
- * and writes complete normally after logging, while {@link #initializeSchema()}
- * completes exceptionally so callers can retry.</p>
+ * and writes and {@link #initializeSchema()} complete exceptionally.</p>
  */
 public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
 
@@ -167,23 +166,13 @@ public abstract class AbstractSqlCosmeticDB implements IMCIdentityCosmeticDB {
         if (!CosmeticSchema.COLUMNS.contains(column)) {
             throw new IllegalArgumentException("Unsupported cosmetics column: " + column);
         }
-        return runAsync(conn -> {
+        return runAsyncOrThrow(conn -> {
             try (PreparedStatement ps = conn.prepareStatement(upsertCosmeticSql(column))) {
                 ps.setString(1, playerUuid.toString());
                 ps.setString(2, value);
                 ps.executeUpdate();
             }
-        });
-    }
-
-    /**
-     * Runs a connection-scoped write asynchronously, logging any SQL failure
-     * without failing the returned future.
-     * @param action The action to run with an open connection.
-     * @return A future that completes once the write finishes.
-     */
-    protected CompletableFuture<Void> runAsync(SqlConsumer action) {
-        return worker.write(withConnection(action));
+        }, "The cosmetic could not be saved");
     }
 
     /**

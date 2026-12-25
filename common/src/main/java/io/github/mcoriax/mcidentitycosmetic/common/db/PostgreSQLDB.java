@@ -1,5 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.common.db;
 
+import io.github.mcengine.mclibs.common.MCLibsProvider;
+
 import java.sql.SQLException;
 
 /**
@@ -18,10 +20,12 @@ public class PostgreSQLDB extends AbstractServerSqlCosmeticDB {
      * @param database The database name.
      * @param username The connection username.
      * @param password The connection password.
+     * @param verifyTls Whether to refuse a server without a valid certificate.
      */
-    public PostgreSQLDB(String host, int port, String database, String username, String password) {
+    public PostgreSQLDB(String host, int port, String database, String username, String password,
+                        boolean verifyTls) {
         super("MCIdentityCosmetic-PostgreSQL", "org.postgresql.Driver",
-                "jdbc:postgresql://" + host + ":" + port + "/" + database, username, password);
+                MCLibsProvider.postgresqlUrl(host, port, database, verifyTls), username, password);
     }
 
     /**
