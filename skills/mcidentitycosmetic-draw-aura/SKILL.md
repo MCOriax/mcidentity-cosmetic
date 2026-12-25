@@ -48,8 +48,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.11.0'
-    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.11.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.12.0'
+    compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.12.0'
     compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.0'
 }
 ```
@@ -162,7 +162,7 @@ getServer().getPluginManager().registerEvents(new AuraPainter(this), this);
    - The aura stays stored when the player wears no profession.
    - To react faster to `/cosmetic aura`, also listen to
      `io.github.mcoriax.mcidentitycosmetic.bukkit.event.MCIdentityCosmeticSetEvent` (artifact
-     `io.github.mcoriax:mcidentity-cosmetic-bukkit:0.11.0`). Use `@EventHandler(priority = EventPriority.MONITOR,
+     `io.github.mcoriax:mcidentity-cosmetic-bukkit:0.12.0`). Use `@EventHandler(priority = EventPriority.MONITOR,
      ignoreCancelled = true)`, check `getKind() == MCIdentityCosmeticSetEvent.Kind.AURA`, and take `getValue()`
      (`null` means cleared). It fires before the value is stored, so do not read storage in the handler.
      The `/cosmetic` command is the only thing that fires it.
