@@ -18,7 +18,7 @@ updated: 2026-12-25
 
 | Plugin | Declared | Supplies |
 |---|---|---|
-| `MCLibs` 0.7.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
+| `MCLibs` 0.8.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
 | `MCIdentity` 7.0.0 or newer | `depend` in `plugin.yml` | The worn profession and the storage helpers |
 
 * The server refuses to load this plugin when one is missing.
