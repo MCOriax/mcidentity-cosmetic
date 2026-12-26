@@ -4,10 +4,10 @@
 
 * **Java 25** or newer.
 * A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.3` or `26.4` API line.
-* **MCLibs 0.8.0 or newer**, a hard dependency.
+* **MCLibs 0.9.0 or newer**, a hard dependency.
 * **MCIdentity 7.0.0 or newer**, a hard dependency. On an older one this plugin logs an
   error and disables itself.
-* **MCAgents 7.0.0 or newer**, only for the AI tool.
+* **MCAgents 9.0.0 or newer**, only for the AI tool.
 
 No external database is required by default — SQLite works out of the box.
 
@@ -15,8 +15,7 @@ No external database is required by default — SQLite works out of the box.
 
 1. Place `MCIdentityCosmetic-<version>.jar` into the server's `plugins/` folder,
    alongside MCLibs and MCIdentity.
-2. Restart the server. The plugin writes `plugins/MCIdentityCosmetic/config.yml` and
-   uses a SQLite file.
+2. Restart the server. The plugin runs at once and uses a SQLite file.
 3. To use another storage, set `database.type` in that file and restart.
 
 The same universal jar runs on all three platforms; the server type is detected

@@ -26,9 +26,15 @@ and an aura (a system code). It stays the same whichever profession you wear.
 ./gradlew :bukkit:shadowJar      # build the universal shaded jar
 ```
 
-Drop the resulting jar into `plugins/` alongside MCLibs 0.8.0 and MCIdentity
+Drop the resulting jar into `plugins/` alongside MCLibs 0.9.0 and MCIdentity
 7.0.0 or newer and restart the server. The default SQLite backend needs
 no configuration.
+
+## Ask the AI
+
+`/cosmetic ask <text>` asks the AI one question, and `/cosmetic chat` starts a conversation. The AI gets only the tools of MCIdentityCosmetic that you
+may use, so an answer costs few tokens. Operators can change settings this way too. It needs MCAgents and MCAgentsChat. See
+[Ask the AI](wiki/reference/commands.md#ask-the-ai) and [the settings](wiki/environments/env.md).
 
 ## Documentation
 

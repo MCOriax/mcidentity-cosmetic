@@ -9,7 +9,7 @@ related:
 source-paths:
   - bukkit/src/main/resources/plugin.yml
   - bukkit/
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Plugin Dependencies
@@ -18,7 +18,7 @@ updated: 2026-12-25
 
 | Plugin | Declared | Supplies |
 |---|---|---|
-| `MCLibs` 0.8.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
+| `MCLibs` 0.9.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
 | `MCIdentity` 7.0.0 or newer | `depend` in `plugin.yml` | The worn profession and the storage helpers |
 
 * The server refuses to load this plugin when one is missing.
@@ -31,7 +31,7 @@ updated: 2026-12-25
 
 ## Soft
 
-`softdepend: [MCAgents, MCMultiverse, MCRealm]`. MCAgents 7.0.0 or newer receives the
+`softdepend: [MCAgents, MCMultiverse, MCRealm]`. MCAgents 9.0.0 or newer receives the
 read-only `get_my_cosmetics` AI tool through the MCLibs `AgentServices`, which also
 resolves `global` values in the `agents` config block. An older MCAgents is ignored.
 MCMultiverse and MCRealm are listed only so they enable first when installed.

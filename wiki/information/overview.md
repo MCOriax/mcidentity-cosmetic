@@ -35,7 +35,7 @@ wearing, and stores its own data against the player's UUID.
 Unlike a skill of the [MCIdentitySkills](https://github.com/MCOriax/mcidentity-skills)
 add-on, which is stored on its item, cosmetics are **equipped state on a player** and
 must survive a relog. This plugin therefore owns its own storage, selected with
-`database.type` in `config.yml`:
+`database.type` in the settings:
 
 * **SQLite** (default) — a zero-configuration local file; works out of the box.
 * **MySQL** / MariaDB, **PostgreSQL**, **MongoDB** — for networks with an

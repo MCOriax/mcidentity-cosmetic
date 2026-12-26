@@ -2,10 +2,12 @@ package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcengine.mclibs.api.agent.AgentAccess;
 import io.github.mcengine.mclibs.api.agent.Modality;
+import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
 import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
+import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
 import io.github.mcengine.mclibs.bukkit.version.PluginVersions;
 import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.bridge.mcagents.BukkitCosmeticToolPort;
@@ -61,7 +63,7 @@ final class MCIdentityCosmeticLifecycle {
             return;
         }
 
-        plugin.saveDefaultConfig();
+        PluginSettings.load(plugin);
 
         AgentAccess agents = AgentsConfig.access(plugin);
         plugin.getLogger().info("AI agent model: " + (agents.settings().globalModel(Modality.TEXT)
@@ -88,6 +90,7 @@ final class MCIdentityCosmeticLifecycle {
         command.setExecutor(executor);
         command.setTabCompleter(new MCIdentityCosmeticTabCompleter(executor.subcommands()));
         PluginVersions.enable(plugin, "cosmetic", Permissions.VERSION);
+        AgentCommands.enable(plugin, "cosmetic", "mcoriax.mcidentity.cosmetic.command");
         plugin.getServer().getPluginManager().registerEvents(new CosmeticGuiListener(), plugin);
 
         AgentServices.find(plugin).ifPresent(agent ->

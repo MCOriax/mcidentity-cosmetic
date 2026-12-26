@@ -4,7 +4,7 @@ main: io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticPlugin
 commands:
   cosmetic:
     description: Manage your skin and aura
-    usage: /cosmetic
+    usage: /cosmetic [info|skin|aura|ask|chat|version check]
 api-version: '1.20'
 folia-supported: true
 author: MCOriax
@@ -47,6 +47,9 @@ permissions:
       mcoriax.mcidentity.cosmetic.command.aura: true
       mcoriax.mcidentity.cosmetic.admin: true
       mcoriax.mcidentity.cosmetic.command.version: true
+      mcoriax.mcidentity.cosmetic.command.ask: true
+      mcoriax.mcidentity.cosmetic.command.chat: true
+      mcoriax.mcidentity.cosmetic.command.settings: true
 
   mcoriax.mcidentity.cosmetic.admin:
     description: Grants every administrative cosmetic command
@@ -55,6 +58,7 @@ permissions:
       mcoriax.mcidentity.cosmetic.command.skin: true
       mcoriax.mcidentity.cosmetic.command.aura: true
       mcoriax.mcidentity.cosmetic.command.version: true
+      mcoriax.mcidentity.cosmetic.command.settings: true
 
   # Legacy node from before the namespaced nodes; still honoured so existing
   # permission setups keep working. Prefer mcoriax.mcidentity.cosmetic.admin.
@@ -83,4 +87,16 @@ permissions:
 
   mcoriax.mcidentity.cosmetic.command.version:
     description: Check for a newer version with /cosmetic version check
+    default: op
+
+  mcoriax.mcidentity.cosmetic.command.ask:
+    description: Ask the AI about MCIdentityCosmetic with /cosmetic ask. Needs MCAgentsChat.
+    default: true
+
+  mcoriax.mcidentity.cosmetic.command.chat:
+    description: Talk to the AI about MCIdentityCosmetic with /cosmetic chat. Needs MCAgentsChat.
+    default: true
+
+  mcoriax.mcidentity.cosmetic.command.settings:
+    description: Let the AI read and change the settings of MCIdentityCosmetic for you.
     default: op

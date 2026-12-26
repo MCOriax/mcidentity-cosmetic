@@ -1,6 +1,6 @@
 # AI Tools (MCAgents)
 
-When [MCAgents](https://github.com/MCPaimon/mcagents) 7.0.0 or newer is installed,
+When [MCAgents](https://github.com/MCPaimon/mcagents) 9.0.0 or newer is installed,
 MCIdentityCosmetic offers it an AI tool, so a player can ask the in-game AI what
 they are wearing.
 

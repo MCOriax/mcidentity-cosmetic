@@ -13,7 +13,7 @@ import java.io.File;
 import java.util.logging.Logger;
 
 /**
- * The life of the storage backend: it creates the one config.yml names, publishes
+ * The life of the storage backend: it creates the one the settings name, publishes
  * it as the provider, connects it, and closes it.
  */
 public final class CosmeticStorage {
@@ -35,10 +35,10 @@ public final class CosmeticStorage {
 
     /**
      * Creates the backend and starts connecting, until an attempt succeeds.
-     * @param config     The root of config.yml.
+     * @param config     The settings.
      * @param dataFolder The plugin's data folder, which holds the SQLite file.
      * @param agents     What the agent work of the plugin runs on.
-     * @return False when config.yml names no usable backend.
+     * @return False when the settings name no usable backend.
      */
     public boolean start(ConfigurationSection config, File dataFolder, AgentAccess agents) {
         String type = config.getString("database.type", "sqlite");

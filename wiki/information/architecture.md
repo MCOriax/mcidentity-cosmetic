@@ -10,7 +10,7 @@ packages sit under `io.github.mcoriax.mcidentitycosmetic`.
 |---|---|
 | `api` | Pure Java contracts: the cosmetic model and the persistence interface. |
 | `common` | `MCIdentityCosmeticProvider`, the API, and the storage backends. |
-| `bukkit` | The plugin on every server: the plugin class, the Cosmetic GUI, listeners, one handler per `/cosmetic` subcommand and the storage start-up. Holds `plugin.yml` and `config.yml`, and builds the server jar. |
+| `bukkit` | The plugin on every server: the plugin class, the Cosmetic GUI, listeners, one handler per `/cosmetic` subcommand and the storage start-up. Holds `plugin.yml` and `settings.yml`, and builds the server jar. |
 | `tools` | The AI tool, in pure Java on the MCLibs agent contract; see [AI Tools](../reference/ai-tools.md). |
 
 ## Storage architecture
@@ -23,7 +23,7 @@ carries the skill:
 * A cosmetic is the skin and aura a player has equipped. Equipped state has to survive a relog and follow the player, which
   an item cannot do.
 
-It creates and owns `identity_equipped_cosmetics`, selected with `database.type` in `config.yml`
+It creates and owns `identity_equipped_cosmetics`, selected with `database.type` in the settings
 across SQLite, MySQL, PostgreSQL, MongoDB, and the central REST server.
 
 ```text
