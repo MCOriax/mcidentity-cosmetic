@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of the mcidentity-cosmetic repository, including implemented capabilities, build and test health, and versions, as last verified.
 tags:
   - agents/state
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Project Status
@@ -21,21 +21,22 @@ updated: 2026-12-25
 - Self-contained skills: five under `skills/`, and the repository skills: complete
 - Publish and Release workflows: complete, see [Publish a Release](../skills/publish-release/SKILL.md)
 - `/cosmetic version check` and one check after every server start, through `PluginVersions` of MCLibs.
+- `/cosmetic ask` and `/cosmetic chat`, and settings in the database of MCLibs: complete, see [[0008-settings-from-mclibs]]
 
 ## Build and Test Health
 
 | Check | Command | Last Result | Verified |
 |-------|---------|-------------|----------|
-| Build and tests | `./gradlew build` | pass, 56 tests | 2026-12-25 |
+| Build and tests | `./gradlew build` | pass, 56 tests | 2026-12-26 |
 
 ## Versions and Environment
 
 - Project version 0.12.0: `project-version` in `gradle.properties`.
-- MCLibs compiled against, 0.8.0: the module `build.gradle` files.
+- MCLibs compiled against, 0.9.0: the module `build.gradle` files.
 - Core plugin compiled against, 7.4.1: `mcidentity-core-version` in `gradle.properties`.
 - Convention plugin `io.github.mcengine.build-logic` 0.5.1: `build.gradle` ([[gradle-multi-project-rules]]).
 - Java 25 toolchain through the convention plugin.
 
 ## Last Change
 
-- [[2026-12-25-security-audit|Security Audit]]
+- [[2026-12-26-settings-and-ask|Settings in the Database, Ask and Chat]]
