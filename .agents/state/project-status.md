@@ -32,11 +32,11 @@ updated: 2026-12-26
 ## Versions and Environment
 
 - Project version 0.13.0: `project-version` in `gradle.properties`.
-- MCLibs compiled against, 0.9.0: the module `build.gradle` files.
+- MCLibs compiled against, 0.13.0: the module `build.gradle` files.
 - Core plugin compiled against, 7.4.1: `mcidentity-core-version` in `gradle.properties`.
 - Convention plugin `io.github.mcengine.build-logic` 0.5.1: `build.gradle` ([[gradle-multi-project-rules]]).
 - Java 25 toolchain through the convention plugin.
 
 ## Last Change
 
-- [[2026-12-26-settings-command|Settings Command]]
+- [[2026-12-26-shared-platform-token|Shared Platform Token]]
