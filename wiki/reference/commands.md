@@ -17,6 +17,18 @@ the `/cosmetic help` text only offer what the sender may run.
 The Cosmetic GUI is display-only: it never changes a cosmetic. Clicking the skin or
 aura slot points at the matching command only when you hold that command's node.
 
+## Ask the AI
+
+| Command | Permission | What it does |
+| --- | --- | --- |
+| `/cosmetic ask <text>` | `mcoriax.mcidentity.cosmetic.command.ask` | Asks the AI one question or gives it one task. |
+| `/cosmetic chat [text]` | `mcoriax.mcidentity.cosmetic.command.chat` | Starts a conversation. Write in the chat, and type `exit` to end it. |
+
+These need MCAgents and MCAgentsChat. The AI gets only the tools of this plugin that you may use yourself, so an answer
+costs few tokens. It asks before it changes something, as your `/agents mode` says. Wait for an answer before you send
+the next message. Everyone has both permissions.
+Changing settings also needs `mcoriax.mcidentity.cosmetic.command.settings`, which operators have.
+
 ## Permissions
 
 | Node | Default | Grants |
@@ -44,4 +56,4 @@ once after every server start, and writes the result to the server log. A `/relo
 repeat it. The command needs `mcoriax.mcidentity.cosmetic.command.version`, which operators have by default.
 
 The repository is private, so the check needs a GitHub token that may read it. Put it in
-`version_check.token` of `config.yml`, or in the environment variable `GITHUB_TOKEN`.
+the setting `version_check.token`, or in the environment variable `GITHUB_TOKEN`.

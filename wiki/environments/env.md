@@ -12,9 +12,26 @@ GITHUB_TOKEN=your_github_token
 Credentials are read from the environment only. Never hardcode them, and never
 commit them.
 
-## config.yml
+## Settings
 
-Written to `plugins/MCIdentityCosmetic/config.yml` on first start.
+MCIdentityCosmetic has no `config.yml`. MCLibs keeps the settings of every plugin in one database, and all servers that
+share this database have the same settings. Without any setup, MCIdentityCosmetic runs on the defaults below.
+
+There are two ways to change a setting:
+
+* **Ask the AI:** `/cosmetic chat` or `/cosmetic ask <text>`, such as "keep the cosmetics in MySQL". This needs MCAgents and
+  MCAgentsChat, and the node `mcoriax.mcidentity.cosmetic.command.settings`, which operators have. The AI never gets a password, token or key:
+  you type it in the chat when you are asked, and it goes straight into the database, encrypted.
+* **By hand:** write only the keys you want to change into a new `plugins/MCIdentityCosmetic/config.yml` and restart. The plugin
+  moves them into the database and renames the file to `config.yml.moved`. An old `config.yml` moves the same way.
+
+A change counts after a restart. [Settings of every plugin](https://github.com/MCEngine/mclibs/blob/master/wiki/guides/settings.md)
+explains how servers share settings, the key file, and settings of one server only.
+
+When MCLibs uses a shared database that MCIdentityCosmetic supports, MCIdentityCosmetic keeps its data there too. Set `database.type` only when MCIdentityCosmetic should use
+another one.
+
+The defaults:
 
 ```yaml
 # Storage backend for cosmetics.
@@ -64,7 +81,7 @@ sends it.
 
 ## AI agent model and key
 
-The `agents` block chooses the AI model and the OpenRouter API key MCIdentityCosmetic's agent
+The `agents` block chooses the AI model and the API key MCIdentityCosmetic's agent
 work runs on:
 
 ```yaml
@@ -85,11 +102,10 @@ The nine modality keys (`text`, `image`, `video`, `speech`, `decisions`, `embedd
 `rerank`, `transcription`, `audio`) and `token` ship as `global`. Each is read on its own.
 
 - **`global`** means "whatever MCAgents is configured with", from the same key in the
-  `agents` block of `plugins/MCAgents/config.yml`. It is read at runtime, so a change in
-  MCAgents applies without touching this file. It needs MCAgents 7.0.0 or newer; without
+  settings of MCAgents. It is read at runtime, so a change in
+  MCAgents applies without a change here. It needs MCAgents 9.0.0 or newer; without
   it the value is blank.
-- **Any other value** is used as written: an OpenRouter model id such as
-  `openrouter/free` for a modality (lower-cased on read), or an OpenRouter API key for
+- **Any other value** is used as written: a model such as `openrouter/free`, or `{provider}:{model}` for another provider of MCAgents, for a modality, or an API key for
   `token`.
 - **A missing or blank value** counts as `global`. The old `agents.model` key is not read;
   use `text`.
@@ -104,4 +120,4 @@ Other plugins read the text model and the key from
 * This plugin's database is **its own**. Pointing it at the same server as the
   core plugin is fine — it still only creates and touches its own tables — but
   it is never required to share one.
-* The central server token is a secret. Never commit a filled-in `config.yml`.
+* The central server token is a secret.

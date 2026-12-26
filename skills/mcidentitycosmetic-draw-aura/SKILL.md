@@ -3,7 +3,7 @@ name: mcidentitycosmetic-draw-aura
 description: Lets another plugin draw the aura a player wears in MCIdentityCosmetic, which stores only the aura code. Use it when players should see an effect for their aura.
 metadata:
   tags: agents/skill plugin/mcidentitycosmetic
-  updated: "2026-12-24"
+  updated: "2026-12-26"
 ---
 
 # Draw the Aura of a Player
@@ -50,7 +50,7 @@ repositories {
 dependencies {
     compileOnly 'io.github.mcoriax:mcidentity-cosmetic-api:0.12.0'
     compileOnly 'io.github.mcoriax:mcidentity-cosmetic-common:0.12.0'
-    compileOnly 'io.github.mcengine:mclibs-bukkit:0.8.0'
+    compileOnly 'io.github.mcengine:mclibs-bukkit:0.9.0'
 }
 ```
 
