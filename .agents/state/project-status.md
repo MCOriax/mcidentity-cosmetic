@@ -22,6 +22,7 @@ updated: 2026-12-28
 - Publish and Release workflows: complete, see [Publish a Release](../skills/publish-release/SKILL.md)
 - `/cosmetic version check` and one check after every server start, through `PluginVersions` of MCLibs.
 - `/cosmetic ask` and `/cosmetic chat`, and settings in the database of MCLibs: complete, see [[0008-settings-from-mclibs]]
+- `/cosmetic log`, and every change in the event and audit log of MCLibs: complete, see [[2026-12-28-event-and-audit-log]]
 
 ## Build and Test Health
 
@@ -32,11 +33,11 @@ updated: 2026-12-28
 ## Versions and Environment
 
 - Project version 0.13.3: `project-version` in `gradle.properties`.
-- MCLibs compiled against, 0.13.0: the module `build.gradle` files.
+- MCLibs compiled against, 0.14.0: the module `build.gradle` files.
 - Core plugin compiled against, 7.4.1: `mcidentity-core-version` in `gradle.properties`.
 - Convention plugin `io.github.mcengine.build-logic` 0.5.1: `build.gradle` ([[gradle-multi-project-rules]]).
 - Java 25 toolchain through the convention plugin.
 
 ## Last Change
 
-- [[2026-12-28-command-visibility|Command Visibility]]
+- [[2026-12-28-event-and-audit-log|Event and Audit Log]]

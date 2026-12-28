@@ -2,9 +2,11 @@ package io.github.mcoriax.mcidentitycosmetic.bukkit.storage;
 
 import io.github.mcengine.mclibs.api.agent.AgentAccess;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
+import io.github.mcengine.mclibs.common.log.PluginLog;
 import io.github.mcoriax.mcidentity.bukkit.config.DatabaseOptions;
 import io.github.mcoriax.mcidentity.bukkit.storage.StorageRetry;
 import io.github.mcoriax.mcidentitycosmetic.api.db.IMCIdentityCosmeticDB;
+import io.github.mcoriax.mcidentitycosmetic.common.CosmeticLogEntries;
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticManager;
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
 import org.bukkit.configuration.ConfigurationSection;
@@ -20,6 +22,7 @@ public final class CosmeticStorage {
 
     private final PlatformScheduler scheduler;
     private final Logger logger;
+    private final PluginLog log;
     private IMCIdentityCosmeticDB database;
     private MCIdentityCosmeticProvider provider;
     private volatile StorageRetry connection;
@@ -27,10 +30,12 @@ public final class CosmeticStorage {
     /**
      * @param scheduler Repeats failed connection attempts.
      * @param logger    The plugin logger.
+     * @param log       Where every change is written.
      */
-    public CosmeticStorage(PlatformScheduler scheduler, Logger logger) {
+    public CosmeticStorage(PlatformScheduler scheduler, Logger logger, PluginLog log) {
         this.scheduler = scheduler;
         this.logger = logger;
+        this.log = log;
     }
 
     /**
@@ -43,8 +48,8 @@ public final class CosmeticStorage {
     public boolean start(ConfigurationSection config, File dataFolder, AgentAccess agents) {
         String type = config.getString("database.type", "sqlite");
         try {
-            database = MCIdentityCosmeticManager.createDatabase(type,
-                    DatabaseOptions.read(config, dataFolder, type, "mcidentitycosmetic.db"));
+            database = log.observe(IMCIdentityCosmeticDB.class, MCIdentityCosmeticManager.createDatabase(type,
+                    DatabaseOptions.read(config, dataFolder, type, "mcidentitycosmetic.db")), CosmeticLogEntries::describe);
         } catch (IllegalArgumentException e) {
             logger.severe(e.getMessage()
                     + " (supported: sqlite, mysql, postgresql, mongodb, central). Disabling...");

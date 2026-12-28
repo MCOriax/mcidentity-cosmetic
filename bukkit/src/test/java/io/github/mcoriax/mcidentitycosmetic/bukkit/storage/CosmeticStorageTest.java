@@ -4,6 +4,7 @@ import io.github.mcengine.mclibs.api.agent.AgentAccess;
 import io.github.mcengine.mclibs.api.agent.AgentsSettings;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformTask;
+import io.github.mcengine.mclibs.common.log.PluginLog;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -59,7 +60,7 @@ class CosmeticStorageTest {
             @Override public void flush() { }
             @Override public void close() { }
         });
-        storage = new CosmeticStorage(scheduler, logger);
+        storage = new CosmeticStorage(scheduler, logger, PluginLog.to(entry -> { }));
     }
 
     @AfterEach
