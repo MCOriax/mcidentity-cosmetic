@@ -9,7 +9,7 @@ updated: 2026-12-28
 # Project Status
 
 > [!abstract] Snapshot
-> `mcidentity-cosmetic` is at version 0.13.3. It lets a player wear a skin (head texture) and an aura through the MCIdentity core plugin on SpigotMC, PaperMC and Folia from one universal jar, storing them in `identity_equipped_cosmetics`.
+> `mcidentity-cosmetic` is at version 0.14.0. It lets a player wear a skin (head texture) and an aura through the MCIdentity core plugin on SpigotMC, PaperMC and Folia from one universal jar, storing them in `identity_equipped_cosmetics`.
 
 ## Implemented Capabilities
 
@@ -32,7 +32,7 @@ updated: 2026-12-28
 
 ## Versions and Environment
 
-- Project version 0.13.3: `project-version` in `gradle.properties`.
+- Project version 0.14.0: `project-version` in `gradle.properties`.
 - MCLibs compiled against, 0.14.0: the module `build.gradle` files.
 - Core plugin compiled against, 7.4.1: `mcidentity-core-version` in `gradle.properties`.
 - Convention plugin `io.github.mcengine.build-logic` 0.5.1: `build.gradle` ([[gradle-multi-project-rules]]).
