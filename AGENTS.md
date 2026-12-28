@@ -18,7 +18,7 @@ updated: 2026-12-24
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.5.1, which also brings Shadow (`build.gradle`)
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
-- Version 0.13.2 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.13.3 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
