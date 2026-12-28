@@ -4,7 +4,10 @@ main: io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticPlugin
 commands:
   cosmetic:
     description: Manage your skin and aura
-    usage: /cosmetic [info|skin|aura|ask|chat|version check]
+    # The server sends this line to everyone, so it names no subcommand. The help lists what the reader may use.
+    usage: /cosmetic help
+    # Any one of them is enough. The server hides the command from a player who has none.
+    permission: mcoriax.mcidentity.cosmetic.command.use;mcoriax.mcidentity.cosmetic.command.info;mcoriax.mcidentity.cosmetic.command.skin;mcoriax.mcidentity.cosmetic.command.aura;mcoriax.mcidentity.cosmetic.command.version;mcoriax.mcidentity.cosmetic.command.ask;mcoriax.mcidentity.cosmetic.command.chat
 api-version: '1.20'
 folia-supported: true
 author: MCOriax
