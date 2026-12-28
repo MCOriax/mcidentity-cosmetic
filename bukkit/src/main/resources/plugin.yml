@@ -7,7 +7,7 @@ commands:
     # The server sends this line to everyone, so it names no subcommand. The help lists what the reader may use.
     usage: /cosmetic help
     # Any one of them is enough. The server hides the command from a player who has none.
-    permission: mcoriax.mcidentity.cosmetic.command.use;mcoriax.mcidentity.cosmetic.command.info;mcoriax.mcidentity.cosmetic.command.skin;mcoriax.mcidentity.cosmetic.command.aura;mcoriax.mcidentity.cosmetic.command.version;mcoriax.mcidentity.cosmetic.command.ask;mcoriax.mcidentity.cosmetic.command.chat
+    permission: mcoriax.mcidentity.cosmetic.command.use;mcoriax.mcidentity.cosmetic.command.info;mcoriax.mcidentity.cosmetic.command.skin;mcoriax.mcidentity.cosmetic.command.aura;mcoriax.mcidentity.cosmetic.command.version;mcoriax.mcidentity.cosmetic.command.ask;mcoriax.mcidentity.cosmetic.command.chat;mcoriax.mcidentity.cosmetic.command.log
 api-version: '1.20'
 folia-supported: true
 author: MCOriax
@@ -53,6 +53,7 @@ permissions:
       mcoriax.mcidentity.cosmetic.command.ask: true
       mcoriax.mcidentity.cosmetic.command.chat: true
       mcoriax.mcidentity.cosmetic.command.settings: true
+      mcoriax.mcidentity.cosmetic.command.log: true
 
   mcoriax.mcidentity.cosmetic.admin:
     description: Grants every administrative cosmetic command
@@ -62,6 +63,7 @@ permissions:
       mcoriax.mcidentity.cosmetic.command.aura: true
       mcoriax.mcidentity.cosmetic.command.version: true
       mcoriax.mcidentity.cosmetic.command.settings: true
+      mcoriax.mcidentity.cosmetic.command.log: true
 
   # Legacy node from before the namespaced nodes; still honoured so existing
   # permission setups keep working. Prefer mcoriax.mcidentity.cosmetic.admin.
@@ -102,4 +104,7 @@ permissions:
 
   mcoriax.mcidentity.cosmetic.command.settings:
     description: Let the AI read and change the settings of MCIdentityCosmetic for you.
+    default: op
+  mcoriax.mcidentity.cosmetic.command.log:
+    description: Read the event log and the audit log of MCIdentityCosmetic with /cosmetic log, also through the AI.
     default: op

@@ -5,6 +5,7 @@ import io.github.mcengine.mclibs.api.agent.Modality;
 import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
 import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
+import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
@@ -76,7 +77,7 @@ final class MCIdentityCosmeticLifecycle {
             return;
         }
         PlatformScheduler scheduler = PlatformSchedulers.create(plugin);
-        storage = new CosmeticStorage(scheduler, plugin.getLogger());
+        storage = new CosmeticStorage(scheduler, plugin.getLogger(), PluginLogs.of(plugin));
         if (!storage.start(plugin.getConfig(), plugin.getDataFolder(), agents)) {
             plugin.getServer().getPluginManager().disablePlugin(plugin);
             return;
@@ -91,6 +92,7 @@ final class MCIdentityCosmeticLifecycle {
         command.setTabCompleter(new MCIdentityCosmeticTabCompleter(executor.subcommands()));
         PluginVersions.enable(plugin, "cosmetic", Permissions.VERSION);
         AgentCommands.enable(plugin, "cosmetic", "mcoriax.mcidentity.cosmetic.command");
+        PluginLogs.enable(plugin, "cosmetic", "mcoriax.mcidentity.cosmetic.command");
         plugin.getServer().getPluginManager().registerEvents(new CosmeticGuiListener(), plugin);
 
         AgentServices.find(plugin).ifPresent(agent ->

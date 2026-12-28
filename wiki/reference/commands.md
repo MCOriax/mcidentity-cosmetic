@@ -29,6 +29,23 @@ costs few tokens. It asks before it changes something, as your `/agents mode` sa
 the next message. Everyone has both permissions.
 Changing settings also needs `mcoriax.mcidentity.cosmetic.command.settings`, which operators have.
 
+## Event and audit log
+
+MCIdentityCosmetic writes what happens to the log of MCLibs. `/cosmetic log events` shows it, and `/cosmetic log audit` shows who changed what.
+Both need `mcoriax.mcidentity.cosmetic.command.log`, which operators have. Whoever has it can also ask the AI, with `/cosmetic ask`.
+
+| Entry | Log | What it says |
+| --- | --- | --- |
+| `skin.changed` | event | A player put a skin on. The texture itself is not written. |
+| `skin.removed` | event | A player took the skin off. |
+| `aura.changed` | event | A player put an aura on, and which one. |
+| `aura.removed` | event | A player took the aura off. |
+
+Every use of a command, every menu a player opens, every use of an AI tool, each changed setting, failed and slow
+database calls, warnings, the start and the stop are written too. The log never holds chat, passwords, tokens, keys,
+addresses, coordinates or items. [The log of every plugin](https://github.com/MCEngine/mclibs/blob/master/wiki/guides/logs.md)
+explains the filters and how long entries are kept.
+
 ## Permissions
 
 | Node | Default | Grants |

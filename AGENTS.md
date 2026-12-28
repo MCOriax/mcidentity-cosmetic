@@ -40,10 +40,11 @@ updated: 2026-12-24
 - `api`, `common` and `tools` never import a platform type. See [Module Isolation](.agents/architecture/module-isolation.md).
 - Nothing blocks a game or region thread. See [Threading and Async Work](.agents/threading/folia-threading-model.md).
 - Never change `project-version` without the owner's approval. See [Repository Rules](.agents/architecture/repository-rules.md).
+- Every change is written to the log of MCLibs: `CosmeticLogEntries` says what a call of `IMCIdentityCosmeticDB` changed. Give a new storage function that changes something a case there, with a test, and never log a secret, chat text, a place or an item.
 
 ## External Integrations
 
-- MCLibs, hard dependency (0.13.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
+- MCLibs, hard dependency (0.14.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
 - MCIdentity core, hard dependency (7.0.0 or newer): the worn profession and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MCAgents, MCMultiverse and MCRealm, soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 
