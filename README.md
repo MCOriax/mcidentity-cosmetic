@@ -5,7 +5,7 @@ Skins and auras for MCIdentity players. A standalone add-on to the core
 **SpigotMC**, **PaperMC**, and **Folia** from a single universal jar.
 
 A cosmetic is equipped appearance on a player — a skin (a Base64 head texture)
-and an aura (a system code). It stays the same whichever profession you wear.
+and an aura (a system code). It belongs to the player, and needs no other add-on.
 
 ## Key features
 
@@ -26,8 +26,8 @@ and an aura (a system code). It stays the same whichever profession you wear.
 ./gradlew :bukkit:shadowJar      # build the universal shaded jar
 ```
 
-Drop the resulting jar into `plugins/` alongside MCLibs 0.13.0 and MCIdentity
-7.0.0 or newer and restart the server. The default SQLite backend needs
+Drop the resulting jar into `plugins/` alongside MCLibs 0.14.0 and MCIdentity
+9.0.0 or newer and restart the server. The default SQLite backend needs
 no configuration.
 
 ## Ask the AI

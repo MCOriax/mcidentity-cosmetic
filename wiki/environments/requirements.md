@@ -9,7 +9,7 @@ What `MCIdentityCosmetic` must do, and what it deliberately does not.
 a cosmetic is the skin and aura a player has equipped.
 
 The cosmetic system used to live inside the core plugin. It has been split out so
-the core can focus purely on professions and stats.
+the core can focus on the identity alone.
 
 ## Functional requirements
 
@@ -18,7 +18,7 @@ the core can focus purely on professions and stats.
 | R1 | A player may wear one skin and one aura. |
 | R2 | Saving a skin never clears the aura, and saving an aura never clears the skin. |
 | R3 | A player with no cosmetic set renders the default. |
-| R4 | A player sees and edits their own cosmetics, whichever profession they wear. |
+| R4 | A player sees and edits their own cosmetics, once MCIdentity has loaded them. |
 
 ## Non-functional requirements
 
@@ -29,10 +29,10 @@ the core can focus purely on professions and stats.
 | N3 | Persistence never blocks a game or region thread. |
 | N4 | Storage is selectable: SQLite, MySQL, PostgreSQL, MongoDB, or the central server. |
 | N5 | Reads fail soft to an empty result; schema initialization fails loudly. |
-| N6 | Failing to resolve the worn profession shows nothing and writes nothing. |
+| N6 | A player who is not loaded shows nothing and writes nothing. |
 
 ## Out of scope
 
-* Professions, stats, EXP, and the worn profession — all owned by the
-  core MCIdentity plugin.
+* Identity and stats — owned by the core MCIdentity plugin.
+* Professions — owned by the separate MCIdentityProfessions add-on.
 * Skills — owned by the separate MCIdentitySkills add-on.

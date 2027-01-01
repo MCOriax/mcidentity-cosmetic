@@ -37,13 +37,13 @@ final class MCIdentityCosmeticLifecycle {
     /**
      * Lowest MCIdentity version this add-on runs on.
      */
-    static final String MINIMUM_CORE_VERSION = "7.0.0";
+    static final String MINIMUM_CORE_VERSION = "9.0.0";
 
     /**
      * An MCIdentity class that appeared in {@link #MINIMUM_CORE_VERSION}. Held as
      * a string so naming it never loads it.
      */
-    private static final String CORE_CLASS = "io.github.mcoriax.mcidentity.common.IdentityServer";
+    private static final String CORE_CLASS = "io.github.mcoriax.mcidentity.api.display.IdentityDisplay";
 
     private final JavaPlugin plugin;
 

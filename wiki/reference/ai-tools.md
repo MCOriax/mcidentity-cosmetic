@@ -17,7 +17,7 @@ they are wearing.
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `get_my_cosmetics` | none | The caller's worn profession, whether a skin is equipped, and the aura code they wear (or `none`). |
+| `get_my_cosmetics` | none | Whether a skin is equipped, and the aura code they wear (or `none`). |
 
 The skin is reported only as *equipped* or *none*. Its value is an opaque texture
 blob, so it is never sent to the AI.
@@ -30,7 +30,7 @@ blob, so it is never sent to the AI.
   server, or any account that cannot be matched to an online player gets
   `Error: ... only available to an in-game player.`
 * The answer is about the calling player's own cosmetics, the same rule as
-  `/cosmetic info`. A player MCIdentity reports no worn profession for gets an
+  `/cosmetic info`. A player MCIdentity has not loaded yet gets an
   error.
 * There are no tools that change a skin or an aura.
 

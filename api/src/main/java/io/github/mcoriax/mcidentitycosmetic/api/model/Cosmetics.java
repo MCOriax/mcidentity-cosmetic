@@ -4,7 +4,7 @@ package io.github.mcoriax.mcidentitycosmetic.api.model;
  * The appearance equipped on a player: a skin and an aura.
  *
  * <p>Both fields are independent and both are optional. A player with neither
- * set renders the default for its profession, so absent means "use the default",
+ * set renders the default, so absent means "use the default",
  * never "invalid".</p>
  *
  * @param skin The Base64 profile-property head texture, or null when none is

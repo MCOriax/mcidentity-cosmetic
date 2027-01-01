@@ -30,7 +30,7 @@ public final class OpenCosmeticGui {
      * @param player  The player to open the menu for.
      */
     public static void execute(MCIdentityCosmeticService service, Player player) {
-        service.withActiveCosmetics(player, "You must be wearing a profession to manage cosmetics.",
+        service.withActiveCosmetics(player, 
                 cosmetics -> player.openInventory(build(cosmetics)));
     }
 
@@ -54,7 +54,7 @@ public final class OpenCosmeticGui {
                 ? item(Material.PLAYER_HEAD, ChatColor.GREEN + "Skin",
                         List.of(ChatColor.GRAY + "A skin is equipped."))
                 : item(Material.PLAYER_HEAD, ChatColor.GRAY + "Skin",
-                        List.of(ChatColor.DARK_GRAY + "None — the profession default is used.")));
+                        List.of(ChatColor.DARK_GRAY + "None — the default is used.")));
 
         gui.setItem(CosmeticGuiLayout.AURA_SLOT, cosmetics.hasAura()
                 ? item(Material.NETHER_STAR, ChatColor.GREEN + "Aura",

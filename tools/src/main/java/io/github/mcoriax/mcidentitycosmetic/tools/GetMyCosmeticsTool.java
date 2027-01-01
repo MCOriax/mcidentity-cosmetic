@@ -68,8 +68,8 @@ public final class GetMyCosmeticsTool implements AgentTool {
     @Override
     public String getDescription() {
         return "Shows the cosmetics the calling player wears: whether a"
-                + " skin is equipped and which aura code is equipped, with the player's worn"
-                + " profession. Read-only; only reports the calling player's own data. Takes no arguments.";
+                + " skin is equipped and which aura code is equipped."
+                + " Read-only; only reports the calling player's own data. Takes no arguments.";
     }
 
     @Override
@@ -95,10 +95,9 @@ public final class GetMyCosmeticsTool implements AgentTool {
                     "Error: get_my_cosmetics is only available to an in-game player.");
         }
 
-        String profession = port.wornProfession(playerUuid).orElse(null);
-        if (profession == null) {
+        if (!port.isLoaded(playerUuid)) {
             return CompletableFuture.completedFuture(
-                    "Error: You are not wearing a profession right now, so there are no cosmetics to show.");
+                    "Error: Your character is still loading. Please try again in a moment.");
         }
 
         CompletableFuture<Cosmetics> lookup;
@@ -109,19 +108,18 @@ public final class GetMyCosmeticsTool implements AgentTool {
         }
         return lookup.handle((cosmetics, error) -> error != null
                 ? "Error: Your cosmetics could not be read right now. Please try again later."
-                : format(profession, cosmetics == null ? Cosmetics.NONE : cosmetics));
+                : format(cosmetics == null ? Cosmetics.NONE : cosmetics));
     }
 
     /**
      * Writes the answer the AI relays to the player.
-     * @param profession The profession the player wears.
-     * @param cosmetics  What the player wears.
+     * @param cosmetics What the player wears.
      * @return The result text.
      */
-    static String format(String profession, Cosmetics cosmetics) {
+    static String format(Cosmetics cosmetics) {
         String aura = cosmetics.hasAura() ? FORMAT_CODES.matcher(cosmetics.aura()).replaceAll("") : "";
-        return "Your cosmetics (worn profession: " + profession + "):\n"
-                + "- Skin: " + (cosmetics.hasSkin() ? "equipped" : "none (the profession default is used)") + "\n"
+        return "Your cosmetics:\n"
+                + "- Skin: " + (cosmetics.hasSkin() ? "equipped" : "none (the default is used)") + "\n"
                 + "- Aura: " + (aura.isBlank() ? "none" : aura);
     }
 }

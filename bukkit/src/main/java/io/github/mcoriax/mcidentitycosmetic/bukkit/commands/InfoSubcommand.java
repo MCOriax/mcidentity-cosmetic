@@ -28,7 +28,7 @@ final class InfoSubcommand extends PlayerSubcommand {
 
     @Override
     void execute(Player player, String[] args) {
-        service.withActiveCosmetics(player, "You must be wearing a profession to inspect cosmetics.", cosmetics -> {
+        service.withActiveCosmetics(player, cosmetics -> {
             MESSAGES.info(player, "Your cosmetics:");
             player.sendMessage(ChatColor.GRAY + "  Skin: " + ChatColor.WHITE
                     + (cosmetics.hasSkin() ? "equipped" : "none"));

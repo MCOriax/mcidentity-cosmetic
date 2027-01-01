@@ -22,7 +22,7 @@ Created automatically on first start, and re-run harmlessly on every start.
 | `identity_equipped_cosmetics` | The skin (Base64 head texture) and aura (system code) worn by a player, keyed by `player_uuid`. |
 
 Every row is keyed by the **player** UUID. Since MCIdentity 5.0.0 a player has one
-character, so their cosmetics follow them whichever profession they wear.
+character, and their cosmetics follow that UUID.
 
 ## What this plugin does not touch
 

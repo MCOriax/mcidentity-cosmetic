@@ -31,7 +31,7 @@ MongoDB stores `skin` and `aura` in a collection of the same name, with the UUID
 
 ## Rules
 
-* **Keyed by the player.** The worn profession never changes which row is read; see
+* **Keyed by the player.** Nothing else changes which row is read; see
   [[mcidentity-integration]].
 * **The two columns are independent.** Saving a skin never clears an aura, and the other
   way round. Each write upserts exactly one column, named from `CosmeticSchema.COLUMNS`.

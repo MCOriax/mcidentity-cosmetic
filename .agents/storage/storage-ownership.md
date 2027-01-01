@@ -33,5 +33,5 @@ each plugin owns its own data:
 * Never `JOIN` onto a core table such as `identity_keys` or `identity_properties`, and
   never declare a foreign key onto one. Store the player UUID as an opaque key.
 * Dropping this plugin's table must never orphan or corrupt core data.
-* The only thing read from the core is the worn profession, an in-memory lookup, never a
+* The only thing read from the core is whether the player is loaded, an in-memory lookup, never a
   database read: [[mcidentity-integration]].

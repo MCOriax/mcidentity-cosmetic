@@ -14,6 +14,9 @@ related:
 
 # 0003 Key Cosmetics by Player UUID
 
+> [!note]
+> The profession gate is replaced by [[0009-no-profession-gate]]. The key is unchanged.
+
 ## Context
 
 MCIdentity 5.0.0 gives each player one character keyed by their UUID, wearing one profession at a time.

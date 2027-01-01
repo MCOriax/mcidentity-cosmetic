@@ -2,8 +2,7 @@
 
 A **cosmetic** is the appearance a player has equipped: a **skin** and an
 **aura**. It is not an item. Since MCIdentity 5.0.0 a player has one character,
-keyed by their own UUID, so their cosmetics stay the same whichever profession
-they wear.
+keyed by their own UUID, and their cosmetics follow that UUID.
 
 ## The two fields
 
@@ -27,7 +26,7 @@ player (UUID)  ──wears──▶  skin + aura
 ```
 
 Every row is stored against the player's own UUID, and the API takes the player
-UUID everywhere. Wearing another profession does not change the player's
+UUID everywhere. Nothing else the player changes alters their
 appearance.
 
 ## About the skin value
@@ -40,12 +39,11 @@ appearance.
 
 ## Profession skins are not cosmetics
 
-The core plugin reads a list of available head textures from each profession's
-YAML. That list stays in the core plugin: it is profession configuration, not
-equipped state. This plugin owns only what a player is **currently wearing**.
+The list of head textures a profession offers is profession configuration, kept by
+MCIdentityProfessions. This plugin owns only what a player is **currently wearing**.
 
 ## When a cosmetic cannot be shown
 
-If MCIdentity reports no worn profession for a player — it has not loaded them
+If MCIdentity has no session for a player — it has not loaded them
 yet, or the core plugin is briefly unreachable — the plugin shows **nothing**
 and writes nothing.
