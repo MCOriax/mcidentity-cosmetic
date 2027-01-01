@@ -21,7 +21,7 @@ Adds behaviour layer by layer, so each layer is testable before the next depends
 2. `api`: the model and the storage contract. Pure Java, as are `common` and `tools`.
 3. `common`: the backends (all of them), and one delegating function in `MCIdentityCosmeticProvider` for anything a command or another plugin needs. Touch only `identity_equipped_cosmetics`, keyed by player UUID.
 4. `bukkit`: GUI, listeners, events and one `CosmeticSubcommand` per subcommand with its own permission node. Never block a game thread: go back with the MCLibs `PlatformScheduler#runForEntity`.
-5. `bukkit/src/main/resources`: only for a `plugin.yml` or `settings.yml` entry.
+5. `bukkit/src/main/resources`: only for a `plugin.yml` entry; a setting goes in `DefaultSettings`.
 6. In the same commit, update the wiki page: `wiki/information/cosmetics.md` (behaviour), `wiki/reference/` (`commands.md`, `api.md`, `database.md`, `ai-tools.md`) or `wiki/environments/env.md` (config keys, only there). A provider change also updates `skills/`.
 
 ## Verification

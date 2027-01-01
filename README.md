@@ -26,7 +26,7 @@ and an aura (a system code). It belongs to the player, and needs no other add-on
 ./gradlew :bukkit:shadowJar      # build the universal shaded jar
 ```
 
-Drop the resulting jar into `plugins/` alongside MCLibs 0.14.0 and MCIdentity
+Drop the resulting jar into `plugins/` alongside MCLibs 0.15.0 and MCIdentity
 9.0.0 or newer and restart the server. The default SQLite backend needs
 no configuration.
 

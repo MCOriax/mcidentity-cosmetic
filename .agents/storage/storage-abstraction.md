@@ -20,7 +20,7 @@ All persistence goes through `api/db/IMCIdentityCosmeticDB`. Callers go through
 
 ## Backends
 
-`database.type` in `settings.yml` selects one, through
+The setting `database.type` selects one, through
 `MCIdentityCosmeticManager.createDatabase` in `common` and `bukkit/storage/CosmeticStorage`
 (settings and schema retry, with the core's
 `DatabaseOptions` and `StorageRetry`):

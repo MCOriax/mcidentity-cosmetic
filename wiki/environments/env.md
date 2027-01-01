@@ -24,7 +24,7 @@ There are two ways to change a setting:
   you type it in the chat when you are asked, and it goes straight into the database, encrypted.
 * **By command:** `/mclibs settings set MCIdentityCosmetic <setting> <value>`, in the game or in the console, for operators. `/mclibs settings get
   MCIdentityCosmetic` shows every setting. A password, token or key is set with `/mclibs settings secret MCIdentityCosmetic <setting>`: you type it
-  after the command, when you are asked. This needs MCLibs 0.14.0 or newer, which ignores a `config.yml` in the folder of a plugin.
+  after the command, when you are asked. This needs MCLibs 0.15.0 or newer, which ignores a `config.yml` in the folder of a plugin.
 
 A change counts after a restart. [Settings of every plugin](https://github.com/MCEngine/mclibs/blob/master/wiki/guides/settings.md)
 explains how servers share settings, the key file, and settings of one server only.
@@ -82,38 +82,20 @@ sends it.
 
 ## AI agent model and key
 
-The `agents` block chooses the AI model and the API key MCIdentityCosmetic's agent
-work runs on:
+The AI key and the model for each kind of AI work are settings of MCLibs, set once for
+every plugin, for example `/mclibs settings set MCLibs agents.text openrouter/free`. The
+keys are `agents.token` and `agents.` followed by `text`, `image`, `video`, `speech`,
+`decisions`, `embeddings`, `rerank`, `transcription` or `audio`. A change counts after a
+restart.
 
-```yaml
-agents:
-  token: global
-  text: global
-  image: global
-  video: global
-  speech: global
-  decisions: global
-  embeddings: global
-  rerank: global
-  transcription: global
-  audio: global
-```
-
-The nine modality keys (`text`, `image`, `video`, `speech`, `decisions`, `embeddings`,
-`rerank`, `transcription`, `audio`) and `token` ship as `global`. Each is read on its own.
-
-- **`global`** means "whatever MCAgents is configured with", from the same key in the
-  settings of MCAgents. It is read at runtime, so a change in
-  MCAgents applies without a change here. It needs MCAgents 9.0.0 or newer; without
-  it the value is blank.
-- **Any other value** is used as written: a model such as `openrouter/free`, or `{provider}:{model}` for another provider of MCAgents, for a modality, or an API key for
-  `token`.
-- **A missing or blank value** counts as `global`. The old `agents.model` key is not read;
-  use `text`.
+- **`global`**, the default, means "whatever MCAgents is configured with". Without
+  MCAgents a `global` value is blank.
+- **Any other value** is used as written: a model such as `openrouter/free`,
+  `{provider}:{model}` for another provider of MCAgents, or an API key for `token`.
 
 Other plugins read the text model and the key from
 `MCIdentityCosmeticProvider#getAgentsModel()` and `#getAgentsToken()`;
-`#getAgentsSettings()` returns the block as configured. On enable the plugin logs
+`#getAgentsSettings()` returns the shared settings as configured. On enable the plugin logs
 `AI agent model: global (MCAgents)` or the explicit model. The key is never logged.
 
 ## Notes
