@@ -18,7 +18,7 @@ updated: 2026-12-24
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.5.1, which also brings Shadow (`build.gradle`)
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
-- Version 0.15.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.16.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
@@ -27,7 +27,7 @@ updated: 2026-12-24
 | `api/` | Pure Java contracts and records. Published. |
 | `common/` | `MCIdentityCosmeticProvider` (the one API file), storage backends, central server client. Published. |
 | `tools/` | AI tool on the MCLibs agent contract. Bundled, not published. |
-| `bukkit/` | The plugin on every server: entry point, commands, GUI, listeners. Published. Holds `plugin.yml` and `settings.yml`, and builds the server jar. |
+| `bukkit/` | The plugin on every server: entry point, commands, GUI, listeners. Published. Holds `plugin.yml` and the setting defaults (`DefaultSettings`), and builds the server jar. |
 | `.github/workflows/` | `publish.yml` and `release.yml`. |
 | `skills/` | Published skills for developers of other plugins, one job per folder. |
 | `wiki/` | Human documentation and release logs. |
@@ -44,7 +44,7 @@ updated: 2026-12-24
 
 ## External Integrations
 
-- MCLibs, hard dependency (0.14.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
+- MCLibs, hard dependency (0.15.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
 - MCIdentity core, hard dependency (9.0.0 or newer): the loaded-player check and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MCAgents, MCMultiverse and MCRealm, soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 
