@@ -115,7 +115,7 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
             switch (outcome) {
                 case SAVED -> MESSAGES.success(player, successMessage);
                 case REFUSED -> MESSAGES.error(player, "That cosmetic change was refused. "
-                        + "You may not be wearing a profession.");
+                        + "Your character may still be loading.");
                 case CHANGE_PENDING -> MESSAGES.error(player,
                         "Your last change is still being saved. Try again in a moment.");
                 case STORAGE_FAILED -> MESSAGES.error(player,

@@ -59,11 +59,10 @@ explains the filters and how long entries are kept.
 | `mcoriax.mcidentity.cosmetic.command.version` | `op` | `/cosmetic version check` |
 | `mcidentitycosmetic.admin` | `op` | Older name for `command.skin` and `command.aura`, still honoured so older permission setups keep working |
 
-## Requires a worn profession
+## Requires a loaded player
 
 `/cosmetic` acts on your own cosmetics, keyed by your player UUID. Until MCIdentity
-reports the profession you wear (it loads it when you join), the command reports
-that and does nothing.
+has loaded your character (it does when you join), the command says so and does nothing.
 
 ## Version check
 

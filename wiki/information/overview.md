@@ -21,14 +21,13 @@ Skins and auras for MCIdentity players. A standalone add-on to the core
 a player has equipped, and the GUI players use to change them.
 
 A cosmetic is **equipped appearance on a player** — a skin (a Base64 head
-texture) and an aura (a system code). It stays the same whichever profession the
-player wears.
+texture) and an aura (a system code). It belongs to the player.
 
 ## Scope boundary
 
-The core `MCIdentity` plugin keeps professions and stats. This add-on owns
-cosmetics and nothing else: it reads the profession a player is currently
-wearing, and stores its own data against the player's UUID.
+The core `MCIdentity` plugin keeps the identity and its stats. This add-on owns
+cosmetics and nothing else: it asks only whether the player is
+loaded, and stores its own data against the player's UUID.
 
 ## Storage ownership
 

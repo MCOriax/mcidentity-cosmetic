@@ -7,7 +7,6 @@ import io.github.mcoriax.mcidentitycosmetic.tools.CosmeticToolPort;
 import org.bukkit.plugin.Plugin;
 
 import java.util.Objects;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BooleanSupplier;
@@ -16,7 +15,7 @@ import java.util.function.BooleanSupplier;
  * Implements the tools' {@link CosmeticToolPort} against the running plugin.
  *
  * <p>MCAgents may run a tool on any thread, so nothing here touches a player's
- * state: the online check is a UUID lookup, the worn profession is MCIdentity's
+ * state: the online check is a UUID lookup, the loaded check is MCIdentity's
  * RAM session cache read by UUID, and the cosmetics come from the storage
  * provider's asynchronous API. No future is joined.</p>
  */
@@ -47,8 +46,8 @@ public final class BukkitCosmeticToolPort implements CosmeticToolPort {
     }
 
     @Override
-    public Optional<String> wornProfession(UUID playerUuid) {
-        return service.wornProfession(playerUuid);
+    public boolean isLoaded(UUID playerUuid) {
+        return service.isLoaded(playerUuid);
     }
 
     @Override

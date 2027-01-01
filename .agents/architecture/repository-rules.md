@@ -18,7 +18,7 @@ Orientation is in [[repository-map]].
 | Rule | Owner |
 |---|---|
 | Touch only `identity_equipped_cosmetics`, never another plugin's table. | [[storage-ownership]] |
-| Key every row by the player UUID; the worn profession only gates access. | [[cosmetic-data-model]] |
+| Key every row by the player UUID; a loaded core session only gates access. | [[cosmetic-data-model]] |
 | Keep `api`, `common` and `tools` pure Java. | [[module-isolation]] |
 | Never block a game or region thread; schedule through the MCLibs `PlatformScheduler`. | [[folia-threading-model]] |
 | Bind every SQL value; take column names from `CosmeticSchema`. | [[sql-injection-prevention]] |

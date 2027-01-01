@@ -23,7 +23,7 @@ import java.util.logging.Logger;
 /**
  * The runtime facade every listener and command goes through.
  *
- * <p>It pairs the storage provider with the worn profession lookup: callers
+ * <p>It pairs the storage provider with the core session check: callers
  * pass a {@link Player}, and every cosmetic is keyed by that player's own
  * UUID.</p>
  */
@@ -40,6 +40,8 @@ public final class MCIdentityCosmeticService {
     private final PlatformScheduler scheduler;
     private final MCIdentityProvider identity;
     private final MCIdentityCosmeticProvider provider;
+
+    private static final String NOT_LOADED = "Your character is still loading. Try again in a moment.";
 
     /** Players whose change is on its way to storage, so two changes keep their order. */
     private final Set<UUID> saving = ConcurrentHashMap.newKeySet();
@@ -59,17 +61,16 @@ public final class MCIdentityCosmeticService {
 
     /**
      * Reads what the player wears, then hands it to
-     * {@code onPlayerThread} on the thread that owns the player.
+     * {@code onPlayerThread} on the thread that owns the player. A player
+     * MCIdentity has not loaded gets an error, and nothing is read.
      *
      * @param player The player.
-     * @param noProfessionMessage The error shown, and nothing read, when the
-     *                            player wears no profession.
      * @param onPlayerThread Receives the player's cosmetics.
      */
-    public void withActiveCosmetics(Player player, String noProfessionMessage, Consumer<Cosmetics> onPlayerThread) {
+    public void withActiveCosmetics(Player player, Consumer<Cosmetics> onPlayerThread) {
         UUID playerUuid = player.getUniqueId();
-        if (wornProfession(playerUuid).isEmpty()) {
-            MESSAGES.error(player, noProfessionMessage);
+        if (!isLoaded(playerUuid)) {
+            MESSAGES.error(player, NOT_LOADED);
             return;
         }
         provider.getCosmetics(playerUuid).thenAccept(cosmetics ->
@@ -77,16 +78,15 @@ public final class MCIdentityCosmeticService {
     }
 
     /**
-     * Reads the profession a player wears from MCIdentity's memory, on any thread.
+     * Whether MCIdentity has the player loaded, read from its memory on any thread.
      *
-     * <p>Empty means "show nothing and save nothing": the player is offline or
-     * MCIdentity has not loaded them yet.</p>
+     * <p>False means "show nothing and save nothing".</p>
      *
      * @param playerUuid The player's UUID.
-     * @return The worn profession's code, or empty when there is none.
+     * @return False while the player is offline or still loading.
      */
-    public Optional<String> wornProfession(UUID playerUuid) {
-        return identity.getActiveProfession(playerUuid);
+    public boolean isLoaded(UUID playerUuid) {
+        return identity.getSession(playerUuid).isPresent();
     }
 
     /**
@@ -125,7 +125,7 @@ public final class MCIdentityCosmeticService {
     private CompletableFuture<SaveResult> save(Player player,
                                                MCIdentityCosmeticSetEvent.Kind kind, String value) {
         UUID playerUuid = player.getUniqueId();
-        if (wornProfession(playerUuid).isEmpty()) {
+        if (!isLoaded(playerUuid)) {
             return CompletableFuture.completedFuture(SaveResult.REFUSED);
         }
 
@@ -155,7 +155,7 @@ public final class MCIdentityCosmeticService {
     public enum SaveResult {
         /** The change is stored. */
         SAVED,
-        /** The player wears no profession, or a plugin cancelled the change. */
+        /** The player is not loaded, or a plugin cancelled the change. */
         REFUSED,
         /** The last change of the player is still being stored. */
         CHANGE_PENDING,

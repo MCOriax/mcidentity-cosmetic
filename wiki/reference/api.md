@@ -47,7 +47,7 @@ cosmetics.getCosmetics(playerUuid)
 
 It offers `getCosmetics`, `saveSkin` and `saveAura`. Each save changes one field and leaves
 the other as it is. A value that is not a skin or an aura code throws
-`IllegalArgumentException`, and the future fails when the storage fails. They skip the worn-profession check and `MCIdentityCosmeticSetEvent`,
+`IllegalArgumentException`, and the future fails when the storage fails. They skip the loaded-player check and `MCIdentityCosmeticSetEvent`,
 which only `/cosmetic` uses. An aura is only a stored code: this plugin draws nothing for it.
 
 ## Design guarantees
@@ -61,5 +61,5 @@ which only `/cosmetic` uses. An aura is only a stored code: this plugin draws no
 
 ## What the API does not offer
 
-* No profession-keyed lookup: cosmetics do not change with the worn profession.
+* Lookups only by player UUID.
 * No access to the core plugin's tables.

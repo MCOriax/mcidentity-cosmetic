@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
  * under this class.
  *
  * <p>A player wears one skin and one aura, keyed by their player UUID. They stay
- * the same whichever profession the player wears. An aura is only a stored code:
+ * the same whatever else the player changes. An aura is only a stored code:
  * MCIdentityCosmetic draws nothing for it.</p>
  *
  * <p>Every function may be called on any thread and none blocks. A future
@@ -24,7 +24,7 @@ import java.util.concurrent.CompletableFuture;
  * a warning, and the future of a write fails. Two writes of one field for one player
  * may be stored in either order: wait for the first one.</p>
  *
- * <p>These functions check no permission and no worn profession, and fire no
+ * <p>These functions check no permission and no loaded player, and fire no
  * event. Only the {@code /cosmetic} command does.</p>
  */
 public class MCIdentityCosmeticProvider {

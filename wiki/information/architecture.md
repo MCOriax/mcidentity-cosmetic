@@ -38,20 +38,18 @@ across SQLite, MySQL, PostgreSQL, MongoDB, and the central REST server.
 
 ## Player scoping
 
-Every row is keyed by the **player** UUID it belongs to. Since MCIdentity 5.0.0 a
-player has one character and wears one profession at a time, so cosmetics follow
-the player whichever profession they wear.
+Every row is keyed by the **player** UUID it belongs to.
 
 ## Integration boundary
 
 ```text
-  MCIdentity ──(which profession is this player wearing?)──▶ MCIdentityCosmetic
-   professions, stats,                                       cosmetics, keyed by
-   worn profession                                           the player UUID
+  MCIdentity ──(is this player loaded?)──▶ MCIdentityCosmetic
+   identity, stats                          cosmetics, keyed by
+                                            the player UUID
 ```
 
-MCIdentity 7.0.0 is a **hard dependency**, verified at enable time. The only player data
-this plugin reads from it is the profession the player wears. It never reads or writes a
+MCIdentity 9.0.0 is a **hard dependency**, verified at enable time. The only player data
+this plugin reads from it is whether the player is loaded. It never reads or writes a
 core table. MCIdentity also supplies the code its add-ons share: the database worker, the
 central server client, and the connection retry.
 

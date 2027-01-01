@@ -5,7 +5,7 @@
 * **Java 25** or newer.
 * A **SpigotMC**, **PaperMC**, or **Folia** server on the `26.3` or `26.4` API line.
 * **MCLibs 0.14.0 or newer**, a hard dependency.
-* **MCIdentity 7.0.0 or newer**, a hard dependency. On an older one this plugin logs an
+* **MCIdentity 9.0.0 or newer**, a hard dependency. On an older one this plugin logs an
   error and disables itself.
 * **MCAgents 9.0.0 or newer**, only for the AI tool.
 
