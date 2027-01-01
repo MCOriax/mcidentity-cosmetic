@@ -18,7 +18,7 @@ updated: 2027-01-01
 
 | Plugin | Declared | Supplies |
 |---|---|---|
-| `MCLibs` 0.14.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
+| `MCLibs` 0.15.0 or newer | `depend` in `plugin.yml` | Scheduler, chat messages, the agent contract |
 | `MCIdentity` 9.0.0 or newer | `depend` in `plugin.yml` | The loaded-player check and the storage helpers |
 
 * The server refuses to load this plugin when one is missing.
@@ -33,5 +33,5 @@ updated: 2027-01-01
 
 `softdepend: [MCAgents, MCMultiverse, MCRealm]`. MCAgents 9.0.0 or newer receives the
 read-only `get_my_cosmetics` AI tool through the MCLibs `AgentServices`, which also
-resolves `global` values in the `agents` config block. An older MCAgents is ignored.
+resolves `global` values of the `agents` settings of MCLibs. An older MCAgents is ignored.
 MCMultiverse and MCRealm are listed only so they enable first when installed.
