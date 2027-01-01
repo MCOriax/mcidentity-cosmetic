@@ -15,7 +15,7 @@ website: https://github.com/MCOriax/mcidentity-cosmetic
 description: A universal cosmetic add-on plugin for SpigotMC, PaperMC, and Folia
 
 # MCLibs supplies the code MCEngine family plugins share. MCIdentity owns the worn
-# profession and the storage helpers. It must be 7.0.0 or newer: on an older one
+# loaded players and the storage helpers. It must be 9.0.0 or newer: on an older one
 # this plugin disables itself.
 depend:
   - MCLibs

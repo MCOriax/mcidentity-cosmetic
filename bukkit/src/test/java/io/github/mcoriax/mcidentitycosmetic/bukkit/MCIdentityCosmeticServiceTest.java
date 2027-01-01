@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
+import io.github.mcoriax.mcidentity.api.model.IdentitySession;
 import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.SaveResult;
@@ -31,7 +32,7 @@ import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 /**
- * Proves the worn profession in MCIdentity gates every read and write,
+ * Proves a loaded player in MCIdentity gates every read and write,
  * and that a change saves only the field it names.
  */
 class MCIdentityCosmeticServiceTest {
@@ -57,35 +58,35 @@ class MCIdentityCosmeticServiceTest {
         }).when(scheduler).runForEntity(eq(player), any());
     }
 
-    private void wear(String profession) {
-        when(identity.getActiveProfession(PLAYER)).thenReturn(java.util.Optional.of(profession));
+    private void load() {
+        when(identity.getSession(PLAYER)).thenReturn(java.util.Optional.of(mock(IdentitySession.class)));
     }
 
     @Test
-    void withoutAWornProfessionNothingIsReadOrSaved() {
-        service.withActiveCosmetics(player, "Wear a profession.", cosmetics -> fail("nothing to show"));
+    void whileNotLoadedNothingIsReadOrSaved() {
+        service.withActiveCosmetics(player, cosmetics -> fail("nothing to show"));
         assertEquals(SaveResult.REFUSED, service.saveSkin(player, "texture").join());
         assertEquals(SaveResult.REFUSED, service.saveAura(player, "ember").join());
 
-        verify(player).sendMessage(contains("Wear a profession."));
+        verify(player).sendMessage(contains("still loading"));
         verifyNoInteractions(provider);
     }
 
     @Test
     void cosmeticsAreReadByThePlayersUuid() {
-        wear("miner");
+        load();
         Cosmetics worn = new Cosmetics("texture", "ember");
         when(provider.getCosmetics(PLAYER)).thenReturn(CompletableFuture.completedFuture(worn));
         CompletableFuture<Cosmetics> shown = new CompletableFuture<>();
 
-        service.withActiveCosmetics(player, "Wear a profession.", shown::complete);
+        service.withActiveCosmetics(player, shown::complete);
 
         assertEquals(worn, shown.join());
     }
 
     @Test
     void aChangeSavesOnlyItsOwnField() {
-        wear("miner");
+        load();
         when(provider.saveSkin(PLAYER, "texture")).thenReturn(CompletableFuture.completedFuture(null));
         when(provider.saveAura(PLAYER, null)).thenReturn(CompletableFuture.completedFuture(null));
 
@@ -104,7 +105,7 @@ class MCIdentityCosmeticServiceTest {
 
     @Test
     void aSecondChangeWaitsAndAFailedOneIsReported() {
-        wear("miner");
+        load();
         CompletableFuture<Void> write = new CompletableFuture<>();
         when(provider.saveAura(PLAYER, "ember")).thenReturn(write);
 

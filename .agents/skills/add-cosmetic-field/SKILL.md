@@ -17,7 +17,7 @@ Adds a stored cosmetic value to the `identity_equipped_cosmetics` table (one row
 
 ## Steps
 
-1. Justify the field. It must describe a cosmetic. Anything about the character or profession belongs to MCIdentity.
+1. Justify the field. It must describe a cosmetic. Anything about the character belongs to MCIdentity, and about a profession to MCIdentityProfessions.
 2. Make it nullable: rows written by earlier versions do not have it. Never drop, rename or repurpose a column, never add `NOT NULL` without a default, and never touch another plugin's table.
 3. In `common/db/CosmeticSchema`, add it to `CREATE_TABLE` (idempotent, `CREATE TABLE IF NOT EXISTS`) and to `COLUMNS`, the only identifiers that may reach SQL. Every value stays a bound parameter. Existing tables need an idempotent `ALTER TABLE` from `schemaStatements()` with `isIgnorableSchemaError`.
 4. Change every backend in one go: `AbstractSqlCosmeticDB` and its dialects, the `MongoDB` document and `common/central/MCIdentityCosmeticCentralServer`.

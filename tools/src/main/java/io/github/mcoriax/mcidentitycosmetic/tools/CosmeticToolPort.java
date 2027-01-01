@@ -2,7 +2,6 @@ package io.github.mcoriax.mcidentitycosmetic.tools;
 
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 
-import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -25,12 +24,12 @@ public interface CosmeticToolPort {
     boolean isOnlinePlayer(UUID playerUuid);
 
     /**
-     * The profession a player wears.
+     * Whether MCIdentity has this player loaded.
      *
      * @param playerUuid The player UUID.
-     * @return The profession's code, or empty when there is none to show.
+     * @return False while the player is still loading.
      */
-    Optional<String> wornProfession(UUID playerUuid);
+    boolean isLoaded(UUID playerUuid);
 
     /**
      * The cosmetics a player wears, read asynchronously from storage.

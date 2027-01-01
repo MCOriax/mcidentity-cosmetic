@@ -6,7 +6,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -20,17 +19,15 @@ class GetMyCosmeticsToolTest {
     private static final UUID PLAYER = UUID.randomUUID();
 
     /**
-     * A port with one online player wearing one profession.
-     * @param worn      The profession the player wears, or null for none.
+     * A port with one online player.
+     * @param loaded    Whether the player is loaded.
      * @param cosmetics What the player wears.
      * @return The port.
      */
-    private static CosmeticToolPort port(String worn, CompletableFuture<Cosmetics> cosmetics) {
+    private static CosmeticToolPort port(boolean loaded, CompletableFuture<Cosmetics> cosmetics) {
         return new CosmeticToolPort() {
             @Override public boolean isOnlinePlayer(UUID playerUuid) { return PLAYER.equals(playerUuid); }
-            @Override public Optional<String> wornProfession(UUID playerUuid) {
-                return PLAYER.equals(playerUuid) ? Optional.ofNullable(worn) : Optional.empty();
-            }
+            @Override public boolean isLoaded(UUID playerUuid) { return loaded && PLAYER.equals(playerUuid); }
             @Override public CompletableFuture<Cosmetics> cosmetics(UUID playerUuid) {
                 assertEquals(PLAYER, playerUuid, "looked up by the player UUID");
                 return cosmetics;
@@ -45,12 +42,11 @@ class GetMyCosmeticsToolTest {
     @Test
     @DisplayName("Reports the player's skin and aura")
     void testReportsCosmetics() {
-        CosmeticToolPort port = port("mage",
+        CosmeticToolPort port = port(true,
                 CompletableFuture.completedFuture(new Cosmetics("texture", "&cflame")));
 
         String result = run(port, new ToolCaller("player", PLAYER.toString()));
 
-        assertTrue(result.contains("profession: mage"), result);
         assertTrue(result.contains("Skin: equipped"), result);
         assertTrue(result.contains("Aura: flame"), result);
         assertFalse(result.contains("texture"), "the skin blob is never returned");
@@ -59,7 +55,7 @@ class GetMyCosmeticsToolTest {
     @Test
     @DisplayName("Rejects a caller that is not an online player")
     void testRejectsNonPlayer() {
-        CosmeticToolPort port = port("mage",
+        CosmeticToolPort port = port(true,
                 CompletableFuture.completedFuture(Cosmetics.NONE));
 
         for (ToolCaller caller : new ToolCaller[] {
@@ -72,13 +68,13 @@ class GetMyCosmeticsToolTest {
     }
 
     @Test
-    @DisplayName("No worn profession and a storage failure both become errors")
+    @DisplayName("A player still loading and a storage failure both become errors")
     void testErrors() {
         ToolCaller caller = new ToolCaller("PLAYER", PLAYER.toString());
 
-        assertTrue(run(port(null, CompletableFuture.completedFuture(Cosmetics.NONE)), caller)
-                .startsWith("Error: You are not wearing a profession"));
-        assertTrue(run(port("mage",
+        assertTrue(run(port(false, CompletableFuture.completedFuture(Cosmetics.NONE)), caller)
+                .startsWith("Error: Your character is still loading"));
+        assertTrue(run(port(true,
                 CompletableFuture.failedFuture(new IllegalStateException("down"))), caller)
                 .startsWith("Error: Your cosmetics could not be read"));
     }
@@ -87,13 +83,13 @@ class GetMyCosmeticsToolTest {
     @DisplayName("The permission node is the one servers already grant or deny")
     void testPermission() {
         assertEquals("mcoriax.mcidentity.cosmetic.tool.get_my_cosmetics",
-                new GetMyCosmeticsTool(port(null, null)).getPermission());
+                new GetMyCosmeticsTool(port(true, null)).getPermission());
     }
 
     @Test
     @DisplayName("The schema is a JSON object schema taking no arguments")
     void testSchema() {
-        String schema = new GetMyCosmeticsTool(port(null, null)).getParametersJsonSchema();
+        String schema = new GetMyCosmeticsTool(port(true, null)).getParametersJsonSchema();
 
         assertEquals("{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}", schema);
         assertTrue(GetMyCosmeticsTool.NAME.matches("[a-z]+(_[a-z]+)*"));

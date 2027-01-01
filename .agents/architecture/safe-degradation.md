@@ -39,7 +39,7 @@ the central server. This is the one place that may block the server thread.
 
 ## Never show the wrong data
 
-If the worn profession cannot be resolved, show nothing and save nothing. Never fall back
+If the player is not loaded, show nothing and save nothing. Never fall back
 to another key. An empty GUI is correct; someone else's data is not.
 
 ## Startup
