@@ -9,7 +9,7 @@ updated: 2027-01-02
 # Project Status
 
 > [!abstract] Snapshot
-> `mcidentity-cosmetic` is at version 0.17.0. It lets a player wear a skin (head texture) and an aura through the MCIdentity core plugin on SpigotMC, PaperMC and Folia from one universal jar, storing them in `identity_equipped_cosmetics`.
+> `mcidentity-cosmetic` is at version 0.19.0. It lets a player wear a skin (head texture) and an aura through the MCIdentity core plugin on SpigotMC, PaperMC and Folia from one universal jar, storing them in `identity_equipped_cosmetics`.
 
 ## Implemented Capabilities
 
