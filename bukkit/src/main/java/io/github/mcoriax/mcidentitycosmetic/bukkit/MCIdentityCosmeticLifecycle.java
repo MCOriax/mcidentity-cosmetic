@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcengine.mclibs.api.agent.AgentAccess;
+import io.github.mcengine.mclibs.api.agent.AgentTool;
 import io.github.mcengine.mclibs.api.agent.Modality;
 import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
@@ -18,11 +19,13 @@ import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.storage.CosmeticStorage;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.tabcompleter.MCIdentityCosmeticTabCompleter;
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
+import io.github.mcoriax.mcidentitycosmetic.tools.CosmeticAdminTools;
 import io.github.mcoriax.mcidentitycosmetic.tools.GetMyCosmeticsTool;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -97,8 +100,10 @@ final class MCIdentityCosmeticLifecycle {
 
         AgentServices.find(plugin).ifPresent(agent ->
                 agent.registerCategory(GetMyCosmeticsTool.CATEGORY, GetMyCosmeticsTool.CATEGORY_DESCRIPTION));
-        AgentServices.register(plugin, List.of(new GetMyCosmeticsTool(
-                new BukkitCosmeticToolPort(plugin, storage::isInitialized, service, provider))));
+        BukkitCosmeticToolPort port = new BukkitCosmeticToolPort(plugin, storage::isInitialized, service, provider);
+        List<AgentTool> tools = new ArrayList<>(CosmeticAdminTools.all(port));
+        tools.add(new GetMyCosmeticsTool(port));
+        AgentServices.register(plugin, tools);
 
         plugin.getServer().getServicesManager().register(
                 MCIdentityCosmeticProvider.class, provider, plugin, ServicePriority.Normal);

@@ -12,6 +12,9 @@ the `/cosmetic help` text only offer what the sender may run.
 | `/cosmetic info` | Show the skin and aura you wear. | `mcoriax.mcidentity.cosmetic.command.info` | everyone |
 | `/cosmetic skin <texture_base64\|clear>` | Set or clear your skin. Only a head texture of Mojang is accepted. | `mcoriax.mcidentity.cosmetic.command.skin` | `op` |
 | `/cosmetic aura <code\|clear>` | Set or clear your aura. A code has at most 255 letters, digits, `_`, `.`, `:` and `-`. | `mcoriax.mcidentity.cosmetic.command.aura` | `op` |
+| `/cosmetic info <player>` | Show what an online player wears. | `mcoriax.mcidentity.cosmetic.command.info.others` | `op` |
+| `/cosmetic skin <texture_base64\|clear> <player>` | Set or clear the skin of an online player. The console can use it. | `mcoriax.mcidentity.cosmetic.command.skin.others` and `.skin` | `op` |
+| `/cosmetic aura <code\|clear> <player>` | Set or clear the aura of an online player. The console can use it. | `mcoriax.mcidentity.cosmetic.command.aura.others` and `.aura` | `op` |
 | `/cosmetic version check` | Checks for a newer version, see [Version check](#version-check). | `mcoriax.mcidentity.cosmetic.command.version` | `op` |
 
 The Cosmetic GUI is display-only: it never changes a cosmetic. Clicking the skin or
@@ -51,17 +54,20 @@ explains the filters and how long entries are kept.
 | Node | Default | Grants |
 |---|---|---|
 | `mcoriax.mcidentity.cosmetic.*` | `op` | Every node below |
-| `mcoriax.mcidentity.cosmetic.admin` | `op` | `command.skin`, `command.aura` and `command.version` |
+| `mcoriax.mcidentity.cosmetic.admin` | `op` | The operator commands and AI tools |
 | `mcoriax.mcidentity.cosmetic.command.use` | `true` | `/cosmetic` |
 | `mcoriax.mcidentity.cosmetic.command.info` | `true` | `/cosmetic info` |
 | `mcoriax.mcidentity.cosmetic.command.skin` | `op` | `/cosmetic skin` |
 | `mcoriax.mcidentity.cosmetic.command.aura` | `op` | `/cosmetic aura` |
 | `mcoriax.mcidentity.cosmetic.command.version` | `op` | `/cosmetic version check` |
+| `mcoriax.mcidentity.cosmetic.command.info.others` | `op` | `/cosmetic info <player>` |
+| `mcoriax.mcidentity.cosmetic.command.skin.others` | `op` | `/cosmetic skin` for another player |
+| `mcoriax.mcidentity.cosmetic.command.aura.others` | `op` | `/cosmetic aura` for another player |
 | `mcidentitycosmetic.admin` | `op` | Older name for `command.skin` and `command.aura`, still honoured so older permission setups keep working |
 
 ## Requires a loaded player
 
-`/cosmetic` acts on your own cosmetics, keyed by your player UUID. Until MCIdentity
+`/cosmetic` acts on your own cosmetics, or on a named player's, keyed by the player UUID. Until MCIdentity
 has loaded your character (it does when you join), the command says so and does nothing.
 
 ## Version check

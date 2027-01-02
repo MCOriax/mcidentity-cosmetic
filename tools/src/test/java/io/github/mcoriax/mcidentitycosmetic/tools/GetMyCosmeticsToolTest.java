@@ -26,6 +26,16 @@ class GetMyCosmeticsToolTest {
      */
     private static CosmeticToolPort port(boolean loaded, CompletableFuture<Cosmetics> cosmetics) {
         return new CosmeticToolPort() {
+            @Override
+            public java.util.Optional<UUID> findOnline(String nameOrUuid) {
+                return java.util.Optional.empty();
+            }
+
+            @Override
+            public CompletableFuture<String> change(UUID playerUuid, boolean skin, String value) {
+                return CompletableFuture.completedFuture("");
+            }
+
             @Override public boolean isOnlinePlayer(UUID playerUuid) { return PLAYER.equals(playerUuid); }
             @Override public boolean isLoaded(UUID playerUuid) { return loaded && PLAYER.equals(playerUuid); }
             @Override public CompletableFuture<Cosmetics> cosmetics(UUID playerUuid) {
