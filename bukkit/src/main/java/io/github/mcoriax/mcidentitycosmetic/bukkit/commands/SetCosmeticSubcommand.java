@@ -40,6 +40,9 @@ final class SetCosmeticSubcommand extends TargetSubcommand {
      */
     private final BiFunction<Player, String, CompletableFuture<SaveResult>> save;
 
+    /** Saves for somebody else, and tells the player. */
+    private final BiFunction<Player, String, CompletableFuture<SaveResult>> saveOf;
+
     /**
      * Checks a value, and throws an {@link IllegalArgumentException} that says what is wrong.
      */
@@ -58,7 +61,8 @@ final class SetCosmeticSubcommand extends TargetSubcommand {
      */
     private SetCosmeticSubcommand(String field, String permission, String othersNode, String valueName,
                                   PlatformScheduler scheduler, UnaryOperator<String> check,
-                                  BiFunction<Player, String, CompletableFuture<SaveResult>> save) {
+                                  BiFunction<Player, String, CompletableFuture<SaveResult>> save,
+                                  BiFunction<Player, String, CompletableFuture<SaveResult>> saveOf) {
         super(field, permission, "/cosmetic " + field + " <" + valueName + "|" + CLEAR + ">",
                 "set or clear the " + field);
         this.field = field;
@@ -66,16 +70,19 @@ final class SetCosmeticSubcommand extends TargetSubcommand {
         this.scheduler = scheduler;
         this.check = check;
         this.save = save;
+        this.saveOf = saveOf;
     }
 
     static SetCosmeticSubcommand skin(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
         return new SetCosmeticSubcommand("skin", Permissions.SKIN, Permissions.SKIN_OTHERS, "texture_base64",
-                scheduler, CosmeticValues::skin, service::saveSkin);
+                scheduler, CosmeticValues::skin, service::saveSkin,
+                (player, value) -> service.saveOf(player, true, value));
     }
 
     static SetCosmeticSubcommand aura(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
         return new SetCosmeticSubcommand("aura", Permissions.AURA, Permissions.AURA_OTHERS, "code",
-                scheduler, CosmeticValues::aura, service::saveAura);
+                scheduler, CosmeticValues::aura, service::saveAura,
+                (player, value) -> service.saveOf(player, false, value));
     }
 
     @Override
@@ -98,12 +105,7 @@ final class SetCosmeticSubcommand extends TargetSubcommand {
         }
         String owner = target.equals(sender) ? "your " : target.getName() + "'s ";
         String successMessage = (value == null ? "Cleared " : "Updated ") + owner + field + ".";
-        // The change event fires on the thread that owns the target, which the sender's thread need not be.
-        if (target.equals(sender)) {
-            report(sender, save.apply(target, value), successMessage, owner);
-        } else {
-            scheduler.runForEntity(target, () -> report(sender, save.apply(target, value), successMessage, owner));
-        }
+        report(sender, (target.equals(sender) ? save : saveOf).apply(target, value), successMessage, owner);
     }
 
     private void report(CommandSender sender, CompletableFuture<SaveResult> result, String successMessage,

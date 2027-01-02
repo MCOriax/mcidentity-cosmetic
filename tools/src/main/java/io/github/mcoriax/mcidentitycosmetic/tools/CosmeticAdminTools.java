@@ -20,9 +20,6 @@ public final class CosmeticAdminTools {
                         "Base64 head texture of textures.minecraft.net, or clear",
                         (player, value) -> port.change(player, true, value), port),
                 new CosmeticAdminTool("set_aura", "Gives a player an aura, or clears it.", "Aura code, or clear",
-                        (player, value) -> port.change(player, false, value), port),
-                new CosmeticAdminTool("get_player_cosmetics", "Shows what skin and aura a named player wears.", null,
-                        (player, value) -> port.cosmetics(player).thenApply(GetMyCosmeticsTool::format)
-                                .thenApply(text -> text.replace("Your cosmetics", "Cosmetics")), port));
+                        (player, value) -> port.change(player, false, value), port));
     }
 }

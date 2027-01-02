@@ -40,7 +40,7 @@ blob, so it is never sent to the AI.
 |---|---|---|
 | `set_skin` | `player`, `value` | Sets the skin of an online player, or clears it with `clear`. |
 | `set_aura` | `player`, `value` | Sets the aura of an online player, or clears it with `clear`. |
-| `get_player_cosmetics` | `player` | Reports what an online player wears. |
+| `get_player_cosmetics` | `player`, a name or a UUID, also offline | Reports what the player wears. |
 
 The node of each is `mcoriax.mcidentity.cosmetic.tool.<name>`, default `op`. The two `set_` tools wait for a
 confirmation and are in the `reward` category, so another plugin can give a skin or an aura as a reward.

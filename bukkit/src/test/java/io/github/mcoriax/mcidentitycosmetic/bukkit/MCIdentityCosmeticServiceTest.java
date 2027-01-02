@@ -1,5 +1,6 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
+import io.github.mcengine.mclibs.bukkit.message.PlayerAlerts;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentity.api.model.IdentitySession;
 import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
@@ -44,7 +45,8 @@ class MCIdentityCosmeticServiceTest {
     private final MCIdentityCosmeticProvider provider = mock(MCIdentityCosmeticProvider.class);
     private final MCIdentityProvider identity = mock(MCIdentityProvider.class);
     private final PlatformScheduler scheduler = mock(PlatformScheduler.class);
-    private final MCIdentityCosmeticService service = new MCIdentityCosmeticService(plugin, scheduler, identity, provider);
+    private final PlayerAlerts alerts = mock(PlayerAlerts.class);
+    private final MCIdentityCosmeticService service = new MCIdentityCosmeticService(plugin, scheduler, identity, provider, alerts);
 
     @BeforeEach
     void setUp() {
@@ -118,6 +120,31 @@ class MCIdentityCosmeticServiceTest {
             write.completeExceptionally(new IllegalStateException("down"));
             assertEquals(SaveResult.STORAGE_FAILED, first.join());
             assertEquals(SaveResult.STORAGE_FAILED, service.saveAura(player, "ember").join());
+        }
+    }
+
+    @Test
+    void onlyAChangeBySomebodyElseIsToldToThePlayer() {
+        when(identity.isLoaded(PLAYER)).thenReturn(true);
+        when(provider.saveAura(any(), any())).thenReturn(CompletableFuture.completedFuture(null));
+        doAnswer(call -> {
+            call.<Runnable>getArgument(1).run();
+            return null;
+        }).when(scheduler).runForEntity(eq(player), any(), any());
+
+        try (MockedStatic<Bukkit> bukkit = mockStatic(Bukkit.class)) {
+            bukkit.when(Bukkit::isPrimaryThread).thenReturn(true);
+            service.saveAura(player, "flame").join();
+            verifyNoInteractions(alerts);
+
+            service.saveOf(player, false, "flame").join();
+            verify(alerts).good(PLAYER, "cosmetic_changed", "You got a new aura.");
+            service.saveOf(player, false, null).join();
+            verify(alerts).warning(PLAYER, "cosmetic_changed", "Your aura was taken off.");
+
+            when(identity.isLoaded(PLAYER)).thenReturn(false);
+            assertEquals(SaveResult.REFUSED, service.saveOf(player, false, "flame").join());
+            verifyNoMoreInteractions(alerts);
         }
     }
 }
