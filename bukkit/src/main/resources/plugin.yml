@@ -15,7 +15,7 @@ website: https://github.com/MCOriax/mcidentity-cosmetic
 description: Cosmetics for MCIdentity. Players wear a skin (head texture) and an aura and see what they wear; operators set or clear the skin and aura of players.
 
 # MCLibs supplies the code MCEngine family plugins share. MCIdentity owns the worn
-# loaded players and the storage helpers. It must be 9.0.0 or newer: on an older one
+# loaded players and the storage helpers. It must be 10.0.0 or newer: on an older one
 # this plugin disables itself.
 depend:
   - MCLibs

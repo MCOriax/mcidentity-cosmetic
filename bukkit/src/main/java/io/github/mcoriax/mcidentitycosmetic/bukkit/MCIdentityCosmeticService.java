@@ -126,7 +126,7 @@ public final class MCIdentityCosmeticService {
     }
 
     public boolean isLoaded(UUID playerUuid) {
-        return identity.getSession(playerUuid).isPresent();
+        return identity.isLoaded(playerUuid);
     }
 
     /**
