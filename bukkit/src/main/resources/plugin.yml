@@ -133,7 +133,7 @@ permissions:
     default: true
 
   mcoriax.mcidentity.cosmetic.command.settings:
-    description: Let the AI read and change the settings of MCIdentityCosmetic for you.
+    description: Let the AI read and change the settings of MCIdentityCosmetic for you, asked with /cosmetic ask.
     default: op
   mcoriax.mcidentity.cosmetic.command.log:
     description: Read the event log and the audit log of MCIdentityCosmetic with /cosmetic log, also through the AI.
