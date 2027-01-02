@@ -79,7 +79,7 @@ public final class BukkitCosmeticToolPort implements CosmeticToolPort {
         } catch (IllegalArgumentException e) {
             return CompletableFuture.completedFuture("Error: " + e.getMessage());
         }
-        return service.saveFromAnyThread(player, skin, checked).thenApply(outcome -> switch (outcome) {
+        return service.saveOf(player, skin, checked).thenApply(outcome -> switch (outcome) {
             case SAVED -> (checked == null ? "Cleared the " : "Set the ") + field + " of " + player.getName() + ".";
             case REFUSED -> "Error: the change was refused, or the character is still loading.";
             case CHANGE_PENDING -> "Error: the last change is still being saved. Try again in a moment.";

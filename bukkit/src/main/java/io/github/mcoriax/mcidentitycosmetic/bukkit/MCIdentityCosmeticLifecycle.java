@@ -6,7 +6,9 @@ import io.github.mcengine.mclibs.api.agent.Modality;
 import io.github.mcengine.mclibs.bukkit.agent.AgentCommands;
 import io.github.mcengine.mclibs.bukkit.agent.AgentServices;
 import io.github.mcengine.mclibs.bukkit.agent.AgentsConfig;
+import io.github.mcengine.mclibs.bukkit.agent.PlayerLookupTool;
 import io.github.mcengine.mclibs.bukkit.log.PluginLogs;
+import io.github.mcengine.mclibs.bukkit.message.PlayerAlerts;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformSchedulers;
 import io.github.mcengine.mclibs.bukkit.settings.PluginSettings;
@@ -88,7 +90,8 @@ final class MCIdentityCosmeticLifecycle {
 
         MCIdentityCosmeticProvider provider = storage.provider();
         MCIdentityCosmeticService service =
-                new MCIdentityCosmeticService(plugin, scheduler, identity, provider);
+                new MCIdentityCosmeticService(plugin, scheduler, identity, provider,
+                        new PlayerAlerts(plugin, MCIdentityCosmeticService.MESSAGES));
         MCIdentityCosmeticCommand executor = new MCIdentityCosmeticCommand(scheduler, service);
         PluginCommand command = plugin.getCommand("cosmetic");
         command.setExecutor(executor);
@@ -103,6 +106,10 @@ final class MCIdentityCosmeticLifecycle {
         BukkitCosmeticToolPort port = new BukkitCosmeticToolPort(plugin, storage::isInitialized, service, provider);
         List<AgentTool> tools = new ArrayList<>(CosmeticAdminTools.all(port));
         tools.add(new GetMyCosmeticsTool(port));
+        tools.add(PlayerLookupTool.of(plugin.getServer(), "get_player_cosmetics",
+                "Show what skin and aura one player wears.", GetMyCosmeticsTool.CATEGORY,
+                "mcoriax.mcidentity.cosmetic.tool.get_player_cosmetics",
+                player -> port.cosmetics(player).thenApply(GetMyCosmeticsTool::describe)));
         AgentServices.register(plugin, tools);
 
         plugin.getServer().getServicesManager().register(

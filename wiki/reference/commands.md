@@ -32,6 +32,15 @@ costs few tokens. It asks before it changes something, as your `/agents mode` sa
 the next message. Everyone has both permissions.
 Changing settings also needs `mcoriax.mcidentity.cosmetic.command.settings`, which operators have.
 
+## Chat alerts
+
+MCIdentityCosmetic tells players in the chat what happened to them. Each alert is a setting that you can turn off, with
+`/mclibs settings set MCIdentityCosmetic alerts.<name> false` or by asking the AI. It counts at once.
+
+| Setting | The player is told |
+| --- | --- |
+| `alerts.cosmetic_changed` | An operator or a reward changed their skin or aura. |
+
 ## Event and audit log
 
 MCIdentityCosmetic writes what happens to the log of MCLibs. `/cosmetic log events` shows it, and `/cosmetic log audit` shows who changed what.

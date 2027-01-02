@@ -33,13 +33,12 @@ updated: 2027-01-02
 ## Versions and Environment
 
 - Project version 0.17.0: `project-version` in `gradle.properties`.
-- MCLibs compiled against, 0.16.0: the module `build.gradle` files.
+- MCLibs compiled against, 0.20.0: the module `build.gradle` files.
 - Core plugin compiled against, 9.0.0: `mcidentity-core-version` in `gradle.properties`.
 - Convention plugin `io.github.mcengine.build-logic` 0.5.1: `build.gradle` ([[gradle-multi-project-rules]]).
 - Java 25 toolchain through the convention plugin.
 
 ## Last Change
 
+- [[2027-01-02-player-lookup|Cosmetics Alert and Player Lookup]]
 - 2027-01-02: [[2027-01-02-player-cosmetics|Cosmetics of Other Players]]
-- [[2027-01-01-core-without-professions|Core Without Professions]]
-- 2026-12-28: [[2026-12-28-event-and-audit-log|Event and Audit Log]]

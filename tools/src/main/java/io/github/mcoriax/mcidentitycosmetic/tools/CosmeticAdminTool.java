@@ -23,7 +23,7 @@ final class CosmeticAdminTool implements AgentTool {
     private final BiFunction<UUID, String, CompletableFuture<String>> action;
 
     /**
-     * @param valueDescription What the {@code value} argument holds, or null for a tool that only reads.
+     * @param valueDescription What the {@code value} argument holds.
      */
     CosmeticAdminTool(String name, String description, String valueDescription,
                       BiFunction<UUID, String, CompletableFuture<String>> action, CosmeticToolPort port) {
@@ -49,10 +49,6 @@ final class CosmeticAdminTool implements AgentTool {
     @Override
     public String getParametersJsonSchema() {
         String player = "\"player\":{\"type\":\"string\",\"description\":\"Name or UUID of an online player\"}";
-        if (valueDescription == null) {
-            return "{\"type\":\"object\",\"properties\":{" + player + "},\"required\":[\"player\"],"
-                    + "\"additionalProperties\":false}";
-        }
         return "{\"type\":\"object\",\"properties\":{" + player + ",\"value\":{\"type\":\"string\","
                 + "\"description\":\"" + valueDescription + "\"}},\"required\":[\"player\",\"value\"],"
                 + "\"additionalProperties\":false}";
@@ -60,8 +56,7 @@ final class CosmeticAdminTool implements AgentTool {
 
     @Override
     public List<String> getCategories() {
-        return valueDescription == null ? List.of(GetMyCosmeticsTool.CATEGORY)
-                : List.of(GetMyCosmeticsTool.CATEGORY, AgentTool.REWARD_CATEGORY);
+        return List.of(GetMyCosmeticsTool.CATEGORY, AgentTool.REWARD_CATEGORY);
     }
 
     @Override
@@ -71,14 +66,14 @@ final class CosmeticAdminTool implements AgentTool {
 
     @Override
     public boolean needsConfirmation() {
-        return valueDescription != null;
+        return true;
     }
 
     @Override
     public CompletableFuture<String> execute(Map<String, Object> arguments, ToolCaller caller) {
         Object player = arguments.get("player");
         Object value = arguments.get("value");
-        if (player == null || valueDescription != null && (value == null || value.toString().isBlank())) {
+        if (player == null || value == null || value.toString().isBlank()) {
             return CompletableFuture.completedFuture("Error: " + name + " needs every argument of its schema.");
         }
         try {
@@ -86,7 +81,7 @@ final class CosmeticAdminTool implements AgentTool {
             if (target == null) {
                 return CompletableFuture.completedFuture("Error: that player is not online.");
             }
-            String text = value == null || value.toString().trim().equalsIgnoreCase("clear") ? null : value.toString().trim();
+            String text = value.toString().trim().equalsIgnoreCase("clear") ? null : value.toString().trim();
             return action.apply(target, text).exceptionally(error -> FAILED);
         } catch (RuntimeException e) {
             return CompletableFuture.completedFuture(FAILED);

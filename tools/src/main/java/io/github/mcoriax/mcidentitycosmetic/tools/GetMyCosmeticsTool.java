@@ -108,18 +108,18 @@ public final class GetMyCosmeticsTool implements AgentTool {
         }
         return lookup.handle((cosmetics, error) -> error != null
                 ? "Error: Your cosmetics could not be read right now. Please try again later."
-                : format(cosmetics == null ? Cosmetics.NONE : cosmetics));
+                : "Your cosmetics:\n" + describe(cosmetics == null ? Cosmetics.NONE : cosmetics));
     }
 
     /**
-     * Writes the answer the AI relays to the player.
-     * @param cosmetics What the player wears.
-     * @return The result text.
+     * Writes what a player wears.
+     *
+     * @param cosmetics The skin and the aura.
+     * @return One line for each.
      */
-    static String format(Cosmetics cosmetics) {
+    public static String describe(Cosmetics cosmetics) {
         String aura = cosmetics.hasAura() ? FORMAT_CODES.matcher(cosmetics.aura()).replaceAll("") : "";
-        return "Your cosmetics:\n"
-                + "- Skin: " + (cosmetics.hasSkin() ? "equipped" : "none (the default is used)") + "\n"
+        return "- Skin: " + (cosmetics.hasSkin() ? "equipped" : "none (the default is used)") + "\n"
                 + "- Aura: " + (aura.isBlank() ? "none" : aura);
     }
 }

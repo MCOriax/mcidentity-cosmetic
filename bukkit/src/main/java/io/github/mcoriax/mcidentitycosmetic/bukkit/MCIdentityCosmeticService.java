@@ -1,6 +1,7 @@
 package io.github.mcoriax.mcidentitycosmetic.bukkit;
 
 import io.github.mcengine.mclibs.bukkit.message.Messages;
+import io.github.mcengine.mclibs.bukkit.message.PlayerAlerts;
 import io.github.mcengine.mclibs.bukkit.scheduler.PlatformScheduler;
 import io.github.mcoriax.mcidentity.common.MCIdentityProvider;
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
@@ -47,17 +48,23 @@ public final class MCIdentityCosmeticService {
     /** Players whose change is on its way to storage, so two changes keep their order. */
     private final Set<UUID> saving = ConcurrentHashMap.newKeySet();
 
+    /** Tells a player what was done to their cosmetics. */
+    private final PlayerAlerts alerts;
+
     /**
      * @param plugin         The owning plugin, used to fire events.
      * @param scheduler      Runs work on the thread that owns a player.
      * @param provider       The storage facade.
+     * @param alerts    Tells a player what was done to their cosmetics.
      */
     public MCIdentityCosmeticService(Plugin plugin, PlatformScheduler scheduler,
-                                     MCIdentityProvider identity, MCIdentityCosmeticProvider provider) {
+                                     MCIdentityProvider identity, MCIdentityCosmeticProvider provider,
+                                     PlayerAlerts alerts) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.identity = Objects.requireNonNull(identity, "identity");
         this.provider = Objects.requireNonNull(provider, "provider");
+        this.alerts = Objects.requireNonNull(alerts, "alerts");
     }
 
     /**
@@ -111,18 +118,29 @@ public final class MCIdentityCosmeticService {
     }
 
     /**
-     * Saves a skin or an aura from any thread: the change runs on the thread that owns the player.
+     * Saves a skin or an aura of a player for somebody else, from any thread, and tells the player.
+     *
      * @param player The player.
      * @param skin   True for the skin, false for the aura.
      * @param value  The checked value, or null to clear.
      * @return A future containing the outcome.
      */
-    public CompletableFuture<SaveResult> saveFromAnyThread(Player player, boolean skin, String value) {
+    public CompletableFuture<SaveResult> saveOf(Player player, boolean skin, String value) {
         CompletableFuture<SaveResult> result = new CompletableFuture<>();
         scheduler.runForEntity(player,
                 () -> (skin ? saveSkin(player, value) : saveAura(player, value)).thenAccept(result::complete),
                 () -> result.complete(SaveResult.REFUSED));
-        return result;
+        return result.thenApply(outcome -> {
+            if (outcome == SaveResult.SAVED) {
+                String field = skin ? "skin" : "aura";
+                if (value == null) {
+                    alerts.warning(player.getUniqueId(), "cosmetic_changed", "Your " + field + " was taken off.");
+                } else {
+                    alerts.good(player.getUniqueId(), "cosmetic_changed", "You got a new " + field + ".");
+                }
+            }
+            return outcome;
+        });
     }
 
     public boolean isLoaded(UUID playerUuid) {
