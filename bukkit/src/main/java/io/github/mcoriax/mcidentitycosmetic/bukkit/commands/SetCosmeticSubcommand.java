@@ -5,6 +5,7 @@ import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticService.SaveResult;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.permission.Permissions;
 import io.github.mcoriax.mcidentitycosmetic.common.CosmeticValues;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.util.concurrent.CompletableFuture;
@@ -20,7 +21,7 @@ import static io.github.mcoriax.mcidentitycosmetic.bukkit.MCIdentityCosmeticServ
  * <p>The two differ only in their wording, node and save call, so they are two
  * instances of this class, built by {@link #skin} and {@link #aura}.</p>
  */
-final class SetCosmeticSubcommand extends PlayerSubcommand {
+final class SetCosmeticSubcommand extends TargetSubcommand {
 
     /**
      * The argument that clears a field instead of setting it.
@@ -31,6 +32,8 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      * The field's name, as used in messages ("skin").
      */
     private final String field;
+
+    private final String othersNode;
 
     /**
      * Saves a new value, or null to clear, on the player the player wears.
@@ -53,43 +56,36 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
      * @param check      Checks a value before it is saved.
      * @param save       Saves the value on the player the player wears.
      */
-    private SetCosmeticSubcommand(String article, String field, String permission, String valueName,
+    private SetCosmeticSubcommand(String field, String permission, String othersNode, String valueName,
                                   PlatformScheduler scheduler, UnaryOperator<String> check,
                                   BiFunction<Player, String, CompletableFuture<SaveResult>> save) {
         super(field, permission, "/cosmetic " + field + " <" + valueName + "|" + CLEAR + ">",
-                "set or clear the " + field, "Only a player can change " + article + ".");
+                "set or clear the " + field);
         this.field = field;
+        this.othersNode = othersNode;
         this.scheduler = scheduler;
         this.check = check;
         this.save = save;
     }
 
-    /**
-     * Builds {@code /cosmetic skin}.
-     * @param scheduler Answers the player on their own thread.
-     * @param service The runtime facade.
-     * @return The subcommand.
-     */
     static SetCosmeticSubcommand skin(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
-        return new SetCosmeticSubcommand("a skin", "skin", Permissions.SKIN, "texture_base64",
+        return new SetCosmeticSubcommand("skin", Permissions.SKIN, Permissions.SKIN_OTHERS, "texture_base64",
                 scheduler, CosmeticValues::skin, service::saveSkin);
     }
 
-    /**
-     * Builds {@code /cosmetic aura}.
-     * @param scheduler Answers the player on their own thread.
-     * @param service The runtime facade.
-     * @return The subcommand.
-     */
     static SetCosmeticSubcommand aura(PlatformScheduler scheduler, MCIdentityCosmeticService service) {
-        return new SetCosmeticSubcommand("an aura", "aura", Permissions.AURA, "code",
+        return new SetCosmeticSubcommand("aura", Permissions.AURA, Permissions.AURA_OTHERS, "code",
                 scheduler, CosmeticValues::aura, service::saveAura);
     }
 
     @Override
-    void execute(Player player, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            MESSAGES.error(player, "Usage: " + usage());
+            MESSAGES.error(sender, "Usage: " + usage());
+            return;
+        }
+        Player target = target(sender, args.length > 2 ? args[2] : null, othersNode);
+        if (target == null) {
             return;
         }
 
@@ -97,30 +93,38 @@ final class SetCosmeticSubcommand extends PlayerSubcommand {
         try {
             value = CLEAR.equalsIgnoreCase(args[1]) ? null : check.apply(args[1]);
         } catch (IllegalArgumentException e) {
-            MESSAGES.error(player, e.getMessage());
+            MESSAGES.error(sender, e.getMessage());
             return;
         }
-        String successMessage = value == null ? "Cleared your " + field + "." : "Updated your " + field + ".";
-        report(player, save.apply(player, value), successMessage);
+        String owner = target.equals(sender) ? "your " : target.getName() + "'s ";
+        String successMessage = (value == null ? "Cleared " : "Updated ") + owner + field + ".";
+        // The change event fires on the thread that owns the target, which the sender's thread need not be.
+        if (target.equals(sender)) {
+            report(sender, save.apply(target, value), successMessage, owner);
+        } else {
+            scheduler.runForEntity(target, () -> report(sender, save.apply(target, value), successMessage, owner));
+        }
     }
 
-    /**
-     * Reports the outcome of a change on the player's own thread.
-     * @param player The player.
-     * @param result The pending change.
-     * @param successMessage The message shown when it saved.
-     */
-    private void report(Player player, CompletableFuture<SaveResult> result, String successMessage) {
-        result.thenAccept(outcome -> scheduler.runForEntity(player, () -> {
-            switch (outcome) {
-                case SAVED -> MESSAGES.success(player, successMessage);
-                case REFUSED -> MESSAGES.error(player, "That cosmetic change was refused. "
-                        + "Your character may still be loading.");
-                case CHANGE_PENDING -> MESSAGES.error(player,
-                        "Your last change is still being saved. Try again in a moment.");
-                case STORAGE_FAILED -> MESSAGES.error(player,
-                        "Your " + field + " could not be saved. Try again later.");
+    private void report(CommandSender sender, CompletableFuture<SaveResult> result, String successMessage,
+                        String owner) {
+        result.thenAccept(outcome -> {
+            Runnable answer = () -> {
+                switch (outcome) {
+                    case SAVED -> MESSAGES.success(sender, successMessage);
+                    case REFUSED -> MESSAGES.error(sender, "That cosmetic change was refused. "
+                            + "The character may still be loading.");
+                    case CHANGE_PENDING -> MESSAGES.error(sender,
+                            "The last change is still being saved. Try again in a moment.");
+                    case STORAGE_FAILED -> MESSAGES.error(sender,
+                            "Could not save " + owner + field + ". Try again later.");
+                }
+            };
+            if (sender instanceof Player player) {
+                scheduler.runForEntity(player, answer);
+            } else {
+                answer.run();
             }
-        }));
+        });
     }
 }

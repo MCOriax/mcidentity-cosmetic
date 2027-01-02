@@ -73,6 +73,15 @@ public final class Permissions {
     /**
      * The nodes the legacy administrative node still grants.
      */
+    /** Showing what another player wears. Operators only by default. */
+    public static final String INFO_OTHERS = ROOT + ".command.info.others";
+
+    /** Setting or clearing the skin of another player. Operators only by default. */
+    public static final String SKIN_OTHERS = ROOT + ".command.skin.others";
+
+    /** Setting or clearing the aura of another player. Operators only by default. */
+    public static final String AURA_OTHERS = ROOT + ".command.aura.others";
+
     private static final Set<String> LEGACY_ADMIN_CHILDREN = Set.of(SKIN, AURA);
 
     private Permissions() {

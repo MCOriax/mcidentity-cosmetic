@@ -57,6 +57,12 @@ public final class MCIdentityCosmeticTabCompleter implements TabCompleter {
             return matching(List.of("clear"), args[1]);
         }
 
+        // Null makes the server complete player names.
+        if (args.length == 2 && args[0].equalsIgnoreCase("info") && Permissions.has(sender, Permissions.INFO_OTHERS)
+                || args.length == 3 && args[0].equalsIgnoreCase("skin") && Permissions.has(sender, Permissions.SKIN_OTHERS)
+                || args.length == 3 && args[0].equalsIgnoreCase("aura") && Permissions.has(sender, Permissions.AURA_OTHERS)) {
+            return null;
+        }
         return List.of();
     }
 

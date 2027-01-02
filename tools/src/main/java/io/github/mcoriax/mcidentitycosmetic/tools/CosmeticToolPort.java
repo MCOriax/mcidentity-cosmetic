@@ -2,6 +2,7 @@ package io.github.mcoriax.mcidentitycosmetic.tools;
 
 import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -39,4 +40,20 @@ public interface CosmeticToolPort {
      *         storage cannot be read.
      */
     CompletableFuture<Cosmetics> cosmetics(UUID playerUuid);
+
+    /**
+     * Finds an online player.
+     * @param nameOrUuid The exact name or the UUID.
+     * @return The UUID, empty when no such player is online.
+     */
+    Optional<UUID> findOnline(String nameOrUuid);
+
+    /**
+     * Sets or clears the skin or the aura of an online player.
+     * @param playerUuid The player.
+     * @param skin       True for the skin, false for the aura.
+     * @param value      The value, or null to clear.
+     * @return A future containing a sentence that says how it ended.
+     */
+    CompletableFuture<String> change(UUID playerUuid, boolean skin, String value);
 }

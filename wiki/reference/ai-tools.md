@@ -24,15 +24,26 @@ blob, so it is never sent to the AI.
 
 ## Who can use them
 
-* **Normal players.** No operator status or permission node is needed, because
+* **Normal players** for `get_my_cosmetics`. No operator status is needed, because
   the tool is read-only and only reports the caller's own data.
-* The caller must be an in-game player who is online. A call from the console, the
+* Its caller must be an in-game player who is online. A call from the console, the
   server, or any account that cannot be matched to an online player gets
   `Error: ... only available to an in-game player.`
 * The answer is about the calling player's own cosmetics, the same rule as
   `/cosmetic info`. A player MCIdentity has not loaded yet gets an
   error.
-* There are no tools that change a skin or an aura.
+* The operator tools below are the only ones that name another player.
+
+## Operator tools
+
+| Tool | Arguments | Does |
+|---|---|---|
+| `set_skin` | `player`, `value` | Sets the skin of an online player, or clears it with `clear`. |
+| `set_aura` | `player`, `value` | Sets the aura of an online player, or clears it with `clear`. |
+| `get_player_cosmetics` | `player` | Reports what an online player wears. |
+
+The node of each is `mcoriax.mcidentity.cosmetic.tool.<name>`, default `op`. The two `set_` tools wait for a
+confirmation and are in the `reward` category, so another plugin can give a skin or an aura as a reward.
 
 ## Permissions
 

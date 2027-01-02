@@ -7,6 +7,7 @@ import io.github.mcoriax.mcidentitycosmetic.api.model.Cosmetics;
 import io.github.mcoriax.mcidentitycosmetic.common.MCIdentityCosmeticProvider;
 import io.github.mcoriax.mcidentitycosmetic.bukkit.event.MCIdentityCosmeticSetEvent;
 import org.bukkit.ChatColor;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
@@ -85,6 +86,45 @@ public final class MCIdentityCosmeticService {
      * @param playerUuid The player's UUID.
      * @return False while the player is offline or still loading.
      */
+    /**
+     * Reads what a player wears for someone, answering on that reader's own thread.
+     * @param reader   Who asked.
+     * @param target   Whose cosmetics.
+     * @param onAnswer Takes the cosmetics.
+     */
+    public void readCosmetics(CommandSender reader, Player target, Consumer<Cosmetics> onAnswer) {
+        if (reader instanceof Player player && player.equals(target)) {
+            withActiveCosmetics(target, onAnswer);
+            return;
+        }
+        if (!isLoaded(target.getUniqueId())) {
+            MESSAGES.error(reader, "That character is still loading. Try again in a moment.");
+            return;
+        }
+        provider.getCosmetics(target.getUniqueId()).thenAccept(cosmetics -> {
+            if (reader instanceof Player player) {
+                scheduler.runForEntity(player, () -> onAnswer.accept(cosmetics));
+            } else {
+                onAnswer.accept(cosmetics);
+            }
+        });
+    }
+
+    /**
+     * Saves a skin or an aura from any thread: the change runs on the thread that owns the player.
+     * @param player The player.
+     * @param skin   True for the skin, false for the aura.
+     * @param value  The checked value, or null to clear.
+     * @return A future containing the outcome.
+     */
+    public CompletableFuture<SaveResult> saveFromAnyThread(Player player, boolean skin, String value) {
+        CompletableFuture<SaveResult> result = new CompletableFuture<>();
+        scheduler.runForEntity(player,
+                () -> (skin ? saveSkin(player, value) : saveAura(player, value)).thenAccept(result::complete),
+                () -> result.complete(SaveResult.REFUSED));
+        return result;
+    }
+
     public boolean isLoaded(UUID playerUuid) {
         return identity.getSession(playerUuid).isPresent();
     }
