@@ -59,7 +59,7 @@ class MCIdentityCosmeticServiceTest {
     }
 
     private void load() {
-        when(identity.getSession(PLAYER)).thenReturn(java.util.Optional.of(mock(IdentitySession.class)));
+        when(identity.isLoaded(PLAYER)).thenReturn(true);
     }
 
     @Test

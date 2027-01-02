@@ -18,7 +18,7 @@ updated: 2026-12-24
 - Java 25 toolchain, Gradle multi-project with the committed wrapper (`gradlew`, `settings.gradle`)
 - Shared build logic from `io.github.mcengine.build-logic` 0.5.1, which also brings Shadow (`build.gradle`)
 - Storage: SQLite (default), MySQL, PostgreSQL, MongoDB and the central server
-- Version 0.17.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
+- Version 0.18.0 in `project-version` of `gradle.properties`, group `io.github.mcoriax`
 
 ## Repository Map
 
@@ -45,7 +45,7 @@ updated: 2026-12-24
 ## External Integrations
 
 - MCLibs, hard dependency (0.15.0 or newer): scheduler, messages and the agent contract, never copied or shaded: [Decision 0005](.agents/decisions/0005-shared-code-from-mclibs-and-mcidentity.md).
-- MCIdentity core, hard dependency (9.0.0 or newer): the loaded-player check and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
+- MCIdentity core, hard dependency (10.0.0 or newer): the loaded-player check and the storage helpers: [MCIdentity Integration](.agents/integrations/mcidentity-integration.md).
 - MCAgents, MCMultiverse and MCRealm, soft dependencies: [Plugin Dependencies](.agents/integrations/hard-dependencies.md).
 
 ## Documentation
