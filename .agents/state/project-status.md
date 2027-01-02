@@ -40,6 +40,5 @@ updated: 2027-01-02
 
 ## Last Change
 
+- [[2027-01-02-player-lookup|Cosmetics Alert and Player Lookup]]
 - 2027-01-02: [[2027-01-02-player-cosmetics|Cosmetics of Other Players]]
-- [[2027-01-01-core-without-professions|Core Without Professions]]
-- 2026-12-28: [[2026-12-28-event-and-audit-log|Event and Audit Log]]
